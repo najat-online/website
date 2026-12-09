@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najat API</title>
+    <meta name="description" content="Free static JSON API: Quran editions, hadith collections, Hisn al-Muslim, adhkar, surah goals, kids Q&amp;A, prophetic counsels, the salaf, the Seerah year by year, the lives of the Companions, medicine of the hearts, the 99 Names and a world cities index.">
+    <link rel="icon" href="/favicon.ico">
+    <script>try{var d=document.documentElement,t=JSON.parse(localStorage.getItem('bb.theme'));d.dataset.theme=t||'sepia'}catch(e){}</script>
+    <link rel="stylesheet" href="/lib/fonts.css?v=2026.11.16.22">
+    <link rel="stylesheet" href="/lib/reset.css?v=2026.11.16.22">
+    <link rel="stylesheet" href="/lib/theme.css?v=2026.11.16.22">
+    <style>
+        body { background: var(--bb-bg); color: var(--bb-text); font-family: var(--bb-font-ui); }
+        main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+        a { color: var(--bb-primary); }
+        h1 { font-size: 1.8rem; }
+        h2 { font-size: 1.1rem; margin-top: 8px; }
+        p, li { color: var(--bb-muted); line-height: 1.6; }
+        table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+        th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--bb-border); vertical-align: top; }
+        td:last-child { color: var(--bb-muted); }
+        code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .86em; overflow-wrap: anywhere; }
+        pre { background: var(--bb-surface); border: 1px solid var(--bb-border); border-radius: 12px; padding: 14px; overflow-x: auto; }
+        @media (max-width: 640px) {
+            table, tbody, tr, td { display: block; }
+            tr:first-child { display: none; }
+            tr { padding: 10px 0; border-bottom: 1px solid var(--bb-border); }
+            td { padding: 2px 0; border: 0; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <p><a href="/">← <span class="brand">Najat</span></a></p>
+        <h1><span class="brand">Najat</span> static API</h1>
+        <p>Plain JSON files served by this site, with no server code, no key and no limits. The <span class="brand">Najat</span> apps read
+            them too, so the site works without any other server. Cross-origin requests are allowed.</p>
+    </header>
+
+    <section>
+        <h2>Endpoints</h2>
+        <table>
+            <tr><th>Path</th><th>Content</th></tr>
+            <tr><td><a href="/api/index.json"><code>/api/index.json</code></a></td><td>This catalog, with every hosted edition.</td></tr>
+            <tr><td><a href="/api/quran/surahs.json"><code>/api/quran/surahs.json</code></a></td><td>The 114 surahs: Arabic, transliterated, English and French names, verses, juz, revelation place.</td></tr>
+            <tr><td><a href="/api/quran/editions.json"><code>/api/quran/editions.json</code></a></td><td>Hosted Quran editions: 5 Arabic scripts (Hafs Uthmani, Simple, IndoPak, Warsh, Qaloon), Tafsir al-Jalalayn, transliteration, 8 English, 5 French and 31 other languages.</td></tr>
+            <tr><td><a href="/api/quran/editions/ara-quranuthmanihaf/1.json"><code>/api/quran/editions/{edition}/{surah}.json</code></a></td><td>One surah of one edition.</td></tr>
+            <tr><td><a href="/api/quran/roots.json"><code>/api/quran/roots.json</code></a></td><td>The root of every word of the Quran: <code>roots</code> {root: [verse*256 + word]} (verse 0–6235, word = token of search-ar.json split on spaces, 255 = unknown) and <code>words</code> {word without diacritics: root}. From the Quranic Arabic Corpus morphology (GNU GPL), built with <code>scripts/build_roots.py</code>.</td></tr>
+            <tr><td><a href="/api/quran/mujam.json"><code>/api/quran/mujam.json</code></a></td><td>The index of the words of the Quran, after the plan of ʿAbd al-Baqi's <i>al-Muʿjam al-Mufahras</i>: <code>roots</code> [[root, count, [[lemma, kind, [verse*256 + word]]]]] in the order of the alphabet (hamza with alef); kind p past, pp past passive, i present, ip present passive, m imperative, n noun, pn proper noun; verbs first, then nouns in order of first occurrence. From the Quranic Arabic Corpus morphology (GNU GPL), built with <code>scripts/build_roots.py</code>.</td></tr>
+            <tr><td><a href="/api/quran/pages.json"><code>/api/quran/pages.json</code></a></td><td>The 604 pages of the Madani mushaf (first and last verse of each) and the first page of each juz.</td></tr>
+            <tr><td><a href="/api/hadith/collections.json"><code>/api/hadith/collections.json</code></a></td><td>Ten collections with their books and hadith ranges.</td></tr>
+            <tr><td><a href="/api/hadith/editions/ara-nawawi.json"><code>/api/hadith/editions/{lang}-{collection}.json</code></a></td><td>A whole short collection (<code>nawawi</code>, <code>qudsi</code>, <code>dehlawi</code>) in <code>ara</code>, <code>eng</code> or <code>fra</code>.</td></tr>
+            <tr><td><a href="/api/hadith/editions/eng-bukhari/sections/1.json"><code>/api/hadith/editions/{lang}-{collection}/sections/{book}.json</code></a></td><td>One book of Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah or Malik.</td></tr>
+            <tr><td><a href="/api/hisn/hisnulmuslim.json"><code>/api/hisn/hisnulmuslim.json</code></a></td><td>Hisn al-Muslim supplications; chapters in <a href="/api/hisn/chapters.json"><code>chapters.json</code></a>.</td></tr>
+            <tr><td><a href="/api/goals/goals.json"><code>/api/goals/goals.json</code></a></td><td>The goal of 27 surahs (Al-Fatiha to Al-Qasas) with the article explaining it, in Arabic, split into screens.</td></tr>
+            <tr><td><a href="/api/tartib/tartib.json"><code>/api/tartib/tartib.json</code></a></td><td>«أسرار ترتيب القرآن»: why each surah follows the one before it, for 105 surahs on 101 pages, in Arabic, split into screens.</td></tr>
+            <tr><td><a href="/api/kids/kids.json"><code>/api/kids/kids.json</code></a></td><td>What Muslim children must know: 272 questions and answers in 9 topics, in Arabic, English and French.</td></tr>
+            <tr><td><a href="/api/quiz/quiz.json"><code>/api/quiz/quiz.json</code></a></td><td>Quiz game: 120 questions in 6 sections (Quran, Ramadan, the Three Principles, Seerah, prophets, hadith), in Arabic, English and French, each with its source.</td></tr>
+            <tr><td><a href="/api/quiz/quizzer.json"><code>/api/quiz/quizzer.json</code></a></td><td>The question sets of <a href="https://quizzer.one">quizzer.one</a> (Arabic): about 800 questions on Imam al-Bukhari, the abridged Bukhari, the summary of Muslim, the Three Principles, Ramadan and the Quran, by Nuqayah and sunnty, shared with their permission.</td></tr>
+            <tr><td><a href="/api/fawaid/books.json"><code>/api/fawaid/books.json</code></a></td><td>«فوائد منتقاة»: 7 books of short benefits (Ibn al-Qayyim, Ibn Rajab, Ibn al-Jawzi, al-Ghazali, Fath al-Bari, Ramadan, short videos), 5,582 in all, in Arabic; each book in <code>/api/fawaid/{id}.json</code>.</td></tr>
+            <tr><td><a href="/api/ibnkathir/ibnkathir.json"><code>/api/ibnkathir/ibnkathir.json</code></a></td><td>«مقتطفات الفوائد من تفسير ابن كثير»: 29 insights from the tafsir of Ibn Kathir, each with its title and text, in Arabic.</td></tr>
+            <tr><td><a href="/api/zahrawayn/zahrawayn.json"><code>/api/zahrawayn/zahrawayn.json</code></a></td><td>«تفسير الزهراوين» (al-Fatiha, al-Baqara, Al ʿImran) by Muhammad Salih al-Munajjid and the team of Zad: its 3,984 benefits in order, each with its verses (<code>surah:ayah</code>) and the page of the PDF, in Arabic. Recovered from the PDF: a few words may still be wrong.</td></tr>
+            <tr><td><a href="/api/wasaya/wasaya.json"><code>/api/wasaya/wasaya.json</code></a></td><td>«100 وصية نبوية»: 102 counsels of the Prophet ﷺ (number 49 is missing from the source; 101–103, on istighfar, were added from a short video), each with its title, text and reference, in Arabic.</td></tr>
+            <tr><td><a href="/api/sabr/sabr.json"><code>/api/sabr/sabr.json</code></a></td><td>«الصبر والرضا»: 28 verses, hadiths and sayings on patience, 11 with their explanation, in Arabic.</td></tr>
+            <tr><td><a href="/api/qiyamsalaf/qiyamsalaf.json"><code>/api/qiyamsalaf/qiyamsalaf.json</code></a></td><td>«قيام الليل»: 36 entries on the night prayer (Riyad al-Salihin with its explanation, and the sayings of the salaf), in Arabic.</td></tr>
+            <tr><td><a href="/api/ahdath/ahdath.json"><code>/api/ahdath/ahdath.json</code></a></td><td>«ترتيب أحداث السيرة النبوية»: 434 events in order, from the birth to the year 11, then the expeditions, scribes, envoys, delegations, wives, children and uncles, in Arabic.</td></tr>
+            <tr><td><a href="/api/salaf/salaf.json"><code>/api/salaf/salaf.json</code></a></td><td>«حياة السلف بين القول والعمل»: 2,345 sayings and deeds of the salaf in 172 topics, each with its book, in Arabic.</td></tr>
+            <tr><td><a href="/api/suwar/stories.json"><code>/api/suwar/stories.json</code></a></td><td>«صور من حياة الصحابة» (ʿAbd al-Rahman Raʾfat al-Basha): 108 stories; each in <code>/api/suwar/{n}.json</code> with its screens and the meaning of its words, the whole book in <code>/api/suwar/suwar.json</code>, in Arabic.</td></tr>
+            <tr><td><a href="/api/qulub/articles.json"><code>/api/qulub/articles.json</code></a></td><td>«طب القلوب»: 201 articles in 11 series on the heart, its illnesses and their cures; each in <code>/api/qulub/{n}.json</code>, every screen in <code>/api/qulub/qulub.json</code>, in Arabic.</td></tr>
+            <tr><td><a href="/api/azkar/azkar.json"><code>/api/azkar/azkar.json</code></a></td><td>Morning and evening adhkar with their virtues.</td></tr>
+            <tr><td><a href="/api/names/names.json"><code>/api/names/names.json</code></a></td><td>The 99 Names of Allah: Arabic, transliteration, English and French.</td></tr>
+            <tr><td><a href="/api/geo/cities.json"><code>/api/geo/cities.json</code></a></td><td>31,000+ cities: English, Arabic and French names, country, position, time zone (2 MB).</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Example</h2>
+        <pre><code>const res = await fetch('https://bayanbook.com/api/quran/editions/fra-muhammadhamidul/112.json');
+const { chapter } = await res.json();
+// [{ chapter: 112, verse: 1, text: "Dis: «Il est Allah, Unique" }, …]</code></pre>
+    </section>
+
+    <section>
+        <h2>Sources and licences</h2>
+        <ul>
+            <li>Quran and hadith texts: <a href="https://github.com/fawazahmed0/quran-api">fawazahmed0/quran-api</a> and
+                <a href="https://github.com/fawazahmed0/hadith-api">fawazahmed0/hadith-api</a>, with the source of each edition in <code>editions.json</code>.</li>
+            <li>Cities: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.</li>
+            <li>Hisn al-Muslim: <a href="https://hisnmuslim.com">hisnmuslim.com</a>.</li>
+            <li>Surah goals: «لمحات قرآنية» on <a href="https://kalemtayeb.com/safahat/sub/872">kalemtayeb.com</a>, fetched with <code>scripts/fetch_goals.py</code>.</li>
+            <li>Order of the surahs: «أسرار ترتيب القرآن» on <a href="https://kalemtayeb.com/quran/section/173">kalemtayeb.com</a>, fetched with <code>scripts/fetch_tartib.py</code>.</li>
+            <li>Kids: «ما لا يسع أطفال المسلمين جهله» on <a href="https://kids.islamenc.com/ar">kids.islamenc.com</a>, fetched with <code>scripts/fetch_kids.py</code>.</li>
+            <li>Selected benefits: category «فوائد منتقاة» of <a href="https://faidah.app/category/103">faidah.app</a>, fetched with <code>scripts/fetch_fawaid.py</code>.</li>
+            <li>Ibn Kathir insights: «مقتطفات الفوائد من تفسير ابن كثير» on <a href="https://kalemtayeb.com/quran/section/202">kalemtayeb.com</a>, fetched with <code>scripts/fetch_ibnkathir.py</code>.</li>
+            <li>Tafsir al-Zahrawayn: the book's <a href="https://files.zadapps.info/almunajjid.com/attachment/books/tafsir-al-zahrawain.pdf">PDF</a> (almunajjid.com), extracted with <code>scripts/zahrawayn/</code>: the letter swaps of its fonts repaired against a vocabulary of the hosted Arabic texts, the verses decoded from its mushaf (QCF) glyphs.</li>
+            <li>Prophetic counsels: «100 وصية نبوية» on <a href="https://kalemtayeb.com/ahadeeth/section/160">kalemtayeb.com</a>, fetched with <code>scripts/fetch_wasaya.py</code>.</li>
+            <li>Patience and the night prayer: favourites lists «الصبر والرضا» and «قيام الليل» on kalemtayeb.com (<a href="https://kalemtayeb.com/favs/49">49</a>, <a href="https://kalemtayeb.com/favs/42">42</a>), fetched with <code>scripts/fetch_favs.py</code>.</li>
+            <li>Seerah year by year: «ترتيب أحداث السيرة النبوية» on <a href="https://kalemtayeb.com/hekam/section/131">kalemtayeb.com</a>, fetched with <code>scripts/fetch_hekam.py 131 ahdath</code>.</li>
+            <li>The salaf: «حياة السلف بين القول والعمل» on <a href="https://kalemtayeb.com/hekam/section/143">kalemtayeb.com</a>, fetched with <code>scripts/fetch_hekam.py 143 salaf</code>.</li>
+            <li>Lives of the Companions: «صور من حياة الصحابة» on <a href="https://kalemtayeb.com/safahat/sub/3474">kalemtayeb.com</a>, fetched with <code>scripts/fetch_suwar.py</code>.</li>
+            <li>Medicine of the hearts: «طب القلوب» on <a href="https://kalemtayeb.com/safahat/section/86">kalemtayeb.com</a>, fetched with <code>scripts/fetch_qulub.py</code>.</li>
+        </ul>
+        <p>The files are rebuilt with <code>scripts/build_api.py</code>.</p>
+    </section>
+</main>
+<script>if(/(^|\.)najat\.online$/.test(location.hostname)){document.title='Najat API';document.querySelectorAll('.brand').forEach(function(e){e.textContent='Najat'})}</script>
+</body>
+</html>

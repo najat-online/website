@@ -1,0 +1,197 @@
+import { makeGuideApp, t } from '../lib/guide.js';
+import { saveProgress } from '../lib/store.js';
+
+// Khushu in prayer: 33 means, after «٣٣ سببًا للخشوع في الصلاة» by Muhammad Salih al-Munajjid,
+// in his two parts: what brings khushu, and what drives distraction away. Hadith numbers checked in /api/hadith.
+const N = (en, ar, fr, ten, tar, tfr) => ({ title: t(en, ar, fr), text: t(ten, tar, tfr) });
+const C = (en, ar, fr, tag) => ({ text: t(en, ar, fr), tag });
+
+const DOC = {
+    lead: t('Khushu is the heart standing before Allah, humbled and present, and the limbs falling still with it. It is the soul of the prayer: you get from your prayer what you were present for.',
+        'الخشوع قيام القلب بين يدي الله خاضعًا حاضرًا، وسكون الجوارح تبعًا له. وهو روح الصلاة: ليس لك من صلاتك إلا ما عقلت منها.',
+        'Le khouchouʿ, c’est le cœur debout devant Allah, humble et présent, et les membres qui s’apaisent avec lui. C’est l’âme de la prière : vous n’en recevez que ce à quoi vous étiez présent.'),
+    sections: [
+        {
+            id: 'why', icon: 'favorite', title: t('Why it matters', 'منزلة الخشوع', 'Pourquoi il compte'),
+            blocks: [
+                { verse: [23, 1, 2] },
+                { verse: [2, 45, 46] },
+                { hadith: { text: t('“No Muslim attends an obligatory prayer and perfects its wudu, its khushu and its bowing, but it is an expiation for the sins before it, as long as no major sin is committed; and that is for all time.”',
+                    '«مَا مِنِ امْرِئٍ مُسْلِمٍ تَحْضُرُهُ صَلَاةٌ مَكْتُوبَةٌ فَيُحْسِنُ وُضُوءَهَا وَخُشُوعَهَا وَرُكُوعَهَا إِلَّا كَانَتْ كَفَّارَةً لِمَا قَبْلَهَا مِنَ الذُّنُوبِ مَا لَمْ يُؤْتِ كَبِيرَةً، وَذَلِكَ الدَّهْرَ كُلَّهُ».',
+                    '« Tout musulman qui assiste à une prière prescrite et en parfait les ablutions, le recueillement et l’inclinaison, elle expie les péchés qui la précèdent, tant qu’il ne commet pas de grand péché ; et cela pour toujours. »'),
+                    ref: t('Muslim 228 (ʿUthman)', 'مسلم ٢٢٨ (عثمان)', 'Mouslim 228 (ʿOuthman)') } },
+                { p: t('The scholars agree that khushu is asked of every one praying. Most hold that a prayer without it still counts, while its reward is cut by what the heart missed. So do not leave the prayer because your mind wanders: come back to it, again and again.',
+                    'اتفق العلماء على أن الخشوع مطلوب من كل مصلٍّ، والجمهور على أن الصلاة تصح بدونه وينقص أجرها بقدر ما غاب القلب. فلا تترك الصلاة لأن ذهنك يشرد: ارجع إليها مرة بعد مرة.',
+                    'Les savants s’accordent à dire que le khouchouʿ est demandé à quiconque prie. La plupart jugent la prière valide sans lui, mais sa récompense diminue de ce que le cœur a manqué. Ne quittez donc pas la prière parce que l’esprit s’égare : revenez-y, encore et encore.') }
+            ]
+        },
+        {
+            id: 'bring', icon: 'add_circle', title: t('Eighteen things that bring it', 'ثمانية عشر سببًا تجلبه', 'Dix-huit choses qui l’apportent'),
+            blocks: [
+                { steps: [
+                    N('Get ready for it', 'الاستعداد للصلاة', 'S’y préparer',
+                        'Answer the adhan, make duʿa between the adhan and the iqama (Abu Dawud 521), make wudu well with siwak, wear clean clothes, and come early with calm. “Whoever makes wudu like this wudu of mine, then prays two rakʿas without talking to himself in them, his past sins are forgiven” (Bukhari 159).',
+                        'ردّد الأذان، وادعُ بين الأذان والإقامة (أبو داود ٥٢١)، وأحسن الوضوء مع السواك، والبس نظيفًا، وبكّر بسكينة. «مَنْ تَوَضَّأَ نَحْوَ وُضُوئِي هَذَا ثُمَّ صَلَّى رَكْعَتَيْنِ لَا يُحَدِّثُ فِيهِمَا نَفْسَهُ غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ» (البخاري ١٥٩).',
+                        'Répondez à l’adhan, invoquez entre l’adhan et l’iqama (Abou Daoud 521), faites bien vos ablutions avec le siwak, portez des habits propres et venez tôt, calmement. « Celui qui fait les ablutions comme moi puis prie deux rakʿas sans se parler à lui-même, ses péchés passés sont pardonnés » (Boukhari 159).'),
+                    N('Be still in every position', 'الطمأنينة', 'Se poser dans chaque position',
+                        'Let every bone settle in its place before moving on. The Prophet ﷺ told the man who prayed badly to go back and pray, for he had not prayed, and taught him to be still in bowing, standing, prostrating and sitting (Bukhari 757).',
+                        'حتى يستقر كل عظم في موضعه قبل أن تنتقل. قال ﷺ للمسيء صلاته: «ارْجِعْ فَصَلِّ فَإِنَّكَ لَمْ تُصَلِّ»، وعلّمه الطمأنينة في الركوع والقيام والسجود والجلوس (البخاري ٧٥٧).',
+                        'Que chaque os retrouve sa place avant de passer à la suite. Le Prophète ﷺ a dit à celui qui priait mal de recommencer, car il n’avait pas prié, et lui a appris à se poser dans chaque position (Boukhari 757).'),
+                    N('Remember death', 'تذكر الموت', 'Se souvenir de la mort',
+                        '“When you stand for your prayer, pray the prayer of one bidding farewell” (Ibn Majah 4171). It may be your last.',
+                        '«إِذَا قُمْتَ فِي صَلَاتِكَ فَصَلِّ صَلَاةَ مُوَدِّعٍ» (ابن ماجه ٤١٧١). لعلها آخر صلاة.',
+                        '« Quand tu te lèves pour prier, prie la prière de celui qui fait ses adieux » (Ibn Maja 4171). C’est peut-être la dernière.'),
+                    N('Understand what you say', 'تدبر ما تقرأ وتقول', 'Comprendre ce que vous dites',
+                        'Learn the meaning of al-Fatiha, the short surahs and the words of bowing and prostration. Repeat a verse that moves you: he ﷺ stood a whole night repeating one verse (5:118).',
+                        'تعلّم معنى الفاتحة وقصار السور وأذكار الركوع والسجود. وردّد الآية التي تحرّكك: قام ﷺ ليلة كاملة يردد آية واحدة (المائدة ١١٨).',
+                        'Apprenez le sens de la Fatiha, des courtes sourates et des formules de l’inclinaison et de la prosternation. Répétez un verset qui vous touche : il ﷺ a passé une nuit entière à répéter un seul verset (5:118).'),
+                    N('Pause at the end of each verse', 'الوقوف عند رؤوس الآي', 'S’arrêter à la fin de chaque verset',
+                        'Umm Salama described his recitation verse by verse: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ» then a pause, «الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ» then a pause (Abu Dawud 4001).',
+                        'وصفت أم سلمة قراءته آية آية: «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ» ثم يقف، «الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ» ثم يقف (أبو داود ٤٠٠١).',
+                        'Oumm Salama a décrit sa récitation verset par verset : «بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ» puis une pause, «الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ» puis une pause (Abou Daoud 4001).'),
+                    N('Recite slowly and beautifully', 'ترتيل القراءة وتحسين الصوت', 'Réciter lentement et joliment',
+                        '“And recite the Quran with measured recitation” (73:4). A slow, beautiful voice holds the heart.',
+                        '﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾ (المزمل ٤). والصوت الحسن المتأني يمسك القلب.',
+                        '« Et récite le Coran lentement et clairement » (73:4). Une voix lente et belle retient le cœur.'),
+                    N('Know that He answers you', 'أن تعلم أن الله يجيبك', 'Savoir qu’Il vous répond',
+                        'Allah said: “I have divided the prayer between Me and My servant in two halves… When he says ‘All praise is for Allah, Lord of the worlds’, Allah says: My servant has praised Me” (Muslim 395). Pause and hear the answer.',
+                        'قال الله: «قَسَمْتُ الصَّلَاةَ بَيْنِي وَبَيْنَ عَبْدِي نِصْفَيْنِ… فَإِذَا قَالَ الْعَبْدُ: الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، قَالَ اللَّهُ: حَمِدَنِي عَبْدِي» (مسلم ٣٩٥). فتمهّل لتسمع الجواب.',
+                        'Allah a dit : « J’ai partagé la prière entre Moi et Mon serviteur en deux moitiés… Quand il dit “Louange à Allah, Seigneur des mondes”, Allah dit : Mon serviteur M’a loué » (Mouslim 395). Marquez une pause pour entendre la réponse.'),
+                    N('Pray toward a sutra', 'الصلاة إلى سترة', 'Prier vers une soutra',
+                        'It stops your gaze and keeps people from passing in front of you. See the sutra app.',
+                        'تحبس بصرك وتمنع المرور بين يديك. انظر تطبيق السترة.',
+                        'Elle arrête le regard et empêche de passer devant vous. Voir l’application de la soutra.'),
+                    N('Right hand over the left, on the chest', 'وضع اليمنى على اليسرى', 'La main droite sur la gauche',
+                        'The stance of the humble asking. (Malikis are known to let the arms hang; the hands placed is the view of the majority, and of many Malikis in voluntary prayer.)',
+                        'هيئة الذليل السائل. (والمشهور عند المالكية السدل، والقبض قول الجمهور وكثير من المالكية في النافلة.)',
+                        'La posture de l’humble qui demande. (Les malikites sont connus pour laisser les bras le long du corps ; poser les mains est l’avis de la majorité, et de nombreux malikites dans la prière surérogatoire.)'),
+                    N('Look at the place of prostration', 'النظر إلى موضع السجود', 'Regarder l’endroit de la prosternation',
+                        'And at the index finger in the tashahhud. A fixed gaze is a gathered heart.',
+                        'وإلى السبابة في التشهد. فالبصر المجتمع قلب مجتمع.',
+                        'Et l’index pendant le tachahhoud. Un regard posé, c’est un cœur rassemblé.'),
+                    N('Move the index finger in the tashahhud', 'تحريك السبابة', 'Lever l’index au tachahhoud',
+                        'Pointing toward the qibla, as a reminder of tawhid; the schools differ on moving it or only raising it.',
+                        'مشيرًا بها إلى القبلة تذكيرًا بالتوحيد؛ واختلفت المذاهب بين تحريكها والإشارة بها فقط.',
+                        'Pointé vers la qibla, en rappel de l’unicité ; les écoles divergent entre le bouger et seulement le lever.'),
+                    N('Vary the surahs and the words', 'التنويع في السور والأذكار', 'Varier les sourates et les formules',
+                        'Learn several opening duʿas, several words for bowing and prostration, and several surahs: the same words every day become habit without the heart.',
+                        'احفظ أكثر من دعاء استفتاح، وأكثر من ذكر للركوع والسجود، وسورًا متعددة: فالكلمات نفسها كل يوم تصير عادة بلا قلب.',
+                        'Apprenez plusieurs invocations d’ouverture, plusieurs formules d’inclinaison et de prosternation, et plusieurs sourates : les mêmes mots chaque jour deviennent une habitude sans cœur.'),
+                    N('Answer the verses', 'التفاعل مع الآيات', 'Répondre aux versets',
+                        'In the night prayer he ﷺ glorified at a verse of glorification, asked at a verse of asking, and sought refuge at a verse of punishment (Muslim 772). Prostrate where a verse of prostration comes.',
+                        'كان ﷺ في قيام الليل إذا مر بآية فيها تسبيح سبّح، وإذا مر بسؤال سأل، وإذا مر بتعوذ تعوذ (مسلم ٧٧٢). واسجد عند آية السجدة.',
+                        'Dans la prière de nuit, il ﷺ glorifiait à un verset de glorification, demandait à un verset de demande, et cherchait refuge à un verset de châtiment (Mouslim 772). Prosternez-vous au verset de prosternation.'),
+                    N('Seek refuge from Satan', 'الاستعاذة من الشيطان', 'Chercher refuge contre Satan',
+                        'When ʿUthman ibn Abi l-ʿAs complained that Satan confused his prayer, he ﷺ said: “That is a devil called Khinzab. When you feel him, seek refuge in Allah from him and spit lightly to your left three times.” He did, and it left him (Muslim 2203).',
+                        'شكا عثمان بن أبي العاص أن الشيطان يلبّس عليه صلاته، فقال ﷺ: «ذَاكَ شَيْطَانٌ يُقَالُ لَهُ خِنْزَبٌ، فَإِذَا أَحْسَسْتَهُ فَتَعَوَّذْ بِاللَّهِ مِنْهُ، وَاتْفُلْ عَلَى يَسَارِكَ ثَلَاثًا». ففعل فأذهبه الله عنه (مسلم ٢٢٠٣).',
+                        'Quand ʿOuthman ibn Abi l-ʿAs se plaignit que Satan troublait sa prière, il ﷺ dit : « C’est un diable appelé Khinzab. Quand tu le sens, cherche refuge auprès d’Allah contre lui et crache légèrement à ta gauche trois fois. » Il le fit, et cela le quitta (Mouslim 2203).'),
+                    N('Think of how the Companions prayed', 'تأمل صلاة السلف', 'Penser à la prière des Compagnons',
+                        'Ibn al-Zubayr stood in prayer like a post, and birds landed on his back. Abu Bakr wept until people could not hear his recitation.',
+                        'كان ابن الزبير إذا قام في الصلاة كأنه عود، حتى تقع الطير على ظهره. وكان أبو بكر يبكي حتى لا يُسمع الناس من البكاء.',
+                        'Ibn az-Zoubayr se tenait dans la prière comme un poteau, au point que les oiseaux se posaient sur son dos. Abou Bakr pleurait au point qu’on n’entendait plus sa récitation.'),
+                    N('Know what khushu brings', 'معرفة ثمرات الخشوع', 'Savoir ce que le khouchouʿ apporte',
+                        'Its sins wiped away (Muslim 228), a prayer that lightens your burdens instead of adding one: “Give us rest with it, Bilal.”',
+                        'تُكفّر به الذنوب (مسلم ٢٢٨)، وتصير الصلاة راحة لا عبئًا: «أَرِحْنَا بِهَا يَا بِلَالُ».',
+                        'Les péchés effacés (Mouslim 228), et une prière qui repose au lieu de peser : « Repose-nous par elle, Bilal. »'),
+                    N('Ask in the prostration', 'الدعاء في السجود', 'Demander dans la prosternation',
+                        '“The servant is closest to his Lord when he is prostrating, so make much duʿa” (Muslim 482). Ask for what you truly need: it wakes the heart.',
+                        '«أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ» (مسلم ٤٨٢). اسأل ما تحتاجه حقًّا، فإنه يوقظ القلب.',
+                        '« Le serviteur n’est jamais aussi proche de son Seigneur que lorsqu’il est prosterné : multipliez donc les invocations » (Mouslim 482). Demandez ce dont vous avez vraiment besoin : cela réveille le cœur.'),
+                    N('The words after the prayer', 'الأذكار بعد الصلاة', 'Les formules après la prière',
+                        'They keep the light of the prayer in the heart, and prepare it for the next one.',
+                        'تحفظ نور الصلاة في القلب، وتهيئه للصلاة التالية.',
+                        'Elles gardent la lumière de la prière dans le cœur, et le préparent à la suivante.')
+                ] }
+            ]
+        },
+        {
+            id: 'remove', icon: 'do_not_disturb_on', title: t('Fifteen things that drive it away', 'خمسة عشر مانعًا تدفعه', 'Quinze choses qui le chassent'),
+            blocks: [
+                { steps: [
+                    N('Clear the place', 'إزالة ما يشغل في المكان', 'Dégager l’endroit',
+                        '“Remove this curtain of yours from us: its pictures keep coming before me in my prayer” (Bukhari 374). Pictures, noise, a ringing phone.',
+                        '«أَمِيطِي عَنَّا قِرَامَكِ هَذَا، فَإِنَّهُ لَا تَزَالُ تَصَاوِيرُهُ تَعْرِضُ لِي فِي صَلَاتِي» (البخاري ٣٧٤). الصور والضجيج والهاتف.',
+                        '« Retire de devant nous ce rideau : ses images ne cessent de m’apparaître dans ma prière » (Boukhari 374). Images, bruit, téléphone qui sonne.'),
+                    N('No busy patterns on your clothes', 'لا ثوب فيه نقوش', 'Pas de motifs chargés sur les habits',
+                        'He ﷺ took off a patterned garment: “It distracted me just now from my prayer” (Bukhari 373). Prayer rugs too: the plainer, the better.',
+                        'نزع ﷺ خميصة لها أعلام وقال: «فَإِنَّهَا أَلْهَتْنِي آنِفًا عَنْ صَلَاتِي» (البخاري ٣٧٣). وكذلك السجاد: كلما كان أبسط كان أفضل.',
+                        'Il ﷺ a ôté un vêtement à motifs : « Il m’a distrait tout à l’heure de ma prière » (Boukhari 373). De même pour les tapis : le plus sobre est le mieux.'),
+                    N('Not with food you want before you', 'لا صلاة بحضرة الطعام', 'Pas devant un repas désiré',
+                        '“There is no prayer when food is served, nor when one is holding back the two needs” (Muslim 560). Eat first, if the time allows.',
+                        '«لَا صَلَاةَ بِحَضْرَةِ الطَّعَامِ، وَلَا وَهُوَ يُدَافِعُهُ الْأَخْبَثَانِ» (مسلم ٥٦٠). كُل أولًا إن اتسع الوقت.',
+                        '« Pas de prière quand le repas est servi, ni en se retenant des deux besoins » (Mouslim 560). Mangez d’abord, si le temps le permet.'),
+                    N('Not while needing the toilet', 'لا وهو حاقن', 'Pas en se retenant',
+                        'Same hadith: go first, then pray with an empty mind.',
+                        'الحديث نفسه: اقضِ حاجتك أولًا ثم صلِّ بذهن فارغ.',
+                        'Même hadith : allez d’abord aux toilettes, puis priez l’esprit libre.'),
+                    N('Not while overcome by sleep', 'لا وقد غلبه النعاس', 'Pas en tombant de sommeil',
+                        '“When one of you dozes while praying, let him sleep until it leaves him: praying while drowsy, he may mean to ask forgiveness and curse himself instead” (Bukhari 212). For voluntary night prayer; the obligatory one is not delayed past its time.',
+                        '«إِذَا نَعَسَ أَحَدُكُمْ وَهُوَ يُصَلِّي فَلْيَرْقُدْ حَتَّى يَذْهَبَ عَنْهُ النَّوْمُ…» (البخاري ٢١٢). وهذا في النافلة؛ ولا تؤخر الفريضة عن وقتها.',
+                        '« Quand l’un de vous somnole en priant, qu’il dorme jusqu’à ce que le sommeil le quitte… » (Boukhari 212). Pour la prière surérogatoire ; on ne retarde pas la prescrite au-delà de son temps.'),
+                    N('Not behind people talking', 'لا خلف المتحدث', 'Pas derrière des gens qui parlent',
+                        'Their talk pulls at your ears. Choose a quiet corner.',
+                        'حديثهم يشد سمعك. اختر زاوية هادئة.',
+                        'Leur conversation attire l’oreille. Choisissez un coin calme.'),
+                    N('Do not keep smoothing the ground', 'لا تسوية الحصى', 'Ne pas lisser le sol sans cesse',
+                        '“Do not wipe the ground while you pray; if you must, then once” (Muslim 546). The same goes for fixing your clothes and hair.',
+                        '«لَا تَمْسَحِ الْحَصَى وَأَنْتَ تُصَلِّي، فَإِنْ كُنْتَ لَا بُدَّ فَاعِلًا فَوَاحِدَةً» (مسلم ٥٤٦). ومثله إصلاح الثياب والشعر.',
+                        '« N’essuie pas le sol pendant que tu pries ; si tu dois le faire, une seule fois » (Mouslim 546). De même pour arranger ses habits et ses cheveux.'),
+                    N('Do not recite loudly over others', 'لا تشوش على غيرك', 'Ne pas couvrir les autres',
+                        '“Each of you is in private talk with his Lord, so do not disturb one another, nor raise your voices over one another in recitation” (Abu Dawud 1332).',
+                        '«أَلَا إِنَّ كُلَّكُمْ مُنَاجٍ رَبَّهُ، فَلَا يُؤْذِيَنَّ بَعْضُكُمْ بَعْضًا، وَلَا يَرْفَعْ بَعْضُكُمْ عَلَى بَعْضٍ فِي الْقِرَاءَةِ» (أبو داود ١٣٣٢).',
+                        '« Chacun de vous parle en secret à son Seigneur : ne vous gênez pas les uns les autres et n’élevez pas la voix les uns sur les autres en récitant » (Abou Daoud 1332).'),
+                    N('Do not turn your head', 'ترك الالتفات', 'Ne pas tourner la tête',
+                        'Asked about turning in prayer, he ﷺ said: “It is something Satan snatches from the servant’s prayer” (Bukhari 751).',
+                        'سُئل ﷺ عن الالتفات في الصلاة فقال: «هُوَ اخْتِلَاسٌ يَخْتَلِسُهُ الشَّيْطَانُ مِنْ صَلَاةِ الْعَبْدِ» (البخاري ٧٥١).',
+                        'Interrogé sur le fait de se retourner dans la prière, il ﷺ dit : « C’est un larcin que Satan dérobe à la prière du serviteur » (Boukhari 751).'),
+                    N('Do not look up to the sky', 'لا رفع البصر إلى السماء', 'Ne pas lever les yeux au ciel',
+                        '“What is wrong with people who raise their eyes to the sky in their prayer? Let them stop, or their sight will be snatched away” (Bukhari 750).',
+                        '«مَا بَالُ أَقْوَامٍ يَرْفَعُونَ أَبْصَارَهُمْ إِلَى السَّمَاءِ فِي صَلَاتِهِمْ… لَيَنْتَهُنَّ عَنْ ذَلِكَ أَوْ لَتُخْطَفَنَّ أَبْصَارُهُمْ» (البخاري ٧٥٠).',
+                        '« Qu’ont donc des gens à lever les yeux au ciel dans leur prière ? Qu’ils cessent, ou leur vue leur sera ravie » (Boukhari 750).'),
+                    N('Do not spit in front of you', 'لا يبصق أمامه', 'Ne pas cracher devant soi',
+                        'You are facing your Lord. If you must, to the left or under your foot, into a tissue today.',
+                        'فأنت تناجي ربك. فإن احتجت فعن يسارك أو تحت قدمك، وفي منديل اليوم.',
+                        'Vous faites face à votre Seigneur. Si besoin, à gauche ou sous le pied, et aujourd’hui dans un mouchoir.'),
+                    N('Hold back a yawn', 'كظم التثاؤب', 'Retenir le bâillement',
+                        '“When one of you yawns in prayer, let him hold it back as much as he can, for Satan enters” (Muslim 2995). Put a hand over the mouth.',
+                        '«إِذَا تَثَاوَبَ أَحَدُكُمْ فِي الصَّلَاةِ فَلْيَكْظِمْ مَا اسْتَطَاعَ، فَإِنَّ الشَّيْطَانَ يَدْخُلُ» (مسلم ٢٩٩٥). وضع يدك على فمك.',
+                        '« Quand l’un de vous bâille en priant, qu’il se retienne autant qu’il peut, car Satan entre » (Mouslim 2995). Mettez la main devant la bouche.'),
+                    N('No hands on the hips', 'ترك الاختصار', 'Pas les mains sur les hanches',
+                        'He ﷺ forbade praying with the hands on the hips (Bukhari 1219).',
+                        'نهى ﷺ أن يصلي الرجل مختصرًا، أي واضعًا يده على خاصرته (البخاري ١٢١٩).',
+                        'Il ﷺ a interdit de prier les mains sur les hanches (Boukhari 1219).'),
+                    N('Do not let the garment trail', 'ترك السدل', 'Ne pas laisser traîner le vêtement',
+                        'He ﷺ forbade sadl in prayer (Abu Dawud 643): a cloth thrown over the shoulders and left hanging loose, and covering the mouth.',
+                        'نهى ﷺ عن السدل في الصلاة وأن يغطي الرجل فاه (أبو داود ٦٤٣).',
+                        'Il ﷺ a interdit le sadl dans la prière (Abou Daoud 643) : une étoffe jetée sur les épaules et laissée pendre, et se couvrir la bouche.'),
+                    N('Do not pray like animals move', 'ترك التشبه بالحيوانات', 'Ne pas imiter les animaux',
+                        'He ﷺ forbade pecking like a crow and spreading the forearms like a beast of prey (Abu Dawud 862): no rushed prostration, elbows raised off the ground.',
+                        'نهى ﷺ عن نقرة الغراب وافتراش السبع (أبو داود ٨٦٢): لا سجود مستعجلًا، وارفع ذراعيك عن الأرض.',
+                        'Il ﷺ a interdit de picorer comme le corbeau et d’étaler les avant-bras comme le fauve (Abou Daoud 862) : pas de prosternation précipitée, avant-bras décollés du sol.')
+                ] }
+            ]
+        },
+        {
+            id: 'mine', icon: 'checklist', title: t('My next prayer', 'صلاتي القادمة', 'Ma prochaine prière'),
+            blocks: [
+                { check: { id: 'khushu.next', items: [
+                    C('Phone on silent and out of sight', 'الهاتف صامت وبعيد عن النظر', 'Téléphone en silencieux et hors de vue', 'practical'),
+                    C('Wudu made calmly, then the duʿa after it', 'وضوء على مهل ثم الذكر بعده', 'Ablutions faites calmement, puis l’invocation qui suit', 'sunnah'),
+                    C('In place before the iqama, with a sutra', 'في مكاني قبل الإقامة وأمامي سترة', 'En place avant l’iqama, avec une soutra', 'sunnah'),
+                    C('I know the meaning of what I will recite', 'أعرف معنى ما سأقرأ', 'Je connais le sens de ce que je vais réciter', 'practical'),
+                    C('Still in every position: “Subhana Rabbiya l-ʿAzim” three times, unhurried', 'طمأنينة في كل ركن: «سبحان ربي العظيم» ثلاثًا على مهل', 'Posé dans chaque position : « Soubhana Rabbiya l-ʿAzim » trois fois, sans hâte', 'rite'),
+                    C('One real request in prostration', 'دعاء حقيقي واحد في السجود', 'Une vraie demande dans la prosternation', 'sunnah'),
+                    C('I stayed for the words after the prayer', 'بقيت للأذكار بعد الصلاة', 'Je suis resté pour les formules d’après la prière', 'sunnah')
+                ] } },
+                { tip: t('Pick one of the 33 each week and work on it until it becomes yours. Khushu grows slowly.', 'اختر سببًا من الثلاثة والثلاثين كل أسبوع واعمل عليه حتى يصير لك. فالخشوع ينمو شيئًا فشيئًا.', 'Choisissez un des 33 chaque semaine et travaillez-le jusqu’à ce qu’il devienne vôtre. Le khouchouʿ grandit lentement.') },
+                { links: [
+                    { href: '/taallum-as-salat/', icon: 'accessibility_new', label: t('How to pray', 'صفة الصلاة', 'Comment prier') },
+                    { href: '/sutrat-al-musalli/', icon: 'crop_portrait', label: t('The sutra in prayer', 'سترة المصلي', 'La soutra du priant') },
+                    { href: '/al-mashy-ilal-masjid/', icon: 'directions_walk', label: t('To the mosque', 'إلى المسجد', 'Vers la mosquée') }
+                ] }
+            ]
+        }
+    ]
+};
+
+makeGuideApp('khushu', DOC, { ar: 'الخشوع في الصلاة', en: 'Khushu in prayer', fr: 'Le recueillement dans la prière' }, { saveProgress });
