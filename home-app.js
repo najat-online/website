@@ -60,7 +60,7 @@ const MAX_FAVORITES = 3;
 
 const hijriParts = date => hijri(utcDay(date));
 
-export class AlbayanBookApp extends I18nElement {
+export class HomeApp extends I18nElement {
     static properties = { now: { state: true }, favorites: { state: true } };
 
     static strings = {
@@ -611,4 +611,4 @@ export class AlbayanBookApp extends I18nElement {
     }
 }
 
-customElements.get('albayan-book-app') || customElements.define('albayan-book-app', AlbayanBookApp);
+customElements.get('home-app') || customElements.define('home-app', HomeApp);
