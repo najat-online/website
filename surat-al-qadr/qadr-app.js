@@ -66,8 +66,7 @@ const DOC = {
             blocks: [
                 { hadith: { text: t('“On the morning after it, the sun rises white, without rays.”', '«تَطْلُعُ الشَّمْسُ صَبِيحَةَ يَوْمِهَا بَيْضَاءَ لَا شُعَاعَ لَهَا».', '« Le matin qui la suit, le soleil se lève blanc, sans rayons. »'),
                     ref: t('Muslim 762 (Ubayy ibn Kaʿb)', 'مسلم ٧٦٢ (أبي بن كعب)', 'Mouslim 762 (Oubayy ibn Kaʿb)') } },
-                { p: t('Its signs are mostly seen after it has passed, and its date is not known for sure: so give every odd night its due, and do not wait for a sign to begin.', 'وأكثر علاماتها تُرى بعد انقضائها، وتاريخها غير معلوم يقينًا: فأعطِ كل ليلة وتر حقها، ولا تنتظر علامة لتبدأ.', 'Ses signes se voient surtout après son passage, et sa date n’est pas connue avec certitude : donne donc à chaque nuit impaire son dû, sans attendre un signe pour commencer.') },
-                { tip: t('From «أعمال ليلة القدر كما قاله المفسرون» (saaid.org), checked against the hadiths.', 'من «أعمال ليلة القدر كما قاله المفسرون» (صيد الفوائد)، مع مراجعة الأحاديث.', 'D’après «أعمال ليلة القدر كما قاله المفسرون» (saaid.org), vérifié avec les hadiths.'), icon: 'menu_book' }
+                { p: t('Its signs are mostly seen after it has passed, and its date is not known for sure: so give every odd night its due, and do not wait for a sign to begin.', 'وأكثر علاماتها تُرى بعد انقضائها، وتاريخها غير معلوم يقينًا: فأعطِ كل ليلة وتر حقها، ولا تنتظر علامة لتبدأ.', 'Ses signes se voient surtout après son passage, et sa date n’est pas connue avec certitude : donne donc à chaque nuit impaire son dû, sans attendre un signe pour commencer.') }
             ]
         }
     ]

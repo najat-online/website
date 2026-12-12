@@ -28,6 +28,13 @@ export const REMINDERS = [
     // Seasonal reminders (season: the Hijri days they belong to) are the reminder of the day in their season,
     // and are shown only then.
     {
+        id: 'nisf', icon: 'brightness_2', color: appById('shaban').color, href: '/shahr-shaban/#nisf', season: h => h.m === 8 && (h.d === 14 || h.d === 15),
+        title: t('The night of mid-Shaʿban: clean your heart', 'ليلة النصف من شعبان: صفِّ قلبك', 'La nuit de la mi-Chaʿban : purifie ton cœur'),
+        text: t('Forgiveness is withheld from one who holds hatred: forgive, reconcile, and pray ʿIsha and Fajr in congregation. No special prayer for this night is authentic.', 'يُحرم المغفرةَ المشاحنُ: فسامح وأصلح، وصلِّ العشاء والفجر في جماعة. ولم تصح لهذه الليلة صلاة مخصوصة.', 'Le pardon est retenu à celui qui garde de la haine : pardonne, réconcilie-toi, et prie le ʿIcha et le Fajr en assemblée. Aucune prière particulière n’est authentique pour cette nuit.'),
+        links: [{ href: '/shahr-shaban/#nisf', icon: 'brightness_2', label: t('The night of mid-Shaʿban', 'ليلة النصف من شعبان', 'La nuit de la mi-Chaʿban') }],
+        proof: t('Ibn Majah 1390; Muslim 2565, 656', 'ابن ماجه ١٣٩٠؛ مسلم ٢٥٦٥، ٦٥٦', 'Ibn Maja 1390 ; Mouslim 2565, 656')
+    },
+    {
         id: 'qadr', icon: 'auto_awesome', color: appById('qadr').color, href: '/surat-al-qadr/#deeds', season: h => h.m === 9 && h.d >= 20,
         title: t('The last ten nights: Laylat al-Qadr', 'العشر الأواخر: ليلة القدر', 'Les dix dernières nuits : la Nuit du Destin'),
         text: t('A night better than a thousand months is in the odd nights of these ten. Pray Maghrib and ʿIsha in congregation, stand at night, and ask again and again: “O Allah, You are pardoning and love to pardon, so pardon me.”', 'في وتر هذه العشر ليلة خير من ألف شهر: صلِّ المغرب والعشاء في جماعة، وقُم الليل، وأكثر من: «اللهم إنك عفوّ تحب العفو فاعفُ عني».', 'Une nuit meilleure que mille mois se trouve dans les nuits impaires de ces dix. Prie le Maghrib et le ʿIcha en assemblée, veille la nuit, et répète : « Ô Allah, Tu es Celui qui pardonne et Tu aimes le pardon, alors pardonne-moi. »'),

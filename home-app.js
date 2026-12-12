@@ -26,8 +26,10 @@ const SEASONS = [
       apps: [{ id: 'siyam', label: t3('Fasting Ashura', 'صيام عاشوراء', 'Le jeûne d’Achoura') }] },
     { when: h => h.m === 7, name: t3('Rajab, a sacred month', 'رجب، شهر حرام', 'Rajab, un mois sacré'),
       apps: [{ id: 'rajab' }, { id: 'siyam' }, { id: 'khatma' }] },
+    { when: h => h.m === 8 && h.d < 15, name: t3('Shaʿban, the month people neglect', 'شعبان، شهر يغفل عنه الناس', 'Chaʿban, le mois que l’on néglige'),
+      apps: [{ id: 'shaban' }, { id: 'siyam' }, { id: 'khatma' }] },
     { when: h => h.m === 8 && h.d >= 15, name: t3('Ramadan is coming', 'رمضان على الأبواب', 'Le Ramadan approche'),
-      apps: [{ id: 'ramadan' }, { id: 'siyam' }, { id: 'khatma' }] },
+      apps: [{ id: 'ramadan' }, { id: 'shaban', path: '/shahr-shaban/#ramadan', label: t3('Getting ready for Ramadan', 'الاستعداد لرمضان', 'Se préparer au Ramadan') }, { id: 'siyam' }, { id: 'khatma' }] },
     { when: (h, wd) => wd === 5, name: t3('Friday', 'يوم الجمعة', 'Vendredi'),
       apps: [{ id: 'kahf' }, { id: 'jumua' }, { id: 'duas' }] }
 ];
