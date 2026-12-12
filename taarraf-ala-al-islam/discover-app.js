@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
+import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 import { store, setQuery, getQuery, saveProgress } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import '../lib/verse-modal.js';
@@ -37,7 +38,7 @@ export class DiscoverApp extends I18nElement {
         }
     };
 
-    static styles = [base, css`
+    static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #3e6fa8;
             background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -102,6 +103,7 @@ export class DiscoverApp extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        loadSurahs().then(() => this.requestUpdate(), () => {});
         window.addEventListener('popstate', this._onPop);
         this.remember();
     }
@@ -192,7 +194,7 @@ export class DiscoverApp extends I18nElement {
                 <h1>${pick(s.q, L)}</h1>
             </header>
             <article class="answer">
-                ${s.text.map(p => html`<p>${this.digitsIn(pick(p, L))}</p>`)}
+                ${s.text.map(p => html`<p>${richText(this.digitsIn(pick(p, L)))}</p>`)}
                 ${s.shahada ? html`
                     <section class="shahada card">
                         <small>${this.t('testimony')}</small>
@@ -202,10 +204,10 @@ export class DiscoverApp extends I18nElement {
                     </section>
                     <section class="after">
                         <h2>${this.t('after')}</h2>
-                        <ul>${s.next.map(n => html`<li>${pick(n, L)}</li>`)}</ul>
+                        <ul>${s.next.map(n => html`<li>${richText(pick(n, L))}</li>`)}</ul>
                         <div class="links">${s.links.map(l => html`<a class="btn ghost" href=${l.href}>${icon(l.icon)}${pick(l.label, L)}</a>`)}</div>
                     </section>` : ''}
-                ${s.hadith ? html`<blockquote class="hadith"><span>${pick(s.hadith.text, L)}</span><cite>${this.digitsIn(pick(s.hadith.ref, L))}</cite></blockquote>` : ''}
+                ${s.hadith ? html`<blockquote class="hadith"><span>${richText(pick(s.hadith.text, L))}</span><cite>${richText(this.digitsIn(pick(s.hadith.ref, L)))}</cite></blockquote>` : ''}
                 ${(s.verses || []).map(v => html`<bb-verse-quote s=${v[0]} from=${v[1]} to=${v[2] || v[1]}></bb-verse-quote>`)}
                 ${s.link ? html`<a class="btn ghost" style="justify-self:center" href=${s.link.href}>${icon('menu_book')}${pick(s.link.label, L)}</a>` : ''}
             </article>

@@ -32,7 +32,7 @@ const DOC = {
                 { hadith: { text: t('“The feet of a servant will not move on the Day of Resurrection until he is asked about his life and how he spent it, his knowledge and what he did with it, his wealth — where he earned it and how he spent it — and his body and how he wore it out.”',
                     '«لاَ تَزُولُ قَدَمَا عَبْدٍ يَوْمَ الْقِيَامَةِ حَتَّى يُسْأَلَ عَنْ عُمْرِهِ فِيمَا أَفْنَاهُ، وَعَنْ عِلْمِهِ فِيمَا فَعَلَ، وَعَنْ مَالِهِ مِنْ أَيْنَ اكْتَسَبَهُ وَفِيمَا أَنْفَقَهُ، وَعَنْ جِسْمِهِ فِيمَا أَبْلاَهُ».',
                     '« Les pieds du serviteur ne bougeront pas au Jour de la Résurrection avant qu’il ne soit interrogé sur sa vie et ce qu’il en a fait, sur son savoir et ce qu’il en a fait, sur ses biens — d’où il les a acquis et comment il les a dépensés — et sur son corps et comment il l’a usé. »'),
-                    ref: t('Tirmidhi 2417 (hasan sahih)', 'الترمذي ٢٤١٧ (حسن صحيح)', 'Tirmidhi 2417 (hasan sahih)') } },
+                    ref: t('Tirmidhi 2417 (hasan sahih)', 'الترمذي ٢٤١٧ (حسن صحيح)', 'at-Tirmidhi 2417 (hasan sahih)') } },
                 { cards: [
                     { icon: 'hourglass_bottom', title: t('Your life', 'عمرك', 'Votre vie'), text: t('Where do your days go?', 'فيمَ تذهب أيامك؟', 'Où vont vos journées ?') },
                     { icon: 'school', title: t('Your knowledge', 'علمك', 'Votre savoir'), text: t('Do you act on what you know?', 'هل تعمل بما تعلم؟', 'Agissez-vous selon ce que vous savez ?') },

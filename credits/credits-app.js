@@ -3,7 +3,7 @@ import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
 import { APPS, GROUPS, isShown } from '../lib/apps.js';
 import { SITE_CREDITS, APP_CREDITS } from '../lib/credits.js';
-import { BRAND } from '../lib/brand.js';
+import { BRAND, REPORT_EMAIL, reportMail } from '../lib/brand.js';
 
 // Sources and credits: where every app's content comes from, in one place.
 export class CreditsApp extends I18nElement {
@@ -33,6 +33,8 @@ export class CreditsApp extends I18nElement {
         .app:target { border-color: var(--app-color); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-color) 25%, transparent); }
         .app header { display: flex; align-items: center; gap: 12px; }
         .app header strong { flex: 1; font-size: 1.05rem; }
+        .report p { margin: 10px 0 14px; color: var(--bb-muted); line-height: 1.7; }
+        .report .btn { width: fit-content; direction: ltr; }
         .logo { width: 38px; height: 38px; border-radius: var(--bb-radius); display: grid; place-items: center; color: #fff; background: var(--app-color); flex: none; }
         .app header a { color: var(--bb-muted); font-size: .85rem; display: inline-flex; align-items: center; gap: 2px; }
         ul { list-style: none; display: grid; gap: 8px; }
@@ -66,6 +68,11 @@ export class CreditsApp extends I18nElement {
             <bb-app-bar app="credits" heading=${this.t('title')}></bb-app-bar>
             <main>
                 <p class="intro">${this.t('intro')}</p>
+                <section class="app card report" id="report" style="--app-color:var(--bb-primary)">
+                    <header><span class="logo">${icon('mail')}</span><strong>${this.t('report')}</strong></header>
+                    <p>${this.t('reportHint')}</p>
+                    <a class="btn" href=${reportMail(this.lang, this.t('title'))}>${icon('mail')}${REPORT_EMAIL}</a>
+                </section>
                 ${GROUPS.map(g => html`
                     <h2>${pick(g.name, this.lang)}</h2>
                     ${APPS.filter(a => a.group === g.id && APP_CREDITS[a.id] && isShown(a)).map(a => html`

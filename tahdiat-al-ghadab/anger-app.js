@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon, toast } from '../lib/ui.js';
+import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 import { store, setQuery, getQuery, saveProgress, logActivity, dayKey } from '../lib/store.js';
 import { t } from '../lib/guide.js';
 
@@ -152,7 +153,7 @@ export class AngerApp extends I18nElement {
         }
     };
 
-    static styles = [base, css`
+    static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #968739; }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .seg { width: 100%; }
@@ -226,6 +227,7 @@ export class AngerApp extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        loadSurahs().then(() => this.requestUpdate(), () => {});
         saveProgress('anger', { ar: 'تهدئة الغضب', en: 'Calm your anger', fr: 'Calmer sa colère' });
     }
 
@@ -313,8 +315,8 @@ export class AngerApp extends I18nElement {
                         <h2>${pick(s.title, L)}</h2>
                         ${s.say ? html`<button class="say ar" @click=${() => { this.refuge++; navigator.vibrate?.(10); this.requestUpdate(); }}>${s.say}</button>
                             <small class="muted">${this.refuge ? this.t('said', { n: this.num(this.refuge) }) : this.t('tap')}</small>` : ''}
-                        <p>${pick(s.text, L)}</p>
-                        ${s.ref ? html`<cite>${this.digitsIn(pick(s.ref, L))}</cite>` : ''}
+                        <p>${richText(pick(s.text, L))}</p>
+                        ${s.ref ? html`<cite>${richText(this.digitsIn(pick(s.ref, L)))}</cite>` : ''}
                         ${s.link ? html`<a class="btn ghost" href=${s.link}>${icon('water_drop')}${this.t('openWudu')}</a>` : ''}
                     </div>
                     ${s.breathe ? this.renderBreath() : ''}

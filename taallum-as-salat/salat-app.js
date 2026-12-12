@@ -1,6 +1,7 @@
 import { html, svg, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
+import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 import { store, setQuery, getQuery, saveProgress } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import '../lib/verse-modal.js';
@@ -46,7 +47,7 @@ export class SalatApp extends I18nElement {
         }
     };
 
-    static styles = [base, css`
+    static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #33917f;
             background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--c) 13%, transparent), transparent 70%); }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -133,6 +134,7 @@ export class SalatApp extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        loadSurahs().then(() => this.requestUpdate(), () => {});
         window.addEventListener('popstate', this._onPop);
         this.remember();
     }
@@ -211,7 +213,7 @@ export class SalatApp extends I18nElement {
         return html`<section class="say card">
             <p class="ar" lang="ar">${x.ar}</p>
             ${this.lang === 'ar' ? '' : html`<p class="latin">${x.latin}</p>`}
-            <p class="meaning">${pick(x.meaning, this.lang)}</p>
+            <p class="meaning">${richText(pick(x.meaning, this.lang))}</p>
             <div class="row">
                 ${n > 1 ? html`<span class="times">${this.t('times', { n: this.num(n) })}</span>` : ''}
                 <button class="icon-btn" title=${this.t('copy')} aria-label=${this.t('copy')} @click=${() => copyText(this.plainSay([x]))}>${icon('content_copy')}</button>
@@ -220,19 +222,19 @@ export class SalatApp extends I18nElement {
     }
 
     hadith(text, ref) {
-        return html`<blockquote class="hadith"><span>${pick(text, this.lang)}</span><cite>${this.digitsIn(pick(ref, this.lang))}</cite></blockquote>`;
+        return html`<blockquote class="hadith"><span>${richText(pick(text, this.lang))}</span><cite>${richText(this.digitsIn(pick(ref, this.lang)))}</cite></blockquote>`;
     }
 
     block(b) {
-        if (b.p) return html`<p>${this.digitsIn(pick(b.p, this.lang))}</p>`;
+        if (b.p) return html`<p>${richText(this.digitsIn(pick(b.p, this.lang)))}</p>`;
         if (b.verse) return html`<bb-verse-quote s=${b.verse[0]} from=${b.verse[1]} to=${b.verse[2] || b.verse[1]}></bb-verse-quote>`;
         if (b.hadith) return this.hadith(b.hadith, b.ref);
-        if (b.note) return html`<p class="diff">${icon('info')}<span>${this.digitsIn(pick(b.note, this.lang))}</span></p>`;
-        if (b.list) return html`<ul>${b.list.map(i => html`<li>${pick(i, this.lang)}</li>`)}</ul>`;
+        if (b.note) return html`<p class="diff">${icon('info')}<span>${richText(this.digitsIn(pick(b.note, this.lang)))}</span></p>`;
+        if (b.list) return html`<ul>${b.list.map(i => html`<li>${richText(pick(i, this.lang))}</li>`)}</ul>`;
         if (b.say) return b.say.map(x => this.sayCard(x));
         if (b.links) return html`<div class="links">${b.links.map(l => html`<a class="btn ghost" href=${l.href}>${icon(l.icon)}${pick(l.label, this.lang)}</a>`)}</div>`;
         if (b.items) return html`<div class="items">${b.items.map(i => html`<div class="item card">${icon(i.icon)}<div>
-            <b>${pick(i.title, this.lang)}</b><p>${pick(i.text, this.lang)}</p>
+            <b>${pick(i.title, this.lang)}</b><p>${richText(pick(i.text, this.lang))}</p>
             ${i.link ? html`<a class="chip" href=${i.link.href}>${pick(i.link.label, this.lang)}${icon('chevron_right', 'flip')}</a>` : ''}</div></div>`)}</div>`;
         if (b.table) return html`<div class="card" style="padding:4px 12px"><table>
             <thead><tr><th></th><th class="n">${this.t('rakas')}</th><th>${this.t('recitation')}</th></tr></thead>
@@ -288,7 +290,7 @@ export class SalatApp extends I18nElement {
                 <h1>${pick(st.title, L)}</h1>
                 ${st.times && !st.say ? html`<span class="times">${this.t('times', { n: this.num(st.times) })}</span>` : ''}
             </header>
-            <p class="do">${pick(st.do, L)}</p>
+            <p class="do">${richText(pick(st.do, L))}</p>
             ${(st.say || []).map(x => this.sayCard(x, st.times))}
             ${st.verse ? html`<bb-verse-quote s=${st.verse[0]} from=${st.verse[1]} to=${st.verse[2] || st.verse[1]}></bb-verse-quote>` : ''}
             ${(st.after || []).map(x => this.sayCard(x))}

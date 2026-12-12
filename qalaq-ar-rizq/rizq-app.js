@@ -116,7 +116,7 @@ const DOC = {
                 { hadith: { text: t('“If you relied on Allah as He should be relied upon, He would provide for you as He provides for the birds: they go out hungry in the morning and come back full in the evening.”',
                     '«لَوْ أَنَّكُمْ كُنْتُمْ تَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ تَغْدُو خِمَاصًا وَتَرُوحُ بِطَانًا».',
                     '« Si vous placiez votre confiance en Allah comme il se doit, Il pourvoirait à vos besoins comme Il pourvoit aux oiseaux : ils partent le ventre vide le matin et reviennent rassasiés le soir. »'),
-                    ref: t('Tirmidhi 2344 (hasan sahih)', 'الترمذي ٢٣٤٤ (حسن صحيح)', 'Tirmidhi 2344 (hasan sahih)') } },
+                    ref: t('Tirmidhi 2344 (hasan sahih)', 'الترمذي ٢٣٤٤ (حسن صحيح)', 'at-Tirmidhi 2344 (hasan sahih)') } },
                 { tip: t('The birds go out: trust does not mean sitting at home. It is taking the means with a heart that relies on Allah.',
                     'الطير تغدو وتروح: فالتوكل ليس قعوداً، بل أخذٌ بالأسباب وقلبٌ معلّق بالله.',
                     'Les oiseaux sortent : la confiance n’est pas rester assis. C’est prendre les moyens avec un cœur qui s’en remet à Allah.') },

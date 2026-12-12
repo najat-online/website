@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon, toast } from '../lib/ui.js';
+import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 import { store, setQuery, getQuery, saveProgress, logActivity } from '../lib/store.js';
 import { t } from '../lib/guide.js';
 import { BRAND } from '../lib/brand.js';
@@ -148,7 +149,7 @@ export class SleepApp extends I18nElement {
         }
     };
 
-    static styles = [base, css`
+    static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #8a6a3a; }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .seg { width: 100%; }
@@ -242,6 +243,7 @@ export class SleepApp extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        loadSurahs().then(() => this.requestUpdate(), () => {});
         saveProgress('sleep', { ar: 'رفيق النوم', en: 'Bedtime companion', fr: 'Compagnon du coucher' });
         this._tick = setInterval(() => (this.now = new Date()), 60000);
         addEventListener('keydown', this._key);
@@ -410,7 +412,7 @@ export class SleepApp extends I18nElement {
                         <p class="ar" lang="ar">${d.ar}</p>
                         ${d.times ? html`<span class="times">${this.t('times', { n: this.num(d.times) })}</span>` : ''}
                         ${L === 'ar' ? '' : html`<p>${pick(d.meaning, L)}</p>`}
-                        <cite>${this.digitsIn(pick(d.ref, L))}</cite>
+                        <cite>${richText(this.digitsIn(pick(d.ref, L)))}</cite>
                     </div>
                     <nav>
                         ${this.dua ? html`<button class="btn ghost" @click=${() => this.dua--}>${icon('arrow_back', 'flip')}${this.t('prev')}</button>` : ''}
@@ -439,7 +441,7 @@ export class SleepApp extends I18nElement {
                         <div class="key"><small>${this.t('third')}</small><b>${this.time(n.third)}</b></div>
                         <div class="key"><small>${this.t('fajr')}</small><b>${this.time(n.fajr)}</b></div>
                     </div>
-                    <p>${this.t('descent')}</p>
+                    <p>${richText(this.t('descent'))}</p>
                     <div class="row">
                         <button class="btn" @click=${() => this.alarm(n.third, this.t('ics').tahajjud)}>${icon('alarm_add')}${this.t('alarmTahajjud')}</button>
                         <button class="btn" @click=${() => this.alarm(n.fajr, this.t('ics').fajr)}>${icon('alarm')}${this.t('alarmFajr')}</button>
