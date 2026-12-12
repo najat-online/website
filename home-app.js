@@ -24,6 +24,8 @@ const SEASONS = [
              { id: 'zakat', path: '/az-zakat/?view=guide&sec=adha', label: t3('The Eid sacrifice', 'الأضحية', 'Le sacrifice de l’Aïd') }] },
     { when: h => h.m === 1 && h.d <= 10, name: t3('Muharram', 'محرّم', 'Mouharram'),
       apps: [{ id: 'siyam', label: t3('Fasting Ashura', 'صيام عاشوراء', 'Le jeûne d’Achoura') }] },
+    { when: h => h.m === 7, name: t3('Rajab, a sacred month', 'رجب، شهر حرام', 'Rajab, un mois sacré'),
+      apps: [{ id: 'rajab' }, { id: 'siyam' }, { id: 'khatma' }] },
     { when: h => h.m === 8 && h.d >= 15, name: t3('Ramadan is coming', 'رمضان على الأبواب', 'Le Ramadan approche'),
       apps: [{ id: 'ramadan' }, { id: 'siyam' }, { id: 'khatma' }] },
     { when: (h, wd) => wd === 5, name: t3('Friday', 'يوم الجمعة', 'Vendredi'),
