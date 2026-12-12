@@ -1,0 +1,794 @@
+[
+    {
+        "start": 0,
+        "ar": "أذكار الاستيقاظ من النوم",
+        "en": "When waking up",
+        "fr": "Au réveil"
+    },
+    {
+        "start": 4,
+        "ar": "دعاء لُبْس الثوب",
+        "en": "When wearing a garment",
+        "fr": "En s'habillant"
+    },
+    {
+        "start": 5,
+        "ar": "دعاء لُبْس الثوب الجديد",
+        "en": "When wearing a new garment",
+        "fr": "En portant un vêtement neuf"
+    },
+    {
+        "start": 6,
+        "ar": "الدعاء لمن لبس ثوبا جديدا",
+        "en": "To someone wearing a new garment",
+        "fr": "Pour celui qui porte un vêtement neuf"
+    },
+    {
+        "start": 8,
+        "ar": "ما يقول إذا وضع ثوبه",
+        "en": "Before undressing",
+        "fr": "En se déshabillant"
+    },
+    {
+        "start": 9,
+        "ar": "دعاء دخول الخلاء",
+        "en": "Before entering the bathroom",
+        "fr": "Avant d'entrer aux toilettes"
+    },
+    {
+        "start": 10,
+        "ar": "دعاء الخروج من الخلاء",
+        "en": "After leaving the bathroom",
+        "fr": "En sortant des toilettes"
+    },
+    {
+        "start": 11,
+        "ar": "الذكر قبل الوضوء",
+        "en": "Before ablution",
+        "fr": "Avant les ablutions"
+    },
+    {
+        "start": 12,
+        "ar": "الذكر بعد الفراغ من الوضوء",
+        "en": "Upon completing the ablution",
+        "fr": "Après les ablutions"
+    },
+    {
+        "start": 15,
+        "ar": "الذكر عند الخروج من المنزل",
+        "en": "Remembrance when leaving the home",
+        "fr": "En sortant de chez soi"
+    },
+    {
+        "start": 17,
+        "ar": "الذكر عند دخول المنزل",
+        "en": "Remembrance upon entering the home",
+        "fr": "En entrant chez soi"
+    },
+    {
+        "start": 18,
+        "ar": "دعاء الذهاب إلى المسجد",
+        "en": "When going to the mosque",
+        "fr": "En se rendant à la mosquée"
+    },
+    {
+        "start": 19,
+        "ar": "دعاء دخول المسجد",
+        "en": "Upon entering the mosque",
+        "fr": "En entrant à la mosquée"
+    },
+    {
+        "start": 20,
+        "ar": "دعاء الخروج من المسجد",
+        "en": "Upon leaving the mosque",
+        "fr": "En sortant de la mosquée"
+    },
+    {
+        "start": 21,
+        "ar": "أذكار الآذان",
+        "en": "Concerning the athan (the call to prayer)",
+        "fr": "L'appel à la prière (adhan)"
+    },
+    {
+        "start": 26,
+        "ar": "دعاء الاستفتاح",
+        "en": "At the start of the prayer (after takbeer)",
+        "fr": "Au début de la prière"
+    },
+    {
+        "start": 32,
+        "ar": "دعاء الركوع",
+        "en": "While bowing in prayer",
+        "fr": "Pendant l'inclinaison (roukou')"
+    },
+    {
+        "start": 37,
+        "ar": "دعاء الرفع من الركوع",
+        "en": "Upon rising from the bowing position",
+        "fr": "En se relevant de l'inclinaison"
+    },
+    {
+        "start": 40,
+        "ar": "دعاء السجود",
+        "en": "While prostrating",
+        "fr": "Pendant la prosternation"
+    },
+    {
+        "start": 47,
+        "ar": "دعاء الجلسة بين السجدتين",
+        "en": "Between the two prostrations",
+        "fr": "Entre les deux prosternations"
+    },
+    {
+        "start": 49,
+        "ar": "دعاء سجود التلاوة",
+        "en": "When prostrating due to recitation of the Quran",
+        "fr": "Prosternation de récitation"
+    },
+    {
+        "start": 51,
+        "ar": "التشهد",
+        "en": "The Tashahhud",
+        "fr": "Le tachahhoud"
+    },
+    {
+        "start": 52,
+        "ar": "الصلاة على النبي بعد التشهد",
+        "en": "Prayers upon the Prophet ﷺ after the tashahhud",
+        "fr": "La prière sur le Prophète ﷺ après le tachahhoud"
+    },
+    {
+        "start": 54,
+        "ar": "الدعاء بعد التشهد الأخير قبل السلام",
+        "en": "After the last tashahhud and before salam",
+        "fr": "Après le dernier tachahhoud, avant le salam"
+    },
+    {
+        "start": 65,
+        "ar": "الأذكار بعد السلام من الصلاة",
+        "en": "After salam",
+        "fr": "Après le salam de la prière"
+    },
+    {
+        "start": 73,
+        "ar": "دعاء صلاة الاستخارة",
+        "en": "For seeking guidance in forming a decision or choosing the proper course",
+        "fr": "La prière de consultation (istikhara)"
+    },
+    {
+        "start": 74,
+        "ar": "أذكار الصباح والمساء",
+        "en": "In the morning and evening",
+        "fr": "Matin et soir"
+    },
+    {
+        "start": 99,
+        "ar": "أذكار النوم",
+        "en": "Before sleeping",
+        "fr": "Avant de dormir"
+    },
+    {
+        "start": 112,
+        "ar": "الدعاء إذا تقلب ليلا",
+        "en": "When tossing and turning during the night",
+        "fr": "En se retournant dans son lit la nuit"
+    },
+    {
+        "start": 113,
+        "ar": "دعاء الفزع في النوم و من بُلِيَ بالوحشة",
+        "en": "Upon experiencing unrest, fear, apprehensiveness during sleep",
+        "fr": "En cas de peur ou d'angoisse pendant le sommeil"
+    },
+    {
+        "start": 114,
+        "ar": "ما يفعل من رأى الرؤيا أو الحلم",
+        "en": "Upon seeing a good dream or a bad dream",
+        "fr": "Après un bon ou un mauvais rêve"
+    },
+    {
+        "start": 116,
+        "ar": "دعاء قنوت الوتر",
+        "en": "Qunoot Al-Witr",
+        "fr": "Le qounout du witr"
+    },
+    {
+        "start": 119,
+        "ar": "الذكر عقب السلام من الوتر",
+        "en": "Immediately after salam of the witr prayer",
+        "fr": "Après le salam du witr"
+    },
+    {
+        "start": 120,
+        "ar": "دعاء الهم والحزن",
+        "en": "For anxiety and sorrow",
+        "fr": "Contre l'anxiété et la tristesse"
+    },
+    {
+        "start": 122,
+        "ar": "دعاء الكرب",
+        "en": "For one in distress",
+        "fr": "Pour celui qui est dans la détresse"
+    },
+    {
+        "start": 126,
+        "ar": "دعاء لقاء العدو و ذي السلطان",
+        "en": "Upon encountering an enemy or those of authority",
+        "fr": "Face à un ennemi ou à une autorité"
+    },
+    {
+        "start": 129,
+        "ar": "دعاء من خاف ظلم السلطان",
+        "en": "For one afraid of the ruler's injustice",
+        "fr": "Pour celui qui craint l'injustice d'un dirigeant"
+    },
+    {
+        "start": 131,
+        "ar": "الدعاء على العدو",
+        "en": "Against enemies",
+        "fr": "Contre les ennemis"
+    },
+    {
+        "start": 132,
+        "ar": "ما يقول من خاف قوما",
+        "en": "When being afraid of a group of people",
+        "fr": "Pour celui qui craint un groupe de gens"
+    },
+    {
+        "start": 133,
+        "ar": "دعاء من أصابه وسوسة في الإيمان",
+        "en": "For one afflicted with doubt in his faith",
+        "fr": "Pour celui qui est atteint de doute dans sa foi"
+    },
+    {
+        "start": 136,
+        "ar": "دعاء قضاء الدين",
+        "en": "Settling a debt",
+        "fr": "Pour le remboursement d'une dette"
+    },
+    {
+        "start": 138,
+        "ar": "دعاء الوسوسة في الصلاة و القراءة",
+        "en": "For one afflicted by whisperings in prayer or recitation",
+        "fr": "Contre les suggestions pendant la prière et la récitation"
+    },
+    {
+        "start": 139,
+        "ar": "دعاء من استصعب عليه أمر",
+        "en": "For one whose affairs have become difficult",
+        "fr": "Pour celui dont une affaire est devenue difficile"
+    },
+    {
+        "start": 140,
+        "ar": "ما يقول ويفعل من أذنب ذنبا",
+        "en": "Upon committing a sin",
+        "fr": "Après avoir commis un péché"
+    },
+    {
+        "start": 141,
+        "ar": "دعاء طرد الشيطان و وساوسه",
+        "en": "For expelling the devil and his whisperings",
+        "fr": "Pour repousser le diable et ses suggestions"
+    },
+    {
+        "start": 144,
+        "ar": "الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره",
+        "en": "When stricken with a mishap or overtaken by an affair",
+        "fr": "Face à un événement déplaisant ou une affaire accablante"
+    },
+    {
+        "start": 145,
+        "ar": "تهنئة المولود له وجوابه",
+        "en": "Congratulation on the occasion of a birth and its reply",
+        "fr": "Félicitations pour une naissance et la réponse"
+    },
+    {
+        "start": 146,
+        "ar": "ما يعوذ به الأولاد",
+        "en": "Placing childen under Allah’s protection",
+        "fr": "Mettre les enfants sous la protection d'Allah"
+    },
+    {
+        "start": 147,
+        "ar": "الدعاء للمريض في عيادته",
+        "en": "When visiting the sick",
+        "fr": "En rendant visite à un malade"
+    },
+    {
+        "start": 149,
+        "ar": "فضل عيادة المريض",
+        "en": "Excellence of visiting the sick",
+        "fr": "Le mérite de rendre visite au malade"
+    },
+    {
+        "start": 150,
+        "ar": "دعاء المريض الذي يئس من حياته",
+        "en": "When the sick have renounced all hope of life",
+        "fr": "Pour le malade qui désespère de la vie"
+    },
+    {
+        "start": 153,
+        "ar": "تلقين المحتضر",
+        "en": "Instruction for the one nearing death",
+        "fr": "Faire répéter l'attestation au mourant"
+    },
+    {
+        "start": 154,
+        "ar": "دعاء من أصيب بمصيبة",
+        "en": "For one afflicted by a calamity",
+        "fr": "Pour celui qui est frappé par un malheur"
+    },
+    {
+        "start": 155,
+        "ar": "الدعاء عند إغماض الميت",
+        "en": "When closing the eyes of the deceased",
+        "fr": "En fermant les yeux du défunt"
+    },
+    {
+        "start": 156,
+        "ar": "الدعاء للميت في الصلاة عليه",
+        "en": "For the deceased at the funeral prayer",
+        "fr": "Pour le défunt lors de la prière funéraire"
+    },
+    {
+        "start": 160,
+        "ar": "الدعاء للفرط في الصلاة عليه",
+        "en": "When the deceased is a child, during the funeral prayer",
+        "fr": "Pour un enfant défunt lors de la prière funéraire"
+    },
+    {
+        "start": 162,
+        "ar": "دعاء التعزية",
+        "en": "Condolence",
+        "fr": "Les condoléances"
+    },
+    {
+        "start": 163,
+        "ar": "الدعاء عند إدخال الميت القبر",
+        "en": "Placing the deceased in the grave",
+        "fr": "En mettant le défunt dans la tombe"
+    },
+    {
+        "start": 164,
+        "ar": "الدعاء بعد دفن الميت",
+        "en": "After burying the deceased",
+        "fr": "Après l'enterrement"
+    },
+    {
+        "start": 165,
+        "ar": "دعاء زيارة القبور",
+        "en": "Visiting the graves",
+        "fr": "En visitant les tombes"
+    },
+    {
+        "start": 166,
+        "ar": "دعاء الريح",
+        "en": "During a wind storm",
+        "fr": "Lors d'un vent violent"
+    },
+    {
+        "start": 168,
+        "ar": "دعاء الرعد",
+        "en": "Upon hearing thunder",
+        "fr": "En entendant le tonnerre"
+    },
+    {
+        "start": 169,
+        "ar": "من أدعية الاستسقاء",
+        "en": "For rain",
+        "fr": "Pour demander la pluie"
+    },
+    {
+        "start": 172,
+        "ar": "الدعاء إذا نزل المطر",
+        "en": "When it rains",
+        "fr": "Quand il pleut"
+    },
+    {
+        "start": 173,
+        "ar": "الذكر بعد نزول المطر",
+        "en": "After rainfall",
+        "fr": "Après la pluie"
+    },
+    {
+        "start": 174,
+        "ar": "من أدعية الاستصحاء",
+        "en": "Asking for clear skies",
+        "fr": "Pour demander l'éclaircie"
+    },
+    {
+        "start": 175,
+        "ar": "دعاء رؤية الهلال",
+        "en": "Upon sighting the crescent moon",
+        "fr": "En voyant le croissant de lune"
+    },
+    {
+        "start": 176,
+        "ar": "الدعاء عند إفطار الصائم",
+        "en": "Upon breaking fast",
+        "fr": "À la rupture du jeûne"
+    },
+    {
+        "start": 178,
+        "ar": "الدعاء قبل الطعام",
+        "en": "Before eating",
+        "fr": "Avant de manger"
+    },
+    {
+        "start": 180,
+        "ar": "الدعاء عند الفراغ من الطعام",
+        "en": "Upon completing the meal",
+        "fr": "Après le repas"
+    },
+    {
+        "start": 182,
+        "ar": "دعاء الضيف لصاحب الطعام",
+        "en": "Of the guest for the host",
+        "fr": "De l'invité pour son hôte"
+    },
+    {
+        "start": 183,
+        "ar": "التعريض بالدعاء لطلب الطعام أو الشراب",
+        "en": "To one who intends to give food or drink",
+        "fr": "Pour celui qui offre à manger ou à boire"
+    },
+    {
+        "start": 184,
+        "ar": "الدعاء إذا أفطر عند أهل بيت",
+        "en": "When breaking fast in someone’s home",
+        "fr": "En rompant le jeûne chez quelqu'un"
+    },
+    {
+        "start": 185,
+        "ar": "دعاء الصائم إذا حضر الطعام ولم يفطر",
+        "en": "By one fasting when presented with food and does not break his fast",
+        "fr": "Du jeûneur à qui l'on présente un repas"
+    },
+    {
+        "start": 186,
+        "ar": "ما يقول الصائم إذا سابه أحد",
+        "en": "When insulted while fasting",
+        "fr": "Le jeûneur que l'on insulte"
+    },
+    {
+        "start": 187,
+        "ar": "الدعاء عند رؤية باكورة الثمر",
+        "en": "Upon seeing the early or premature fruit",
+        "fr": "En voyant les premiers fruits"
+    },
+    {
+        "start": 188,
+        "ar": "دعاء العطاس",
+        "en": "Upon sneezing",
+        "fr": "En éternuant"
+    },
+    {
+        "start": 189,
+        "ar": "ما يقال للكافر إذا عطس فحمد الله",
+        "en": "When a disbeliever praises Allah after sneezing",
+        "fr": "Au non-musulman qui loue Allah après avoir éternué"
+    },
+    {
+        "start": 190,
+        "ar": "الدعاء للمتزوج",
+        "en": "To the newlywed",
+        "fr": "Pour les nouveaux mariés"
+    },
+    {
+        "start": 191,
+        "ar": "دعاء المتزوج و شراء الدابة",
+        "en": "On the wedding night or when buying an animal",
+        "fr": "Le soir des noces ou à l'achat d'une monture"
+    },
+    {
+        "start": 192,
+        "ar": "الدعاء قبل إتيان الزوجة",
+        "en": "Before sexual intercourse with the wife",
+        "fr": "Avant les rapports conjugaux"
+    },
+    {
+        "start": 193,
+        "ar": "دعاء الغضب",
+        "en": "When angry",
+        "fr": "Pendant la colère"
+    },
+    {
+        "start": 194,
+        "ar": "دعاء من رأى مبتلى",
+        "en": "Upon seeing someone in trial or tribulation",
+        "fr": "En voyant quelqu'un d'éprouvé"
+    },
+    {
+        "start": 195,
+        "ar": "ما يقال في المجلس",
+        "en": "At a sitting or gathering",
+        "fr": "Dans une assemblée"
+    },
+    {
+        "start": 196,
+        "ar": "كفارة المجلس",
+        "en": "For the expiation of sins, said at the conclusion of a sitting or gathering",
+        "fr": "Expiation à la fin d'une assemblée"
+    },
+    {
+        "start": 197,
+        "ar": "الدعاء لمن قال غفر الله لك",
+        "en": "Returning a supplication of forgiveness",
+        "fr": "À celui qui dit « Qu'Allah te pardonne »"
+    },
+    {
+        "start": 198,
+        "ar": "الدعاء لمن صنع إليك معروفا",
+        "en": "To one who does you a favour",
+        "fr": "À celui qui vous fait du bien"
+    },
+    {
+        "start": 199,
+        "ar": "ما يعصم الله به من الدجال",
+        "en": "Protection from the Dajjal",
+        "fr": "Protection contre le Dajjal"
+    },
+    {
+        "start": 200,
+        "ar": "الدعاء لمن قال إني أحبك في الله",
+        "en": "To one who pronounces his love for you, for Allah’s sake",
+        "fr": "À celui qui dit « Je t'aime pour Allah »"
+    },
+    {
+        "start": 201,
+        "ar": "الدعاء لمن عرض عليك ماله",
+        "en": "To one who has offered you some of his wealth",
+        "fr": "À celui qui vous offre de ses biens"
+    },
+    {
+        "start": 202,
+        "ar": "الدعاء لمن أقرض عند القضاء",
+        "en": "To the debtor when his debt is settled",
+        "fr": "Au prêteur lors du remboursement"
+    },
+    {
+        "start": 203,
+        "ar": "دعاء الخوف من الشرك",
+        "en": "For fear of shirk",
+        "fr": "Par crainte du polythéisme (chirk)"
+    },
+    {
+        "start": 204,
+        "ar": "الدعاء لمن قال بارك الله فيك",
+        "en": "To someone who says \"May Allah bless you\"",
+        "fr": "À celui qui dit « Qu'Allah te bénisse »"
+    },
+    {
+        "start": 205,
+        "ar": "دعاء كراهية الطيرة",
+        "en": "The scorn of ascribing things to evil omens",
+        "fr": "Contre la superstition des mauvais présages"
+    },
+    {
+        "start": 206,
+        "ar": "دعاء الركوب",
+        "en": "When mounting an animal or any means of transport",
+        "fr": "En montant sur une monture ou un moyen de transport"
+    },
+    {
+        "start": 207,
+        "ar": "دعاء السفر",
+        "en": "For travel",
+        "fr": "Pour le voyage"
+    },
+    {
+        "start": 208,
+        "ar": "دعاء دخول القرية أو البلدة",
+        "en": "Upon entering a town or village",
+        "fr": "En entrant dans une ville ou un village"
+    },
+    {
+        "start": 209,
+        "ar": "دعاء دخول السوق",
+        "en": "When entering the market",
+        "fr": "En entrant au marché"
+    },
+    {
+        "start": 210,
+        "ar": "الدعاء إذا تعس المركوب",
+        "en": "When the mounted animal (or mean of transport) stumbles",
+        "fr": "Quand la monture trébuche"
+    },
+    {
+        "start": 211,
+        "ar": "دعاء المسافر للمقيم",
+        "en": "Supplication of the traveller for the resident",
+        "fr": "Du voyageur pour celui qui reste"
+    },
+    {
+        "start": 212,
+        "ar": "دعاء المقيم للمسافر",
+        "en": "Supplication of the resident for the traveller",
+        "fr": "De celui qui reste pour le voyageur"
+    },
+    {
+        "start": 214,
+        "ar": "التكبير و التسبيح في سير السفر",
+        "en": "Takbir and Tasbih during travel",
+        "fr": "Takbir et tasbih pendant le voyage"
+    },
+    {
+        "start": 215,
+        "ar": "دعاء المسافر إذا أسحر",
+        "en": "Prayer of the traveller as dawn approaches",
+        "fr": "Du voyageur à l'approche de l'aube"
+    },
+    {
+        "start": 216,
+        "ar": "الدعاء إذا نزل منزلا في سفر أو غيره",
+        "en": "Stopping or lodging somewhere in travel and otherwise",
+        "fr": "En faisant halte en voyage ou ailleurs"
+    },
+    {
+        "start": 217,
+        "ar": "ذكر الرجوع من السفر",
+        "en": "While returning from travel",
+        "fr": "Au retour de voyage"
+    },
+    {
+        "start": 218,
+        "ar": "ما يقول من أتاه أمر يسره أو يكرهه",
+        "en": "What to say upon receiving pleasing or displeasing news",
+        "fr": "En recevant une nouvelle agréable ou désagréable"
+    },
+    {
+        "start": 219,
+        "ar": "فضل الصلاة على النبي صلى الله عليه و سلم",
+        "en": "Excellence of sending prayers upon the Prophet (saws)",
+        "fr": "Le mérite de prier sur le Prophète ﷺ"
+    },
+    {
+        "start": 224,
+        "ar": "إفشاء السلام",
+        "en": "Excellence of spreading the Islamic greeting",
+        "fr": "Répandre le salam"
+    },
+    {
+        "start": 227,
+        "ar": "كيف يرد السلام على الكافر إذا سلم",
+        "en": "Returning a greeting to a disbeliever",
+        "fr": "Répondre au salam d'un non-musulman"
+    },
+    {
+        "start": 228,
+        "ar": "الدُّعاءُ عِنْدَ سَمَاعِ صِياحِ الدِّيكِ ونَهِيقِ الْحِمَارِ",
+        "en": "Upon hearing a rooster crow or the braying of a donkey",
+        "fr": "En entendant le coq chanter ou l'âne braire"
+    },
+    {
+        "start": 229,
+        "ar": "دعاء نباح الكلاب بالليل",
+        "en": "Upon hearing the barking of dogs at night",
+        "fr": "En entendant les chiens aboyer la nuit"
+    },
+    {
+        "start": 230,
+        "ar": "الدعاء لمن سببته",
+        "en": "For one you have insulted",
+        "fr": "Pour celui que l'on a insulté"
+    },
+    {
+        "start": 231,
+        "ar": "ما يقول المسلم إذا مدح المسلم",
+        "en": "The etiquette of praising a fellow Muslim",
+        "fr": "Comment faire l'éloge d'un musulman"
+    },
+    {
+        "start": 232,
+        "ar": "ما يقول المسلم إذا زكي",
+        "en": "For the one that have been praised",
+        "fr": "Pour celui qui reçoit des éloges"
+    },
+    {
+        "start": 233,
+        "ar": "كيف يلبي المحرم في الحج أو العمرة؟",
+        "en": "The Talbiya for the one doing Hajj or 'Umrah",
+        "fr": "La talbiya pendant le Hajj ou la 'Omra"
+    },
+    {
+        "start": 234,
+        "ar": "التكبير إذا أتى الركن الأسود",
+        "en": "The Takbîr passing the black stone",
+        "fr": "Le takbir en passant devant la Pierre noire"
+    },
+    {
+        "start": 235,
+        "ar": "الدعاء بين الركن اليماني والحجر الأسود",
+        "en": "Between the Yemeni corner and the black stone",
+        "fr": "Entre le coin yéménite et la Pierre noire"
+    },
+    {
+        "start": 236,
+        "ar": "دعاء الوقوف على الصفا والمروة",
+        "en": "When at Mount Safa and Mount Marwah",
+        "fr": "Sur Safa et Marwa"
+    },
+    {
+        "start": 237,
+        "ar": "الدعاء يوم عرفة",
+        "en": "The Day of 'Arafah",
+        "fr": "Le jour de 'Arafat"
+    },
+    {
+        "start": 238,
+        "ar": "الذكر عند المشعر الحرام",
+        "en": "Remembrance at Muzdalifa",
+        "fr": "Le dhikr à Mouzdalifa"
+    },
+    {
+        "start": 239,
+        "ar": "التكبير عند رمي الجمار مع كل حصاة",
+        "en": "Takbir when throwing each pebble at the Jamarat",
+        "fr": "Le takbir à chaque caillou lancé aux Jamarat"
+    },
+    {
+        "start": 240,
+        "ar": "دعاء التعجب والأمر السار",
+        "en": "At times of amazement and that which delights",
+        "fr": "Face à l'étonnement et à ce qui réjouit"
+    },
+    {
+        "start": 242,
+        "ar": "ما يفعل من أتاه أمر يسره",
+        "en": "Upon receiving pleasant news",
+        "fr": "En recevant une bonne nouvelle"
+    },
+    {
+        "start": 243,
+        "ar": "ما يقول من أحس وجعا في جسده",
+        "en": "When feeling some pain in the body",
+        "fr": "En ressentant une douleur dans le corps"
+    },
+    {
+        "start": 244,
+        "ar": "دعاء من خشي أن يصيب شيئا بعينه",
+        "en": "When in fear of afflicting something with an (evil) eye from oneself",
+        "fr": "Par crainte de frapper quelque chose du mauvais œil"
+    },
+    {
+        "start": 245,
+        "ar": "ما يقال عند الفزع",
+        "en": "When startled",
+        "fr": "En cas de frayeur"
+    },
+    {
+        "start": 246,
+        "ar": "ما يقول عند الذبح أو النحر",
+        "en": "When slaughtering or offering a sacrifice",
+        "fr": "En égorgeant une bête ou un sacrifice"
+    },
+    {
+        "start": 247,
+        "ar": "ما يقول لرد كيد مردة الشياطين",
+        "en": "To ward off the plot of the rebellious devils",
+        "fr": "Pour repousser les ruses des démons rebelles"
+    },
+    {
+        "start": 248,
+        "ar": "الاستغفار و التوبة",
+        "en": "Seeking forgiveness and repentance",
+        "fr": "Demander pardon et se repentir"
+    },
+    {
+        "start": 254,
+        "ar": "فضل التسبيح و التحميد، و التهليل، و التكبير",
+        "en": "Excellence of Tasbih, Tahmid, Tahlil, and Takbir",
+        "fr": "Le mérite du tasbih, tahmid, tahlil et takbir"
+    },
+    {
+        "start": 266,
+        "ar": "كيف كان النبي يسبح؟",
+        "en": "How the Prophet ﷺ made tasbeeh",
+        "fr": "Comment le Prophète ﷺ faisait le tasbih"
+    },
+    {
+        "start": 267,
+        "ar": "من أنواع الخير والآداب الجامعة",
+        "en": "Comprehensive types of good and manners",
+        "fr": "Des formes de bien et de bonnes manières"
+    }
+]
