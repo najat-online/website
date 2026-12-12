@@ -6,6 +6,7 @@ import { shareContent } from '../lib/share.js';
 import { savedLocation } from '../lib/geo.js';
 import { prayerTimes } from '../lib/praytimes.js';
 import { appById } from '../lib/apps.js';
+import { hijri, utcDay } from '../lib/hijri.js';
 import { quranText, verseStyles } from '../lib/verse-links.js';
 import '../lib/verse-modal.js';
 
@@ -24,6 +25,22 @@ const PRAYER_NAMES = {
 };
 
 export const REMINDERS = [
+    // Seasonal reminders (season: the Hijri days they belong to) are the reminder of the day in their season,
+    // and are shown only then.
+    {
+        id: 'qadr', icon: 'auto_awesome', color: appById('qadr').color, href: '/surat-al-qadr/#deeds', season: h => h.m === 9 && h.d >= 20,
+        title: t('The last ten nights: Laylat al-Qadr', 'العشر الأواخر: ليلة القدر', 'Les dix dernières nuits : la Nuit du Destin'),
+        text: t('A night better than a thousand months is in the odd nights of these ten. Pray Maghrib and ʿIsha in congregation, stand at night, and ask again and again: “O Allah, You are pardoning and love to pardon, so pardon me.”', 'في وتر هذه العشر ليلة خير من ألف شهر: صلِّ المغرب والعشاء في جماعة، وقُم الليل، وأكثر من: «اللهم إنك عفوّ تحب العفو فاعفُ عني».', 'Une nuit meilleure que mille mois se trouve dans les nuits impaires de ces dix. Prie le Maghrib et le ʿIcha en assemblée, veille la nuit, et répète : « Ô Allah, Tu es Celui qui pardonne et Tu aimes le pardon, alors pardonne-moi. »'),
+        links: [{ href: '/surat-al-qadr/#deeds', icon: 'auto_awesome', label: t('What to do on the night', 'أعمال ليلة القدر', 'Que faire cette nuit-là') }, { href: '/qiyam-al-layl/', icon: 'mode_night', label: t('The night prayer', 'قيام الليل', 'La prière de nuit') }],
+        proof: t('Bukhari 2017, 1901; al-Tirmidhi 3513', 'البخاري ٢٠١٧، ١٩٠١؛ الترمذي ٣٥١٣', 'Boukhari 2017, 1901 ; at-Tirmidhi 3513')
+    },
+    {
+        id: 'shawwal', icon: 'all_inclusive', color: appById('sawm').color, href: '/ramadan-was-siyam/#after', season: h => h.m === 10,
+        title: t('After Ramadan: keep it up', 'بعد رمضان: داوم', 'Après le Ramadan : persévère'),
+        text: t('The month has ended, not the worship: six days of Shawwal, a daily portion of Quran, and a little night prayer. The deeds Allah loves most are the regular ones, even if few.', 'انقضى الشهر لا العبادة: ست من شوال، ووِرد يومي من القرآن، وشيء من قيام الليل. وأحب الأعمال إلى الله أدومها وإن قل.', 'Le mois s’est achevé, pas l’adoration : six jours de Chawwal, une portion quotidienne de Coran, et un peu de prière de nuit. Les actes qu’Allah aime le plus sont les réguliers, même peu nombreux.'),
+        links: [{ href: '/ramadan-was-siyam/#after', icon: 'all_inclusive', label: t('After Ramadan', 'ثم ماذا بعد رمضان؟', 'Et après le Ramadan ?') }, { href: '/siyam-at-tatawwu/', icon: 'no_meals', label: t('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }],
+        proof: t('Muslim 1164; Bukhari 6464, Muslim 783', 'مسلم ١١٦٤؛ البخاري ٦٤٦٤، مسلم ٧٨٣', 'Mouslim 1164 ; Boukhari 6464, Mouslim 783')
+    },
     {
         id: 'prayer', icon: 'mosque', color: appById('prayer').color, href: '/mawaqit-as-salat/',
         title: t('Never miss a prayer', 'لا تترك صلاة', 'Ne manquez jamais une prière'),
@@ -254,7 +271,9 @@ export class RemindersApp extends I18nElement {
     /** One reminder each day, in turn, for the card "Reminder of the day". */
     ofDay() {
         const n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
-        const pool = REMINDERS.filter(r => r.id !== 'prayer');
+        const season = REMINDERS.find(r => r.season?.(hijri(utcDay())));
+        if (season) return season;
+        const pool = REMINDERS.filter(r => r.id !== 'prayer' && !r.season);
         return pool[n % pool.length];
     }
 
@@ -387,7 +406,7 @@ export class RemindersApp extends I18nElement {
                 ${this.renderReminder(day)}
 
                 <h2>${this.t('all')}</h2>
-                ${REMINDERS.filter(x => x !== day).map(x => this.renderReminder(x))}
+                ${REMINDERS.filter(x => x !== day && (!x.season || x.season(hijri(utcDay())))).map(x => this.renderReminder(x))}
             </main>
             <bb-verse-modal></bb-verse-modal>`;
     }

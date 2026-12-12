@@ -12,13 +12,13 @@ import { BRAND } from './lib/brand.js';
 const t3 = (en, ar, fr) => ({ en, ar, fr });
 const SEASONS = [
     { when: h => h.m === 9 && h.d < 20, name: t3('Ramadan', 'رمضان', 'Ramadan'),
-      apps: [{ id: 'ramadan' }, { id: 'quran' }, { id: 'khatma' }, { id: 'tracker' }, { id: 'duas' }] },
+      apps: [{ id: 'ramadan' }, { id: 'sawm', path: '/ramadan-was-siyam/#day', label: t3('A day in Ramadan', 'يومك في رمضان', 'Une journée de Ramadan') }, { id: 'quran' }, { id: 'khatma' }, { id: 'tracker' }, { id: 'duas' }] },
     { when: h => h.m === 9 && h.d >= 20, name: t3('The last ten nights of Ramadan', 'العشر الأواخر من رمضان', 'Les dix dernières nuits du Ramadan'),
-      apps: [{ id: 'ramadan' }, { id: 'duas' }, { id: 'zakat', path: '/az-zakat/?view=guide&sec=fitr', label: t3('Zakat al-fitr', 'زكاة الفطر', 'Zakat al-fitr') }, { id: 'eid' }, { id: 'khatma' }] },
+      apps: [{ id: 'ramadan' }, { id: 'qadr', path: '/surat-al-qadr/#deeds', label: t3('Laylat al-Qadr: what to do', 'أعمال ليلة القدر', 'La Nuit du Destin : que faire') }, { id: 'duas' }, { id: 'zakat', path: '/az-zakat/?view=guide&sec=fitr', label: t3('Zakat al-fitr', 'زكاة الفطر', 'Zakat al-fitr') }, { id: 'eid' }, { id: 'khatma' }] },
     { when: h => h.m === 10 && h.d === 1, name: t3('Eid al-Fitr', 'عيد الفطر', 'Aïd al-Fitr'),
-      apps: [{ id: 'eid' }, { id: 'siyam', label: t3('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }] },
+      apps: [{ id: 'eid' }, { id: 'siyam', label: t3('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }, { id: 'sawm', path: '/ramadan-was-siyam/#after', label: t3('After Ramadan', 'ثم ماذا بعد رمضان؟', 'Et après le Ramadan ?') }] },
     { when: h => h.m === 10 && h.d > 1, name: t3('Shawwal', 'شوال', 'Chawwal'),
-      apps: [{ id: 'siyam', label: t3('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }] },
+      apps: [{ id: 'siyam', label: t3('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }, { id: 'sawm', path: '/ramadan-was-siyam/#after', label: t3('After Ramadan', 'ثم ماذا بعد رمضان؟', 'Et après le Ramadan ?') }] },
     { when: h => h.m === 12 && h.d <= 13, name: t3('The days of Dhu al-Hijja', 'أيام ذي الحجة', 'Les jours de Dhou al-Hijja'),
       apps: [{ id: 'hajj' }, { id: 'eid' }, { id: 'siyam', label: t3('Fasting the day of Arafah', 'صيام يوم عرفة', 'Le jeûne du jour d’Arafat') },
              { id: 'zakat', path: '/az-zakat/?view=guide&sec=adha', label: t3('The Eid sacrifice', 'الأضحية', 'Le sacrifice de l’Aïd') }] },

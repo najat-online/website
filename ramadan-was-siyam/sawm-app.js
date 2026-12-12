@@ -2,8 +2,15 @@ import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
 
 // Ramadan: its virtue, the fast and its rulings (the intention, the suhur and iftar, what breaks it and what
-// does not, who is excused and how to make up), the night prayer, the last ten nights and Laylat al-Qadr.
+// does not, who is excused and how to make up), a day hour by hour, the night prayer, the last ten nights and
+// Laylat al-Qadr, and what comes after Ramadan.
 // Hadith wording checked in /api/hadith; Muslim is cited by its usual (ʿAbd al-Baqi) numbers.
+const H = (en, ar, fr, ref) => ({ hadith: { text: t(en, ar, fr), ref } });
+const V = (...r) => ({ verse: r });
+// The day's list starts empty each day: its id carries the date.
+const now = new Date();
+const DAY = `sawm.day.${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+
 const DOC = {
     lead: t('The month of the Quran, of fasting and of the night prayer: its virtues, the rulings of the fast, and how to live its last ten nights.',
         'شهر القرآن والصيام والقيام: فضائله، وأحكام الصيام، وكيف تحيا عشره الأواخر.',
@@ -141,6 +148,53 @@ const DOC = {
             ]
         },
         {
+            id: 'day', icon: 'schedule', title: t('A day in Ramadan, hour by hour', 'يومك في رمضان ساعة بساعة', 'Une journée de Ramadan, heure par heure'),
+            blocks: [
+                { p: t('A schedule to fill the day with what is legislated, from the suhur to sleep. Take what you can keep up; the list below starts empty each day.',
+                    'جدول تملأ به يومك بالمشروع، من السحور إلى النوم. خذ منه ما تقدر على المداومة عليه، والقائمة أسفله تبدأ فارغة كل يوم.',
+                    'Un programme pour remplir la journée de ce qui est légiféré, du souhour au coucher. Prends-en ce que tu peux tenir ; la liste plus bas repart vide chaque jour.') },
+                { steps: [
+                    { title: t('Before dawn: the suhur and seeking forgiveness', 'قبيل الفجر: السحور والاستغفار', 'Avant l’aube : le souhour et le pardon'),
+                      text: t('Eat the suhur late (Bukhari 1923), and seek forgiveness in the last part of the night: “and before dawn they would seek forgiveness” (51:18).', 'تسحّر وأخّر السحور (البخاري ١٩٢٣)، واستغفر في السحر: ﴿وَبِالْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ﴾ (الذاريات ١٨).', 'Prends le souhour tardivement (Boukhari 1923), et demande pardon à la fin de la nuit : « et aux dernières heures de la nuit, ils imploraient le pardon » (51:18).') },
+                    { title: t('The adhan of Fajr', 'أذان الفجر', 'L’adhan du Fajr'),
+                      text: t('Repeat after the muezzin, send blessings on the Prophet ﷺ, then ask for him al-wasila (Muslim 384); say the duʿa after the adhan: «اللهم رب هذه الدعوة التامة…» (Bukhari 614). The duʿa between the adhan and the iqama is not turned back (Abu Dawud 521, al-Tirmidhi 212).', 'ردّد مع المؤذن، ثم صلِّ على النبي ﷺ واسأل له الوسيلة (مسلم ٣٨٤)، وقل: «اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ…» (البخاري ٦١٤). والدعاء بين الأذان والإقامة لا يُرد (أبو داود ٥٢١، الترمذي ٢١٢).', 'Répète après le muezzin, prie sur le Prophète ﷺ, puis demande pour lui al-wasila (Mouslim 384) ; dis l’invocation après l’adhan : «اللهم رب هذه الدعوة التامة…» (Boukhari 614). L’invocation entre l’adhan et l’iqama n’est pas rejetée (Abou Daoud 521, at-Tirmidhi 212).') },
+                    { title: t('Fajr, and until sunrise', 'الفجر حتى الشروق', 'Le Fajr, et jusqu’au lever du soleil'),
+                      text: t('The two rakʿas before Fajr are better than the world and what is in it (Muslim 725); pray Fajr in congregation, then the morning adhkar. Whoever stays in his place remembering Allah until sunrise, then prays two rakʿas, has the like of a complete Hajj and ʿumra (al-Tirmidhi 586, graded hasan by al-Albani).', 'ركعتا الفجر خير من الدنيا وما فيها (مسلم ٧٢٥)، ثم الفجر في جماعة، ثم أذكار الصباح. ومن جلس في مصلاه يذكر الله حتى تطلع الشمس ثم صلى ركعتين كان له كأجر حجة وعمرة تامة (الترمذي ٥٨٦، وحسّنه الألباني).', 'Les deux rakʿas avant le Fajr valent mieux que ce bas monde et ce qu’il contient (Mouslim 725) ; prie le Fajr en assemblée, puis les invocations du matin. Celui qui reste à sa place à invoquer Allah jusqu’au lever du soleil puis prie deux rakʿas a l’équivalent d’un Hajj et d’une ʿomra complets (at-Tirmidhi 586, jugé hasan par al-Albani).') },
+                    { title: t('The Duha prayer', 'صلاة الضحى', 'La prière du Doha'),
+                      text: t('Every joint of you owes a charity each morning, and two rakʿas of Duha suffice for it all (Muslim 720).', 'يصبح على كل سُلامى من أحدكم صدقة، ويجزئ من ذلك ركعتان يركعهما من الضحى (مسلم ٧٢٠).', 'Chaque articulation doit une aumône chaque matin, et deux rakʿas de Doha suffisent pour tout cela (Mouslim 720).') },
+                    { title: t('The day: work and the Quran', 'النهار: العمل والقرآن', 'La journée : le travail et le Coran'),
+                      text: t('Work well while fasting, keep the tongue, and read your portion of Quran; a short rest at midday helps you stand at night.', 'أتقن عملك وأنت صائم، واحفظ لسانك، واقرأ وِردك من القرآن، وقيلولة قصيرة تعينك على القيام.', 'Travaille bien en jeûnant, garde ta langue, et lis ta portion de Coran ; un court repos à midi aide à veiller la nuit.') },
+                    { title: t('Dhuhr and ʿAsr', 'الظهر والعصر', 'Le Dhohr et le ʿAsr'),
+                      text: t('Pray the Sunnah prayers with them: twelve rakʿas a day are a house in Paradise (Muslim 728); “May Allah have mercy on one who prays four before ʿAsr” (Abu Dawud 1271, al-Tirmidhi 430).', 'صلِّ معهما السنن: اثنتا عشرة ركعة في اليوم بيت في الجنة (مسلم ٧٢٨)، و«رَحِمَ اللَّهُ امْرَأً صَلَّى قَبْلَ الْعَصْرِ أَرْبَعًا» (أبو داود ١٢٧١، الترمذي ٤٣٠).', 'Prie les prières surérogatoires avec elles : douze rakʿas par jour sont une maison au Paradis (Mouslim 728) ; « Qu’Allah fasse miséricorde à qui prie quatre rakʿas avant le ʿAsr » (Abou Daoud 1271, at-Tirmidhi 430).') },
+                    { title: t('Before sunset: remembrance and duʿa', 'قبل الغروب: الذكر والدعاء', 'Avant le coucher du soleil : rappel et invocation'),
+                      text: t('The evening adhkar, and duʿa while still fasting: “and glorify the praise of your Lord before sunrise and before sunset” (50:39).', 'أذكار المساء، والدعاء وأنت صائم: ﴿وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ﴾ (ق ٣٩).', 'Les invocations du soir, et l’invocation encore à jeun : « et célèbre la louange de ton Seigneur avant le lever du soleil et avant son coucher » (50:39).') },
+                    { title: t('Maghrib: the iftar, and feeding others', 'المغرب: الفطور وتفطير الصائمين', 'Le Maghrib : l’iftar, et nourrir les autres'),
+                      text: t('Break the fast at once (Bukhari 1957), on dates or water, then pray. “Whoever gives a fasting person his iftar has a reward like his, without anything lessened from his reward” (al-Tirmidhi 807).', 'عجّل الفطر (البخاري ١٩٥٧) على تمر أو ماء ثم صلِّ. و«مَنْ فَطَّرَ صَائِمًا كَانَ لَهُ مِثْلُ أَجْرِهِ، غَيْرَ أَنَّهُ لَا يَنْقُصُ مِنْ أَجْرِ الصَّائِمِ شَيْئًا» (الترمذي ٨٠٧).', 'Romps le jeûne aussitôt (Boukhari 1957), avec des dattes ou de l’eau, puis prie. « Celui qui donne l’iftar à un jeûneur a une récompense égale à la sienne, sans que rien ne soit retranché de celle du jeûneur » (at-Tirmidhi 807).') },
+                    { title: t('ʿIsha and the Tarawih', 'العشاء والتراويح', 'Le ʿIcha et les Tarawih'),
+                      text: t('Go early to the mosque, and pray with the imam until he finishes: “Whoever stands with the imam until he leaves, a whole night of prayer is written for him” (al-Tirmidhi 806, Abu Dawud 1375).', 'بكّر إلى المسجد، وصلِّ مع الإمام حتى ينصرف: «مَنْ قَامَ مَعَ الْإِمَامِ حَتَّى يَنْصَرِفَ كُتِبَ لَهُ قِيَامُ لَيْلَةٍ» (الترمذي ٨٠٦، أبو داود ١٣٧٥).', 'Va tôt à la mosquée, et prie avec l’imam jusqu’à ce qu’il termine : « Celui qui prie avec l’imam jusqu’à ce qu’il parte, on lui inscrit une nuit entière de prière » (at-Tirmidhi 806, Abou Daoud 1375).') },
+                    { title: t('Sleep early', 'نم مبكرًا', 'Dors tôt'),
+                      text: t('Sleep on wudu with the bedtime adhkar, to rise for the night prayer and the suhur.', 'نم على طهارة مع أذكار النوم، لتقوم للتهجد والسحور.', 'Dors en état d’ablution avec les invocations du coucher, pour te lever pour la prière de nuit et le souhour.') }
+                ] },
+                { check: { id: DAY, items: [
+                    { text: t('Suhur, and seeking forgiveness before dawn', 'السحور والاستغفار في السحر', 'Le souhour, et le pardon avant l’aube'), tag: 'sunnah' },
+                    { text: t('The five prayers on time, in congregation for men', 'الصلوات الخمس في وقتها، وفي جماعة للرجال', 'Les cinq prières à l’heure, en assemblée pour les hommes'), tag: 'rite' },
+                    { text: t('The Sunnah prayers', 'السنن الرواتب', 'Les prières surérogatoires'), tag: 'sunnah' },
+                    { text: t('Morning and evening adhkar', 'أذكار الصباح والمساء', 'Invocations du matin et du soir') },
+                    { text: t('My portion of Quran', 'وِردي من القرآن', 'Ma portion de Coran') },
+                    { text: t('The Duha prayer', 'صلاة الضحى', 'La prière du Doha'), tag: 'sunnah' },
+                    { text: t('A charity, or an iftar given', 'صدقة أو تفطير صائم', 'Une aumône, ou un iftar offert') },
+                    { text: t('Tarawih with the imam to the end', 'التراويح مع الإمام حتى ينصرف', 'Les Tarawih avec l’imam jusqu’au bout'), tag: 'sunnah' },
+                    { text: t('A tongue kept from lies and backbiting', 'لسان محفوظ من الكذب والغيبة', 'Une langue gardée du mensonge et de la médisance'), tag: 'practical' }
+                ] } },
+                { tip: t('An ʿumra in Ramadan is worth a Hajj (Bukhari 1782, Muslim 1256).', 'عمرة في رمضان تعدل حجة (البخاري ١٧٨٢، مسلم ١٢٥٦).', 'Une ʿomra en Ramadan vaut un Hajj (Boukhari 1782, Mouslim 1256).') },
+                { links: [
+                    { href: '/adhkar-as-sabah-wal-masa/', icon: 'contrast', label: t('Morning and evening adhkar', 'أذكار الصباح والمساء', 'Invocations du matin et du soir') },
+                    { href: '/salat-ad-duha/', icon: 'sunny', label: t('The Duha prayer', 'صلاة الضحى', 'La prière du Doha') },
+                    { href: '/rafiq-an-nawm/', icon: 'bedtime', label: t('Bedtime companion', 'رفيق النوم', 'Compagnon du coucher') }
+                ] }
+            ]
+        },
+        {
             id: 'plan', icon: 'checklist', title: t('A plan for the month', 'خطة للشهر', 'Un plan pour le mois'),
             blocks: [
                 { hadith: { text: t('“The Messenger of Allah ﷺ was the most generous of people, and he was most generous in Ramadan when Jibril met him; he met him every night of Ramadan and they studied the Quran together.”', '«كَانَ رَسُولُ اللَّهِ ﷺ أَجْوَدَ النَّاسِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ حِينَ يَلْقَاهُ جِبْرِيلُ، وَكَانَ يَلْقَاهُ فِي كُلِّ لَيْلَةٍ مِنْ رَمَضَانَ فَيُدَارِسُهُ الْقُرْآنَ».', '« Le Messager d’Allah ﷺ était le plus généreux des hommes, et il l’était le plus en Ramadan quand Jibril le rencontrait ; il le rencontrait chaque nuit de Ramadan et ils étudiaient ensemble le Coran. »'), ref: t('Bukhari 6', 'البخاري ٦', 'Boukhari 6') } },
@@ -156,6 +210,36 @@ const DOC = {
                     { href: '/mukhattat-al-khatma/', icon: 'event_available', label: t('Khatma planner', 'مخطط الختمة', 'Planificateur de khatma') },
                     { href: '/mutabaat-al-ibadat/', icon: 'task_alt', label: t('Worship tracker', 'متابعة العبادات', 'Suivi des adorations') },
                     { href: '/salat-al-idayn/', icon: 'diversity_2', label: t('The Eid prayer', 'صلاة العيد', 'La prière de l’Aïd') }] }
+            ]
+        },
+        {
+            id: 'after', icon: 'all_inclusive', title: t('After Ramadan', 'ثم ماذا بعد رمضان؟', 'Et après le Ramadan ?'),
+            blocks: [
+                { p: t('The Lord of Ramadan is the Lord of every month. The worship of the month ends with it, not worship itself:', 'ربّ رمضان هو ربّ الشهور كلها، وإنما ينقضي الشهر لا العبادة:', 'Le Seigneur du Ramadan est le Seigneur de tous les mois. Le mois s’achève, pas l’adoration :') },
+                V(15, 99),
+                H('“The deeds most beloved to Allah are those done regularly, even if they are few.”', '«أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ».', '« Les actes les plus aimés d’Allah sont les plus réguliers, même s’ils sont peu nombreux. »',
+                    t('Bukhari 6464, Muslim 783 (ʿAʾisha)', 'البخاري ٦٤٦٤، مسلم ٧٨٣ (عائشة)', 'Boukhari 6464, Mouslim 783 (ʿAïcha)')),
+                H('“Whoever fasts Ramadan, then follows it with six days of Shawwal, it is as if he fasted for a lifetime.”', '«مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ».', '« Celui qui jeûne le Ramadan puis le fait suivre de six jours de Chawwal, c’est comme s’il avait jeûné toute sa vie. »',
+                    t('Muslim 1164 (Abu Ayyub)', 'مسلم ١١٦٤ (أبو أيوب)', 'Mouslim 1164 (Abou Ayyoub)')),
+                { p: t('Do not undo what you built: “Do not be like her who undoes her thread after it was firmly spun” (16:92).', 'ولا تنقض ما بنيت: ﴿وَلَا تَكُونُوا كَالَّتِي نَقَضَتْ غَزْلَهَا مِن بَعْدِ قُوَّةٍ أَنكَاثًا﴾ (النحل ٩٢).', 'Ne défais pas ce que tu as bâti : « Ne soyez pas comme celle qui défaisait son fil après l’avoir solidement filé » (16:92).') },
+                { h: t('Was it accepted?', 'هل قُبل منك؟', 'A-t-il été accepté ?') },
+                { p: t('The believers give what they give with hearts afraid (23:60): ʿAʾisha asked whether these were the ones who drink and steal; he said no, they are the ones who fast, pray and give charity, fearing it will not be accepted from them (al-Tirmidhi 3175). ʿAli said: “Be more concerned for the acceptance of the deed than for the deed itself” (Ibn Abi al-Dunya, al-Ikhlas wa-l-Niyya). Some of the salaf said: the reward of a good deed is a good deed after it.',
+                    'المؤمنون يؤتون ما آتوا وقلوبهم وجلة (المؤمنون ٦٠): سألت عائشة: أهم الذين يشربون الخمر ويسرقون؟ قال: لا، ولكنهم الذين يصومون ويصلون ويتصدقون وهم يخافون ألا يُقبل منهم (الترمذي ٣١٧٥). وقال علي رضي الله عنه: «كونوا لقبول العمل أشد اهتمامًا منكم بالعمل» (ابن أبي الدنيا، الإخلاص والنية). وقال بعض السلف: من ثواب الحسنة الحسنةُ بعدها.',
+                    'Les croyants donnent ce qu’ils donnent, le cœur craintif (23:60) : ʿAïcha demanda si c’étaient ceux qui boivent et volent ; il répondit non, ce sont ceux qui jeûnent, prient et donnent l’aumône en craignant que cela ne soit pas accepté (at-Tirmidhi 3175). ʿAli a dit : « Souciez-vous davantage de l’acceptation de l’acte que de l’acte lui-même » (Ibn Abi ad-Dounya, al-Ikhlas wa-n-Niyya). Des pieux prédécesseurs ont dit : la récompense d’une bonne action, c’est une bonne action après elle.') },
+                { check: { id: 'sawm.after', items: [
+                    { text: t('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal'), note: t('Muslim 1164', 'مسلم ١١٦٤', 'Mouslim 1164'), tag: 'sunnah' },
+                    { text: t('The five prayers on time, in the mosque for men', 'الصلوات الخمس في وقتها، وفي المسجد للرجال', 'Les cinq prières à l’heure, à la mosquée pour les hommes'), tag: 'rite' },
+                    { text: t('A daily portion of Quran, even a page, with reflection', 'وِرد يومي من القرآن ولو صفحة، مع التدبر', 'Une portion quotidienne de Coran, même une page, en méditant') },
+                    { text: t('Night prayer, even two rakʿas, or the Witr', 'قيام الليل ولو ركعتين، أو الوتر', 'La prière de nuit, même deux rakʿas, ou le Witr'), tag: 'sunnah' },
+                    { text: t('Fast Monday and Thursday, or the white days', 'صيام الاثنين والخميس أو الأيام البيض', 'Jeûner lundi et jeudi, ou les jours blancs'), tag: 'sunnah' },
+                    { text: t('Keep the company of the righteous', 'صحبة الصالحين', 'Fréquenter les gens de bien'), tag: 'practical' },
+                    { text: t('Keep the tongue as in Ramadan', 'احفظ لسانك كما في رمضان', 'Garder sa langue comme en Ramadan'), tag: 'practical' }
+                ] } },
+                { links: [
+                    { href: '/siyam-at-tatawwu/', icon: 'no_meals', label: t('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') },
+                    { href: '/qiyam-al-layl/', icon: 'mode_night', label: t('The night prayer', 'قيام الليل', 'La prière de nuit') },
+                    { href: '/mutabaat-al-ibadat/', icon: 'task_alt', label: t('Worship tracker', 'متابعة العبادات', 'Suivi des adorations') }
+                ] }
             ]
         }
     ]
