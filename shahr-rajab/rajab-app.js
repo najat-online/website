@@ -6,6 +6,52 @@ import { saveProgress } from '../lib/store.js';
 const H = (en, ar, fr, ref) => ({ hadith: { text: t(en, ar, fr), ref } });
 const V = (...r) => ({ verse: r });
 
+// «ذكر شهر رجب المضاعف», from Dr. Ahmad Zaydan's table (shared with his consent): each phrase followed by the same
+// nine endings. Only «سبحان الله» and «الحمد لله» with these words are reported (Abu Umama; Muslim 2726 for the last).
+const ENDINGS = ['عَدَدَ مَا خَلَقَ', 'مِلْءَ مَا خَلَقَ', 'عَدَدَ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ', 'مِلْءَ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ',
+    'عَدَدَ مَا أَحْصَى كِتَابُهُ', 'مِلْءَ مَا أَحْصَى كِتَابُهُ', 'عَدَدَ كُلِّ شَيْءٍ', 'مِلْءَ كُلِّ شَيْءٍ', 'عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ'];
+const lines = phrase => ENDINGS.map(e => { const x = `${phrase} ${e}`; return t(x, x, x); });
+const IKHLAS = 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ';
+const DHIKR = [
+    { label: t('Tasbih', 'التسبيح', 'Tasbih'), phrase: 'سُبْحَانَ اللَّهِ', reported: true },
+    { label: t('Praise', 'الحمد', 'Louange'), phrase: 'الْحَمْدُ لِلَّهِ', reported: true },
+    { label: t('Tahlil', 'التهليل', 'Tahlil'), phrase: 'لَا إِلَٰهَ إِلَّا اللَّهُ' },
+    { label: t('Takbir', 'التكبير', 'Takbir'), phrase: 'اللَّهُ أَكْبَرُ' },
+    { label: t('Istighfar', 'الاستغفار', 'Istighfar'), phrase: 'أَسْتَغْفِرُ اللَّهَ' },
+    { label: t('Hawqala', 'الحوقلة', 'Hawqala'), phrase: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ' },
+    { label: t('Blessings ﷺ', 'الصلاة على النبي ﷺ', 'Prière sur le Prophète ﷺ'), phrase: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ' }
+];
+const REPORTED = t('This wording is reported from the Prophet ﷺ (above).', 'هذا اللفظ وارد عن النبي ﷺ (أعلاه).', 'Cette formule est rapportée du Prophète ﷺ (ci-dessus).');
+const GENERAL = t('The same endings after this phrase: good remembrance in general words, not a wording reported from the Prophet ﷺ.', 'الصيغ نفسها بعد هذا الذكر: ذكر حسن بألفاظ عامة، وليس لفظًا واردًا عن النبي ﷺ.', 'Les mêmes fins après cette formule : un bon rappel en termes généraux, non une formule rapportée du Prophète ﷺ.');
+
+// «أدعية شهر رجب» of the same table. None is a wording from the Prophet ﷺ: they are asked as any good duʿa is.
+const DUAS = [
+    { title: t('For provision', 'دعاء الرزق', 'Pour la subsistance'),
+        ar: 'اللَّهُمَّ ارْزُقْنِي مِنْ فَضْلِكَ الْوَاسِعِ، الْحَلَالِ الطَّيِّبِ، رِزْقًا وَاسِعًا حَلَالًا طَيِّبًا، بَلَاغًا لِلدُّنْيَا وَالْآخِرَةِ، صَبًّا صَبًّا هَنِيئًا مَرِيئًا، مِنْ غَيْرِ كَدٍّ، وَلَا مَنٍّ مِنْ أَحَدٍ مِنْ خَلْقِكَ، إِلَّا سَعَةً مِنْ فَضْلِكَ الْوَاسِعِ، فَإِنَّكَ قُلْتَ: ﴿وَاسْأَلُوا اللَّهَ مِن فَضْلِهِ﴾، فَمِنْ فَضْلِكَ أَسْأَلُ، وَمِنْ عَطِيَّتِكَ أَسْأَلُ، وَمِنْ يَدِكَ الْمَلْأَى أَسْأَلُ',
+        tr: t('O Allah, provide for me from Your vast bounty, lawful and good: a wide, lawful and good provision, enough for this world and the next, poured out plentifully, wholesome and pleasant, without toil and without favour owed to any of Your creation, only the breadth of Your vast bounty; for You said: “Ask Allah of His bounty” (4:32). Of Your bounty I ask, of Your gift I ask, and from Your full hand I ask.',
+            '', 'Ô Allah, accorde-moi de Ta vaste grâce, licite et bonne : une subsistance large, licite et bonne, suffisante pour ce monde et l’autre, versée en abondance, saine et agréable, sans peine et sans faveur due à quiconque de Ta création, seulement l’ampleur de Ta vaste grâce ; car Tu as dit : « Demandez à Allah de Sa grâce » (4:32). C’est de Ta grâce que je demande, de Ton don que je demande, et de Ta main pleine que je demande.') },
+    { title: t('For worries', 'دعاء تفريج الهموم', 'Contre les soucis'),
+        ar: 'يَا فَارِجَ الْهَمِّ، يَا كَاشِفَ الْغَمِّ، يَا رَحْمَٰنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، فَرِّجْ هَمِّي، وَاكْشِفْ غَمِّي، يَا اللَّهُ الْوَاحِدُ الْأَحَدُ الصَّمَدُ، الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ، اعْصِمْنِي وَطَهِّرْنِي، وَأَذْهِبْ بَلِيَّتِي',
+        tr: t('O Reliever of worry, O Remover of distress, O Most Merciful and Most Compassionate of this world and the next: relieve my worry and remove my distress. O Allah, the One, the Unique, the Self-Sufficient, who neither begets nor was begotten, and to whom none is equal: protect me, purify me, and take my affliction away.',
+            '', 'Ô Toi qui soulages le souci, ô Toi qui dissipes l’angoisse, ô Tout Miséricordieux et Très Miséricordieux de ce monde et de l’autre : soulage mon souci et dissipe mon angoisse. Ô Allah, l’Unique, le Seul, l’Absolu, qui n’a pas engendré et n’a pas été engendré, et à qui nul n’est égal : préserve-moi, purifie-moi, et ôte mon épreuve.') },
+    { title: t('For one’s needs', 'دعاء لقضاء الحوائج', 'Pour ses besoins'),
+        ar: 'يَا أَوَّلَ الْأَوَّلِينَ، وَيَا آخِرَ الْآخِرِينَ، وَيَا ذَا الْقُوَّةِ الْمَتِينَ، وَيَا أَرْحَمَ الرَّاحِمِينَ، أَغْنِنَا وَاقْضِ حَاجَتَنَا',
+        tr: t('O First of the first, O Last of the last, O Possessor of firm strength, O Most Merciful of the merciful: make us free of need and fulfil our need.',
+            '', 'Ô Premier des premiers, ô Dernier des derniers, ô Détenteur de la force inébranlable, ô le plus Miséricordieux des miséricordieux : enrichis-nous et accomplis notre besoin.') },
+    { title: t('For acceptance and success', 'دعاء للقبول والتوفيق', 'Pour l’acceptation et la réussite'),
+        ar: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ أَنْ تُيَسِّرَ لِي أُمُورِي، وَتَكْتُبَ لِيَ الْقَبُولَ وَالتَّوْفِيقَ فِي كُلِّ أَمْرٍ، وَتَرْزُقَنِي الْيُسْرَ بَعْدَ الْعُسْرِ',
+        tr: t('O Allah, I ask You to make my affairs easy, to write acceptance and success for me in every matter, and to grant me ease after hardship.',
+            '', 'Ô Allah, je Te demande de me faciliter mes affaires, de m’inscrire l’acceptation et la réussite en toute chose, et de m’accorder la facilité après la difficulté.') },
+    { title: t('For the forgiveness of sins', 'دعاء لمغفرة الذنوب', 'Pour le pardon des péchés'),
+        ar: 'اللَّهُمَّ اغْفِرْ لِي مَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، فَإِنْ عُدْتُ فَعُدْ لِي بِالْمَغْفِرَةِ، اللَّهُمَّ اغْفِرْ لِي مَا وَأَيْتُ مِنْ نَفْسِي وَلَمْ تَجِدْ لَهُ وَفَاءً عِنْدِي، اللَّهُمَّ اغْفِرْ لِي مَا تَقَرَّبْتُ بِهِ إِلَيْكَ ثُمَّ خَالَفَهُ قَلْبِي، اللَّهُمَّ اغْفِرْ لِي رَمَزَاتِ الْأَلْحَاظِ، وَسَقَطَاتِ الْأَلْفَاظِ، وَسَهَوَاتِ الْجَنَانِ، وَهَفَوَاتِ اللِّسَانِ',
+        tr: t('O Allah, forgive me what You know of me better than I do, and if I return to it, return to me with forgiveness. O Allah, forgive me the promises I made to myself and did not keep. O Allah, forgive me what I did to draw near to You while my heart went against it. O Allah, forgive me the hints of the eyes, the slips of words, the lapses of the heart and the faults of the tongue.',
+            '', 'Ô Allah, pardonne-moi ce que Tu connais de moi mieux que moi, et si j’y reviens, reviens vers moi par le pardon. Ô Allah, pardonne-moi les promesses faites à moi-même que je n’ai pas tenues. Ô Allah, pardonne-moi ce par quoi je me suis rapproché de Toi alors que mon cœur s’y opposait. Ô Allah, pardonne-moi les clins d’œil, les écarts de langage, les distractions du cœur et les fautes de la langue.') },
+    { title: t('For worries (another)', 'دعاء تفريج الهموم (آخر)', 'Contre les soucis (autre)'),
+        ar: 'اللَّهُمَّ بِكَ أُسَاوِرُ، وَبِكَ أُحَاوِلُ، وَبِكَ أَصُولُ، وَبِكَ أَنْتَصِرُ، وَبِكَ أَمُوتُ، وَبِكَ أَحْيَا، أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ، اللَّهُمَّ إِنَّكَ خَلَقْتَنِي وَرَزَقْتَنِي وَسَرَرْتَنِي وَسَتَرْتَنِي، وَبَيْنَ الْعِبَادِ بِلُطْفِكَ خَوَّلْتَنِي، إِذَا هَوَيْتُ رَدَدْتَنِي، وَإِذَا عَثَرْتُ أَقَلْتَنِي، وَإِذَا مَرِضْتُ شَفَيْتَنِي، وَإِذَا دَعَوْتُكَ أَجَبْتَنِي، سَيِّدِي ارْضَ عَنِّي فَقَدْ أَرْضَيْتَنِي، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّاهِرِينَ',
+        tr: t('O Allah, by You I contend, by You I strive, by You I attack, by You I triumph, by You I die and by You I live. I have surrendered myself to You and entrusted my affair to You, and there is no might nor power except with Allah, the Most High, the Tremendous. O Allah, You created me, provided for me, gladdened me and covered me, and by Your kindness gave me among Your servants; when I fell You brought me back, when I stumbled You raised me, when I fell ill You cured me, and when I called You answered me. My Master, be pleased with me, for You have pleased me; and may Allah bless Muhammad and his pure family.',
+            '', 'Ô Allah, par Toi je lutte, par Toi je m’efforce, par Toi j’assaille, par Toi je triomphe, par Toi je meurs et par Toi je vis. Je me suis remis à Toi et je T’ai confié mon affaire, et il n’y a de force ni de puissance qu’en Allah, le Très-Haut, l’Immense. Ô Allah, Tu m’as créé, nourri, réjoui et couvert, et par Ta bonté Tu m’as accordé parmi Tes serviteurs ; quand je tombais Tu me relevais, quand je trébuchais Tu me redressais, quand j’étais malade Tu me guérissais, et quand je T’invoquais Tu m’exauçais. Mon Maître, agrée-moi, car Tu m’as comblé ; et qu’Allah prie sur Mouhammad et sa famille pure.') }
+];
+
 // The daily list starts empty each day: its id carries the date.
 const d = new Date();
 const TODAY = `rajab.day.${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -93,13 +139,31 @@ const DOC = {
                     'وعلّم ﷺ أبا أمامة، وكان يحرّك شفتيه بالذكر، ما هو أفضل من ذكر الله الليل مع النهار: «سُبْحَانَ اللَّهِ عَدَدَ مَا خَلَقَ، سُبْحَانَ اللَّهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللَّهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللَّهِ مِلْءَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللَّهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ مِلْءَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ عَدَدَ كُلِّ شَيْءٍ، سُبْحَانَ اللَّهِ مِلْءَ كُلِّ شَيْءٍ»، و«الحمد لله» مثل ذلك (أحمد والنسائي في السنن الكبرى، وصححه الألباني).',
                     'Il ﷺ enseigna à Abou Oumama, qui remuait les lèvres en rappel, des paroles meilleures que rappeler Allah nuit et jour : «سُبْحَانَ اللَّهِ عَدَدَ مَا خَلَقَ، سُبْحَانَ اللَّهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللَّهِ عَدَدَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللَّهِ مِلْءَ مَا فِي الْأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللَّهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ مِلْءَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ عَدَدَ كُلِّ شَيْءٍ، سُبْحَانَ اللَّهِ مِلْءَ كُلِّ شَيْءٍ», et «الحمد لله» de même (Ahmad et an-Nasaʾi dans as-Sunan al-Koubra, jugé authentique par al-Albani).') },
                 { p: t('And Surah al-Ikhlas is equal to a third of the Quran (Bukhari 5013, Muslim 811): three times, and it is as if you read it all.', 'وسورة الإخلاص تعدل ثلث القرآن (البخاري ٥٠١٣، مسلم ٨١١): ثلاث مرات كأنك قرأته كله.', 'Et la sourate al-Ikhlas équivaut à un tiers du Coran (Boukhari 5013, Mouslim 811) : trois fois, et c’est comme si tu l’avais lu en entier.') },
-                { tip: t('Sheets titled «ذكر شهر رجب المضاعف» circulate: they put the same words after «الله أكبر», «لا إله إلا الله», the istighfar, the hawqala and the blessings on the Prophet ﷺ. Saying them is good remembrance, but what is reported is the wording above, and nothing ties it to Rajab. The «Rajab duas» shared with them (for provision, for worries, «اللهم اغفر لي ما أنت أعلم به مني») have no authentic source, and several come from Shia books, so they are not here.',
-                    'تنتشر صور بعنوان «ذكر شهر رجب المضاعف» تضع هذه الصيغ بعد «الله أكبر» و«لا إله إلا الله» والاستغفار والحوقلة والصلاة على النبي ﷺ: وقولها ذكر حسن، لكن الوارد هو اللفظ أعلاه، ولا يخصّ رجب. و«أدعية رجب» المنشورة معها (للرزق، ولتفريج الهموم، و«اللهم اغفر لي ما أنت أعلم به مني») لا أصل صحيح لها، وبعضها من كتب الشيعة، فلم نضعها.',
-                    'Des images intitulées «ذكر شهر رجب المضاعف» circulent : elles mettent ces mêmes mots après «الله أكبر», «لا إله إلا الله», la demande de pardon, la hawqala et la prière sur le Prophète ﷺ. Les dire est un bon rappel, mais ce qui est rapporté est la formule ci-dessus, et rien ne la lie à Rajab. Les « invocations de Rajab » partagées avec elles (pour la subsistance, contre les soucis, «اللهم اغفر لي ما أنت أعلم به مني») n’ont pas de source authentique, et plusieurs viennent de livres chiites : elles ne sont pas ici.') },
+                { h: t('The table «ذكر شهر رجب المضاعف»', 'جدول «ذكر شهر رجب المضاعف»', 'Le tableau «ذكر شهر رجب المضاعف»') },
+                { p: t('From Dr. Ahmad Zaydan’s «جدول أعمال شهر رجب»: the same endings after each phrase. Choose one, and say it slowly.', 'من «جدول أعمال شهر رجب» للدكتور أحمد زيدان: الصيغ نفسها بعد كل ذكر. اختر واحدًا، وقُله بتدبّر.', 'Tiré du «جدول أعمال شهر رجب» du Dr Ahmad Zaydan : les mêmes fins après chaque formule. Choisis-en une, et dis-la posément.') },
+                { modes: { id: 'rajab.dhikr', items: [
+                    ...DHIKR.map(x => ({ label: x.label, blocks: [{ list: lines(x.phrase) }, { tip: x.reported ? REPORTED : GENERAL, icon: x.reported ? 'verified' : 'info' }] })),
+                    { label: t('al-Ikhlas ×3', 'سورة الإخلاص ×٣', 'al-Ikhlas ×3'), blocks: [{ list: [0, 1, 2].map(() => t(IKHLAS, IKHLAS, IKHLAS)) }, { tip: t('Each time equals a third of the Quran (Bukhari 5013, Muslim 811).', 'كل مرة تعدل ثلث القرآن (البخاري ٥٠١٣، مسلم ٨١١).', 'Chaque fois équivaut à un tiers du Coran (Boukhari 5013, Mouslim 811).'), icon: 'verified' }] }
+                ] } },
+                { tip: t('Nothing ties these words to Rajab: they are for every day, and Rajab is a good month to begin.', 'لا يخصّ شيء من هذه الأذكار رجب: هي لكل يوم، ورجب شهر حسن للبدء بها.', 'Rien ne lie ces paroles à Rajab : elles sont pour chaque jour, et Rajab est un bon mois pour commencer.') },
                 { links: [
                     { href: '/al-misbaha/', icon: 'adjust', label: t('The tasbih counter', 'المسبحة', 'Le chapelet') },
                     { href: '/adhkar-as-sabah-wal-masa/', icon: 'contrast', label: t('Morning and evening adhkar', 'أذكار الصباح والمساء', 'Invocations du matin et du soir') }
                 ] }
+            ]
+        },
+        {
+            id: 'duas', icon: 'volunteer_activism', title: t('Supplications of Rajab', 'أدعية شهر رجب', 'Invocations de Rajab'),
+            blocks: [
+                { p: t('From Dr. Ahmad Zaydan’s «جدول أعمال شهر رجب». Their wording is not reported from the Prophet ﷺ: they are good duʿas in general words, and you may ask Allah with them, in Rajab or any month.',
+                    'من «جدول أعمال شهر رجب» للدكتور أحمد زيدان. ألفاظها ليست واردة عن النبي ﷺ، وإنما هي أدعية حسنة بألفاظ عامة، فادعُ الله بها في رجب وفي غيره.',
+                    'Tirées du «جدول أعمال شهر رجب» du Dr Ahmad Zaydan. Leur formulation n’est pas rapportée du Prophète ﷺ : ce sont de bonnes invocations en termes généraux, et tu peux invoquer Allah avec elles, en Rajab ou en tout mois.') },
+                { steps: DUAS.map(x => ({ title: x.title, text: { ar: `«${x.ar}»`, en: `«${x.ar}» — ${x.tr.en}`, fr: `«${x.ar}» — ${x.tr.fr}` } })) },
+                { tip: t('The duʿas reported from the Prophet ﷺ come first: for provision, «اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك» (al-Tirmidhi 3563); for worries, the duʿa of Yunus (al-Tirmidhi 3505).',
+                    'والأدعية الواردة عن النبي ﷺ أولى: للرزق «اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك» (الترمذي ٣٥٦٣)، وللهمّ دعوة ذي النون (الترمذي ٣٥٠٥).',
+                    'Les invocations rapportées du Prophète ﷺ passent d’abord : pour la subsistance, «اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك» (at-Tirmidhi 3563) ; contre les soucis, l’invocation de Younous (at-Tirmidhi 3505).') },
+                { tip: t('Share it: “Whoever guides to good has the reward of the one who does it” (Muslim 1893). «وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ» (51:55).', 'شاركها: «مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ» (مسلم ١٨٩٣). ﴿وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ﴾ (الذاريات: ٥٥).', 'Partage-la : « Celui qui guide vers un bien a la récompense de celui qui le fait » (Mouslim 1893). «وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ» (51:55).'), icon: 'share' },
+                { links: [{ href: '/adiya-hasab-al-hal/', icon: 'volunteer_activism', label: t('Duas for every situation', 'أدعية حسب الحال', 'Invocations selon la situation') }] }
             ]
         },
         {
