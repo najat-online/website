@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
+import { kit } from '../lib/kit.js';
 import { store } from '../lib/store.js';
 import { hijri, utcDay, monthStart, monthLength, formatHijri, neighbours, loadAround, CAL, DAY } from '../lib/hijri.js';
 
@@ -29,16 +30,9 @@ export class SiyamTracker extends I18nElement {
             prev: 'Mois précédent', next: 'Mois suivant', today: 'Aujourd’hui', hint: 'Appuie sur un jour jeûné. Les jours à venir ne se marquent pas.', reset: 'Effacer ce mois' }
     };
 
-    static styles = [base, css`
+    static styles = [base, kit, css`
         :host { display: block; --c: var(--app-color, #3f6f8f); }
-        .card { padding: 14px; display: grid; gap: 12px; margin-bottom: 12px; }
-        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .stats div { background: var(--bb-surface-2); border-radius: 12px; padding: 8px 4px; display: grid; gap: 2px; }
-        .stats b { font-size: 1.5rem; color: var(--c); }
-        .stats small { color: var(--bb-muted); font-size: .78rem; }
         .stepper { display: flex; align-items: center; justify-content: center; gap: 10px; }
-        .bar { height: 8px; border-radius: 999px; background: var(--bb-surface-2); overflow: hidden; }
-        .bar i { display: block; height: 100%; background: var(--c); transition: width .3s; }
         .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .head .nav { font-size: 1.4rem; min-width: 44px; }
         .head b { font-size: 1.05rem; text-align: center; flex: 1; }
@@ -60,8 +54,6 @@ export class SiyamTracker extends I18nElement {
         .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--bb-muted); }
         .legend span { display: inline-flex; align-items: center; gap: 6px; }
         .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1.5px solid transparent; background: var(--bb-surface-2); }
-        .muted { color: var(--bb-muted); font-size: .86rem; margin: 0; line-height: 1.7; }
-        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     `];
 
     constructor() {
@@ -118,7 +110,7 @@ export class SiyamTracker extends I18nElement {
         const pct = c.owed ? Math.round(100 * Math.min(c.made, c.owed) / c.owed) : 0;
         const rtl = this.uiDir === 'rtl';
         return html`
-            <div class="card">
+            <div class="card panel">
                 <b>${this.t('owedT')}</b>
                 <div class="stepper">
                     <button class="btn ghost" aria-label="−" @click=${() => this.setOwed((this.track.owed || 0) - 1)}>−</button>
@@ -130,15 +122,15 @@ export class SiyamTracker extends I18nElement {
                     <button class="btn ghost" aria-label="+" @click=${() => this.setOwed((this.track.owed || 0) + 1)}>+</button>
                 </div>
                 ${c.owed ? html`<div class="bar"><i style="width:${pct}%"></i></div>` : ''}
-                ${c.owed && !c.left ? html`<p class="muted">${this.t('allMade')}</p>` : ''}
+                ${c.owed && !c.left ? html`<p class="note">${this.t('allMade')}</p>` : ''}
             </div>
-            <div class="card">
+            <div class="card panel">
                 <div class="head">
                     <button class="btn ghost nav" aria-label=${this.t('prev')} @click=${() => this.shift(-1)}>${rtl ? '›' : '‹'}</button>
                     <b>${formatHijri(loc, new Date(start.getTime() + 14 * DAY), { month: 'long', year: 'numeric' })}</b>
                     <button class="btn ghost nav" aria-label=${this.t('next')} @click=${() => this.shift(1)}>${rtl ? '‹' : '›'}</button>
                 </div>
-                ${ramadan ? html`<p class="muted">${this.t('tapAs')} ${this.t('mk')}</p>` : html`
+                ${ramadan ? html`<p class="note">${this.t('tapAs')} ${this.t('mk')}</p>` : html`
                     <div class="seg" role="group">
                         ${['v', 'q'].map(x => html`<button aria-pressed=${this.tapMode === x} @click=${() => (this.tapMode = x)}><span>${this.t(x)}</span></button>`)}
                     </div>`}
@@ -172,7 +164,7 @@ export class SiyamTracker extends I18nElement {
                         ${this.hMonth === 10 ? html`<span class="chip">${this.t('shawwal', { a: this.num(Math.min(6, marks.filter(x => x === 'v').length)) })}</span>` : ''}`}
                 </div>
                 <div class="head">
-                    <p class="muted">${this.t('hint')}</p>
+                    <p class="note">${this.t('hint')}</p>
                     ${marks.some(Boolean) ? html`<button class="btn ghost" @click=${() => this.clearMonth(keys)}>${this.t('reset')}</button>` : ''}
                 </div>
             </div>`;

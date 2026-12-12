@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
+import { kit } from '../lib/kit.js';
 import { store, saveProgress } from '../lib/store.js';
 
 // Arabic letters for children: the 28 letters, each with its name, its four shapes (alone, at the start, in the
@@ -40,7 +41,7 @@ export class HurufApp extends I18nElement {
         fr: { title: 'Les lettres arabes', all: 'Toutes les lettres', game: 'Jeu', alone: 'Seule', start: 'Début', middle: 'Milieu', end: 'Fin', word: 'commence par', which: 'Quelle est cette lettre ?', next: 'Suivante', score: 'Score {a} / {b}', seen: '{a} lettres sur 28 découvertes', noJoin: 'Cette lettre ne se lie jamais à la suivante.', listen: 'Écouter', prev: 'Précédente', back: 'Toutes les lettres', bravo: 'Bravo !', again: 'Essaie encore' }
     };
 
-    static styles = [base, css`
+    static styles = [base, kit, css`
         :host { display: block; min-height: 100vh; --c: #d0702a; }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; gap: 14px; }
         .ar { font-family: var(--bb-font-quran, inherit); direction: rtl; }
@@ -48,8 +49,8 @@ export class HurufApp extends I18nElement {
         .grid button { aspect-ratio: 1; border-radius: 16px; border: 2px solid transparent; background: var(--bb-surface); font-size: 2rem; cursor: pointer; color: inherit; display: grid; place-items: center; }
         .grid button.seen { border-color: color-mix(in srgb, var(--c) 45%, transparent); }
         .grid button:hover { background: color-mix(in srgb, var(--c) 12%, var(--bb-surface)); }
-        .card { padding: 18px; display: grid; gap: 14px; justify-items: center; text-align: center; }
-        .big { font-size: 7rem; line-height: 1.2; color: var(--c); }
+        .card.panel { justify-items: center; text-align: center; gap: 14px; }
+        .big { font-size: 7rem; line-height: 1.2; color: var(--ct); }
         .name { font-size: 1.4rem; }
         .forms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; direction: rtl; }
         .forms div { background: var(--bb-surface-2); border-radius: 12px; padding: 8px 4px; display: grid; gap: 4px; }
@@ -57,7 +58,6 @@ export class HurufApp extends I18nElement {
         .forms small { color: var(--bb-muted); font-size: .75rem; }
         .word { display: flex; align-items: center; gap: 14px; font-size: 1.6rem; }
         .word .e { font-size: 3rem; }
-        .muted { color: var(--bb-muted); font-size: .86rem; margin: 0; }
         .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
         .choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
         .choices button { padding: 14px; border-radius: 14px; border: 2px solid var(--bb-surface-2); background: var(--bb-surface); font: inherit; font-size: 1.3rem; cursor: pointer; color: inherit; }
@@ -110,14 +110,14 @@ export class HurufApp extends I18nElement {
             <div class="row" style="justify-content:space-between">
                 <button class="btn ghost" @click=${() => (this.cur = -1)}>${icon('apps')}${this.t('back')}</button>
             </div>
-            <section class="card">
+            <section class="card panel">
                 <span class="big ar" lang="ar">${l.ch}</span>
                 <b class="name"><span class="ar" lang="ar">${l.ar}</span>${this.lang !== 'ar' ? html` · ${l.lat}` : ''}</b>
                 ${this.canSpeak ? html`<button class="btn ghost" @click=${() => this.speak(l.ar)}>${icon('volume_up')}${this.t('listen')}</button>` : ''}
                 <div class="forms">${f.map((x, k) => html`<div><b class="ar" lang="ar">${x}</b><small>${this.t(labels[k])}</small></div>`)}</div>
-                ${l.joins ? '' : html`<p class="muted">${this.t('noJoin')}</p>`}
+                ${l.joins ? '' : html`<p class="note">${this.t('noJoin')}</p>`}
                 <div class="word"><span class="e" aria-hidden="true">${l.emoji}</span>
-                    <span><b class="ar" lang="ar" @click=${() => this.canSpeak && this.speak(l.word)}>${l.word}</b>${this.lang !== 'ar' ? html`<br><small class="muted">${this.lang === 'fr' ? l.fr : l.en}</small>` : ''}</span></div>
+                    <span><b class="ar" lang="ar" @click=${() => this.canSpeak && this.speak(l.word)}>${l.word}</b>${this.lang !== 'ar' ? html`<br><small class="note">${this.lang === 'fr' ? l.fr : l.en}</small>` : ''}</span></div>
             </section>
             <div class="row" style="justify-content:space-between">
                 <button class="btn ghost" ?disabled=${this.cur <= 0} @click=${() => this.open(this.cur - 1)}>${icon(rtl ? 'chevron_right' : 'chevron_left')}${this.t('prev')}</button>
@@ -129,14 +129,14 @@ export class HurufApp extends I18nElement {
         if (!this.quiz) this.newQ();
         const { a, opts } = this.quiz, l = LETTERS[a];
         return html`
-            <section class="card">
+            <section class="card panel">
                 <b>${this.t('which')}</b>
                 <span class="big ar" lang="ar">${l.ch}</span>
                 <div class="choices">${opts.map(k => html`<button class=${this.chosen == null ? '' : k === a ? 'ok' : k === this.chosen ? 'no' : ''}
                     @click=${() => this.pick(k)}>${this.nameOf(LETTERS[k])}</button>`)}</div>
                 ${this.chosen != null ? html`<b>${this.chosen === a ? this.t('bravo') + ' 🌟' : this.t('again')}</b>
                     <button class="btn" @click=${() => this.newQ()}>${this.t('next')}</button>` : ''}
-                <p class="muted">${this.t('score', { a: this.num(this.tally[0]), b: this.num(this.tally[1]) })}</p>
+                <p class="note">${this.t('score', { a: this.num(this.tally[0]), b: this.num(this.tally[1]) })}</p>
             </section>`;
     }
 
@@ -149,7 +149,7 @@ export class HurufApp extends I18nElement {
                     <button aria-pressed=${this.tab === 'game'} @click=${() => { this.tab = 'game'; this.cur = -1; }}>${icon('sports_esports')}<span>${this.t('game')}</span></button>
                 </div>
                 ${this.tab === 'game' ? this.renderGame() : this.cur >= 0 ? this.renderOne() : html`
-                    <p class="muted">${this.t('seen', { a: this.num(this.met.length) })}</p>
+                    <p class="note">${this.t('seen', { a: this.num(this.met.length) })}</p>
                     <div class="grid">${LETTERS.map((l, k) => html`<button class="ar ${this.met.includes(k) ? 'seen' : ''}" lang="ar" aria-label=${l.ar} @click=${() => this.open(k)}>${l.ch}</button>`)}</div>`}
             </main>`;
     }

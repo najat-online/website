@@ -1,6 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
+import { kit } from '../lib/kit.js';
 import { store, dayKey } from '../lib/store.js';
 
 // <wird-builder>: choose the deeds of your daily wird from a list (or add your own), then tick them each day.
@@ -40,17 +41,13 @@ export class WirdBuilder extends I18nElement {
             tip: 'Peu mais constant vaut mieux que beaucoup puis rien : commence petit et ajoute une œuvre à la fois.' }
     };
 
-    static styles = [base, css`
+    static styles = [base, kit, css`
         :host { display: block; --c: var(--app-color, #4a7a5a); }
-        .card { padding: 14px; display: grid; gap: 10px; margin-bottom: 12px; }
         .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .bar { height: 8px; border-radius: 999px; background: var(--bb-surface-2); overflow: hidden; }
-        .bar i { display: block; height: 100%; background: var(--c); transition: width .3s; }
         ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         li { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bb-surface-2); }
         li.done { background: color-mix(in srgb, var(--c) 16%, var(--bb-surface)); }
         li.done span.l { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--c) 60%, transparent); }
-        input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--c); margin: 0; }
         li a { color: var(--bb-muted); display: inline-flex; }
         .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
         .week div { display: grid; gap: 4px; justify-items: center; font-size: .72rem; color: var(--bb-muted); }
@@ -58,8 +55,7 @@ export class WirdBuilder extends I18nElement {
         .week i.part { background: color-mix(in srgb, var(--c) 35%, var(--bb-surface-2)); }
         .week i.full { background: var(--c); }
         .addrow { display: flex; gap: 6px; }
-        .addrow input { flex: 1; font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--bb-surface-2); background: var(--bb-surface); color: inherit; }
-        .muted { color: var(--bb-muted); font-size: .85rem; margin: 0; line-height: 1.7; }
+        .addrow input { flex: 1; }
     `];
 
     constructor() {
@@ -133,24 +129,24 @@ export class WirdBuilder extends I18nElement {
         const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
         const wd = new Intl.DateTimeFormat(this.locale(), { weekday: 'narrow' });
         return html`
-            <div class="card">
+            <div class="card panel">
                 <div class="top">
                     <b>${this.editing ? this.t('edit') : this.t('today')}</b>
                     <button class="btn ghost" @click=${() => (this.editing = !this.editing)}>${icon(this.editing ? 'check' : 'tune')}${this.editing ? this.t('doneEdit') : this.t('edit')}</button>
                 </div>
-                ${this.editing ? this.renderEdit() : !items.length ? html`<p class="muted">${this.t('empty')}</p>` : html`
+                ${this.editing ? this.renderEdit() : !items.length ? html`<p class="note">${this.t('empty')}</p>` : html`
                     <div class="bar"><i style="width:${Math.round(100 * n / items.length)}%"></i></div>
-                    <p class="muted">${this.t('of', { a: this.num(n), b: this.num(items.length) })}</p>
+                    <p class="note">${this.t('of', { a: this.num(n), b: this.num(items.length) })}</p>
                     <ul>${items.map(x => html`<li class=${done.includes(x.id) ? 'done' : ''}>
                         <input type="checkbox" .checked=${done.includes(x.id)} @change=${() => this.toggleDone(x.id)} aria-label=${this.label(x)}>
                         <span class="l">${this.label(x)}</span>
                         ${x.href ? html`<a href=${x.href} aria-label=${this.label(x)}>${icon('open_in_new')}</a>` : html`<span></span>`}</li>`)}</ul>
-                    ${n === items.length ? html`<p class="muted">${this.t('all')}</p>` : ''}`}
+                    ${n === items.length ? html`<p class="note">${this.t('all')}</p>` : ''}`}
             </div>
-            <div class="card">
+            <div class="card panel">
                 <div class="top"><b>${this.t('week')}</b><span class="chip">${icon('local_fire_department')}${this.tn('streak', this.streak)}</span></div>
                 <div class="week">${days.map(d => { const r = this.ratio(dayKey(d)); return html`<div><i class=${r >= 1 ? 'full' : r > 0 ? 'part' : ''}></i>${wd.format(d)}</div>`; })}</div>
-                <p class="muted">${this.t('tip')}</p>
+                <p class="note">${this.t('tip')}</p>
             </div>`;
     }
 }
