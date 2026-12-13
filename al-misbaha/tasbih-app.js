@@ -92,6 +92,8 @@ export class TasbihApp extends I18nElement {
             background: color-mix(in srgb, var(--c) 10%, var(--bb-surface, transparent)); text-align: start; line-height: 1.8; font-size: .92rem; }
         .virtue .icon { color: var(--ct); flex: none; margin-top: 3px; }
         .info { max-width: 720px; margin: 0 auto; padding: 0 var(--bb-gutter) 48px; }
+        /* The guide follows the tool: no end-of-page space between them. */
+        main:has(+ .info) { padding-bottom: 8px; }
         main {
             max-width: 560px;
             margin: 0 auto;

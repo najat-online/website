@@ -126,6 +126,8 @@ export class SalliApp extends I18nElement {
         .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
         .hint { color: var(--bb-muted); font-size: .8rem; text-align: center; }
         .info { max-width: 720px; margin: 0 auto; padding: 0 var(--bb-gutter) 48px; }
+        /* The guide follows the tool: no end-of-page space between them. */
+        main:has(+ .info) { padding-bottom: 8px; }
     `];
 
     constructor() {

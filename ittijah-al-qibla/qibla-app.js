@@ -106,6 +106,8 @@ export class QiblaApp extends I18nElement {
         :host { display: block; min-height: 100vh; --c: #35928a; }
         main { padding-bottom: 12px !important; }
         .info { max-width: 720px; margin: 0 auto; padding: 0 var(--bb-gutter) 48px; text-align: start; }
+        /* The guide follows the tool: no end-of-page space between them. */
+        main:has(+ .info) { padding-bottom: 8px; }
         main { max-width: 520px; margin: 0 auto; padding: 18px var(--bb-gutter) 48px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
         .dial {
             position: relative;
