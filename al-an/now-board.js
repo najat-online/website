@@ -110,8 +110,9 @@ export class NowBoard extends I18nElement {
         // The day: each prayer of the hour (lib/salat-now.js) and each daily moment, from this minute on.
         const sw = salatWindows(p);
         const day = [
-            ...Object.entries(SALAT_NOW).map(([k, s]) => ({ id: k, app: appById(s.app), label: s.label, windows: [sw[k]], path: null })).filter(x => x.app),
-            ...all.filter(m => m.kind === 'day')
+            ...Object.entries(SALAT_NOW).map(([k, s]) => ({ id: k, app: appById(s.app), icon: s.icon, label: s.label, windows: [sw[k]], path: null })).filter(x => x.app),
+            // Duha and the last third are already among the prayers: not twice.
+            ...all.filter(m => m.kind === 'day' && !['duha', 'qiyam', 'third'].includes(m.id))
         ].map(x => {
             const until = hoursUntil(hour, x.windows);
             const w = x.windows.find(([a, b]) => hoursUntil(hour, [[a, b]]) === until) || x.windows[0];
@@ -128,21 +129,21 @@ export class NowBoard extends I18nElement {
         const today = upcoming.filter(x => hour + x.until < 24), tomorrow = upcoming.filter(x => hour + x.until >= 24);
         const row = x => html`<a class="row ${x.until === 0 ? 'live' : ''} ${x === next ? 'next' : ''}" href=${x.path || x.app.path}
             style="--c:${x.app.color}${x.until === 0 ? `;--p:${Math.round(100 - (left(x.w) / len(x.w)) * 100)}` : ''}">
-            <span class="t">${this.clock(x.w[0])} – ${this.clock(x.w[1])}</span>${icon(x.app.icon)}
+            <span class="t">${this.clock(x.w[0])} – ${this.clock(x.w[1])}</span>${icon(x.icon || x.app.icon)}
             <b>${pick(x.label, this.lang)}</b><small>${x.until === 0 ? this.t('left', { t: this.dur(left(x.w)) }) : this.wait(x, hour)}</small></a>`;
         const wide = x => html`<a class="row wide ${x.active ? 'live' : ''}" href=${x.path || x.app.path} style="--c:${x.app.color}">
-            ${icon(x.app.icon)}<span><b>${pick(x.label, this.lang)}</b><small>${x.active ? this.t('live') : pick(x.when, this.lang)}</small></span></a>`;
+            ${icon(x.icon || x.app.icon)}<span><b>${pick(x.label, this.lang)}</b><small>${x.active ? this.t('live') : pick(x.when, this.lang)}</small></span></a>`;
 
         return html`<div class="card panel">
             <section>
                 <h3>${icon('radio_button_checked')}${this.t('on')}</h3>
                 <bb-salat-now></bb-salat-now>
-                ${on.length ? html`<div class="grid">${on.map(m => html`<a class="on" href=${m.path || m.app.path} style="--c:${m.app.color}">${icon(m.app.icon)}<b>${pick(m.label, this.lang)}</b></a>`)}</div>`
+                ${on.length ? html`<div class="grid">${on.map(m => html`<a class="on" href=${m.path || m.app.path} style="--c:${m.app.color}">${icon(m.icon || m.app.icon)}<b>${pick(m.label, this.lang)}</b></a>`)}</div>`
                     : html`<p class="note">${this.t('none')}</p>`}
             </section>
             <section>
                 <h3>${icon('schedule')}${this.t('today')}</h3>
-                ${next ? html`<a class="nextup" href=${next.path || next.app.path} style="--c:${next.app.color}">${icon(next.app.icon)}
+                ${next ? html`<a class="nextup" href=${next.path || next.app.path} style="--c:${next.app.color}">${icon(next.icon || next.app.icon)}
                     <span>${this.t('next', { l: pick(next.label, this.lang) })}</span><b class="cd">${this.wait(next, hour)}</b></a>` : ''}
                 <div class="rows">${dayRows.filter(x => x.until === 0).map(row)}</div>
                 ${today.length ? html`<h4>${this.t('laterToday')}</h4><div class="rows">${today.map(row)}</div>` : ''}
