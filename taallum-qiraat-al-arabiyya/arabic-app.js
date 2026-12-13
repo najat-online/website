@@ -4,6 +4,7 @@ import { base, icon, jumpTo } from '../lib/ui.js';
 import { copyText, shareContent } from '../lib/share.js';
 import { store, saveProgress } from '../lib/store.js';
 import { t } from '../lib/guide.js';
+import { loadSurahs, refByNumber } from '../lib/verse-links.js';
 
 // Learn to read Arabic: the 28 letters (their four forms, sound and a Quran word), joining, the vowel
 // marks, and a quiz on the letters. Plan after niyatapp.com/learn-arabic. Forms are drawn with the
@@ -174,7 +175,7 @@ export class ArabicApp extends I18nElement {
     `];
 
     constructor() { super(); this.score = store.get('arabic.score', { ok: 0, all: 0 }); this.newQ(); }
-    connectedCallback() { super.connectedCallback(); saveProgress('arabic', { ar: 'تعلّم قراءة العربية', en: 'Learn to read Arabic', fr: 'Apprendre à lire l’arabe' }); }
+    connectedCallback() { super.connectedCallback(); loadSurahs().then(() => this.requestUpdate()); saveProgress('arabic', { ar: 'تعلّم قراءة العربية', en: 'Learn to read Arabic', fr: 'Apprendre à lire l’arabe' }); }
 
     newQ() {
         const i = Math.floor(Math.random() * 28), f = forms(L[i][0]).filter(x => x !== '—');
@@ -225,7 +226,7 @@ export class ArabicApp extends I18nElement {
                         <b>${name(l)}</b>
                         ${lang === 'ar' ? '' : html`<small>${lang === 'fr' ? l[4] : l[3]}</small>`}
                         <span class="ar word">${l[5]}</span>
-                        <a href="/al-quran-al-karim/?chapter=${l[6]}&verse=${l[7]}">${this.num(l[6])}:${this.num(l[7])}</a>
+                        <a href="/al-quran-al-karim/?chapter=${l[6]}&verse=${l[7]}">${refByNumber(l[6], l[7], l[7], this.lang)}</a>
                     </div>`)}</div>
                     <p class="muted">${p(S.families)}</p>
                     ${this.tools('letters', p(S.letters))}
@@ -258,7 +259,7 @@ export class ArabicApp extends I18nElement {
                         <span class="ar">${w[0]}</span>
                         ${lang === 'ar' ? '' : html`<b>${lang === 'fr' ? w[3] : w[2]}</b><small>${w[1]}</small>`}
                         <small>${this.num(w[4])} ${p(S.times)}</small>
-                        <a href="/al-quran-al-karim/?chapter=${w[5]}&verse=${w[6]}">${this.num(w[5])}:${this.num(w[6])}</a>
+                        <a href="/al-quran-al-karim/?chapter=${w[5]}&verse=${w[6]}">${refByNumber(w[5], w[6], w[6], this.lang)}</a>
                     </div>`)}</div>
                     ${this.tools('words', p(S.words))}
                 </section>

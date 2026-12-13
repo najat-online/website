@@ -4,6 +4,7 @@ import { base, icon } from '../lib/ui.js';
 import { kit } from '../lib/kit.js';
 import { store, logActivity } from '../lib/store.js';
 import { fetchJson } from '../lib/net.js';
+import { loadSurahs, refByNumber } from '../lib/verse-links.js';
 
 // <top-words>: the 100 most frequent words of the Quran (words.json, built by scripts/build_top_words.py from the
 // word index): flashcards — the word, tap to see its meaning, then «I know it» or «Again» — and the whole list with
@@ -33,6 +34,8 @@ export class TopWords extends I18nElement {
         .word { font-family: var(--bb-font-quran); font-size: clamp(2.6rem, 2rem + 4vw, 3.6rem); line-height: 1.6; direction: rtl; }
         .gloss { font-size: 1.3rem; font-weight: 700; color: var(--ct); }
         .sub { color: var(--bb-muted); line-height: 1.7; }
+        .first { justify-self: center; display: inline-flex; align-items: center; gap: 6px; color: var(--bb-primary-strong); font-weight: 600; text-decoration: none; }
+        .first:hover { text-decoration: underline; }
         .meta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
         .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .acts .btn { justify-content: center; min-height: 48px; }
@@ -57,6 +60,7 @@ export class TopWords extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        loadSurahs().then(() => this.requestUpdate());
         this.load();
     }
 
@@ -90,7 +94,7 @@ export class TopWords extends I18nElement {
     }
 
     ref(w) {
-        return `${this.num(w.s)}:${this.num(w.a)}`;
+        return refByNumber(w.s, w.a, w.a, this.lang);
     }
 
     renderCards() {
@@ -106,6 +110,7 @@ export class TopWords extends I18nElement {
                     <span class="meta"><span class="chip">${this.t('times', { n: this.num(w.count) })}</span><span class="chip" lang="ar">${w.root}</span></span>`
                     : html`<span class="sub">${this.t('tap')}</span>`}
             </button>
+            ${this.flipped ? html`<a class="first" href="/al-quran-al-karim/?chapter=${w.s}&verse=${w.a}">${icon('menu_book')}${this.t('first', { r: this.ref(w) })}</a>` : ''}
             <div class="acts">
                 <button class="btn ghost" @click=${() => this.mark(false)}>${icon('replay')}${this.t('again')}</button>
                 <button class="btn" @click=${() => this.mark(true)}>${icon('check')}${this.t('know')}</button>
