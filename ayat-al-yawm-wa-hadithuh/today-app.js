@@ -2,7 +2,7 @@ import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon, loadingView, errorView } from '../lib/ui.js';
 import { fetchJson } from '../lib/net.js';
-import { saveProgress } from '../lib/store.js';
+import { saveProgress, store } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import { shareImage } from '../lib/share-image.js';
 import { toggleSaved, isSaved } from '../lib/saved.js';
@@ -19,6 +19,9 @@ import '../lib/events.js';
  *   comes from the three forties of /api/hadith (an-Nawawi, Qudsi, Shah Waliullah), in three languages.
  * - "For this day": the verses and hadiths of the day's occasion (Friday, the white days, Ramadan,
  *   Arafah…), from api/today/today.json (scripts/build_today.py).
+ * - The verse can be heard (EveryAyah, the reciter chosen in the Quran app) and explained (al-Jalalayn, the
+ *   group of verses that holds it). A Name of Allah of the day, chosen the same way.
+ * - The days before can be browsed (‹ ›): each date keeps its own verse, hadith and Name.
  */
 const t = (en, ar, fr) => ({ en, ar, fr });
 const QURAN = '/api/quran';
@@ -76,6 +79,9 @@ const words = s => s.split(/\s+/).filter(Boolean).length;
 export class TodayApp extends I18nElement {
     static properties = {
         ayah: { state: true },
+        name: { state: true },
+        tafsir: { state: true },
+        playing: { state: true },
         hadith: { state: true },
         occasion: { state: true },
         error: { state: true }
@@ -85,17 +91,17 @@ export class TodayApp extends I18nElement {
         en: {
             ayahTitle: 'Ayah of the day', hadithTitle: 'Hadith of the day', forDay: 'For this day', another: 'Another',
             ofToday: 'Back to today’s', open: 'Open', nothing: 'No particular occasion today: here are the verse and the hadith of the day.',
-            grade: 'Graded {g} by al-Albani', events: 'Coming days'
+            grade: 'Graded {g} by al-Albani', events: 'Coming days', listen: 'Listen', stop: 'Stop', explain: 'Tafsir', jalalayn: 'Tafsir al-Jalalayn', moreTafsir: 'Other tafsirs', nameTitle: 'Name of Allah of the day', allNames: 'The 99 Names', prevDay: 'Previous day', nextDay: 'Next day', backToday: 'Today', reflect: 'Read it slowly, then ask yourself: what does this verse ask of me today?'
         },
         ar: {
             ayahTitle: 'آية اليوم', hadithTitle: 'حديث اليوم', forDay: 'لهذا اليوم', another: 'غيرها',
             ofToday: 'العودة إلى آية اليوم', open: 'فتح', nothing: 'لا مناسبة مخصوصة اليوم: إليك آية اليوم وحديثه.',
-            grade: 'صحّحه الألباني ({g})', events: 'الأيام القادمة'
+            grade: 'صحّحه الألباني ({g})', events: 'الأيام القادمة', listen: 'استمع', stop: 'إيقاف', explain: 'التفسير', jalalayn: 'تفسير الجلالين', moreTafsir: 'تفاسير أخرى', nameTitle: 'اسم الله لهذا اليوم', allNames: 'الأسماء الحسنى', prevDay: 'اليوم السابق', nextDay: 'اليوم التالي', backToday: 'اليوم', reflect: 'اقرأها على مهل، ثم سل نفسك: ماذا تطلب مني هذه الآية اليوم؟'
         },
         fr: {
             ayahTitle: 'Le verset du jour', hadithTitle: 'Le hadith du jour', forDay: 'Pour ce jour', another: 'Un autre',
             ofToday: 'Revenir à celui du jour', open: 'Ouvrir', nothing: 'Pas d’occasion particulière aujourd’hui : voici le verset et le hadith du jour.',
-            grade: 'Jugé {g} par al-Albani', events: 'Les prochains jours'
+            grade: 'Jugé {g} par al-Albani', events: 'Les prochains jours', listen: 'Écouter', stop: 'Arrêter', explain: 'Tafsir', jalalayn: 'Tafsir al-Jalalayn', moreTafsir: 'Autres tafsirs', nameTitle: 'Le Nom d’Allah du jour', allNames: 'Les 99 Noms', prevDay: 'Jour précédent', nextDay: 'Jour suivant', backToday: 'Aujourd’hui', reflect: 'Lisez-le lentement, puis demandez-vous : qu’attend de moi ce verset aujourd’hui ?'
         }
     };
 
@@ -122,17 +128,52 @@ export class TodayApp extends I18nElement {
         .note { color: var(--bb-muted); text-align: center; line-height: 1.7; }
         .occ { display: grid; gap: 12px; }
         bb-events { margin-top: 8px; }
+        .daynav { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+        .daynav .mid { display: grid; gap: 4px; justify-items: center; }
+        .tafsir { border-inline-start: 3px solid var(--c); padding: 4px 12px; display: grid; gap: 6px; }
+        .tafsir .ar { font-size: 1.1rem; line-height: 2; text-align: start; }
+        .tafsir small { color: var(--bb-muted); }
+        .tafsir a { color: var(--ct); font-size: .85rem; font-weight: 600; }
+        .reflect { font-size: .85rem; color: var(--bb-muted); text-align: center; font-style: italic; }
+        .name { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 18px; }
+        .name .big { font-family: var(--bb-font-quran); font-size: 2.4rem; color: var(--ct); line-height: 1.6; }
+        .name b { font-size: 1.05rem; }
+        .name p { margin: 0; line-height: 1.7; color: var(--bb-muted); }
+        .btn.on { background: var(--c); color: #fff; }
     `];
 
     constructor() {
         super();
-        this.now = new Date();
-        this.findOccasions();
-        this.dayKey = Number(`${this.now.getFullYear()}${String(this.now.getMonth() + 1).padStart(2, '0')}${String(this.now.getDate()).padStart(2, '0')}`);
+        this.back = 0;
+        this.setDay();
         this.ayah = null;
+        this.name = null;
+        this.tafsir = null;
+        this.playing = false;
         this.hadith = null;
         this.occasion = null;
         this.error = false;
+    }
+
+    /** The day shown, `back` days before today: its date, its occasions and its seed. */
+    setDay() {
+        this.now = new Date();
+        this.now.setDate(this.now.getDate() - this.back);
+        this.findOccasions();
+        this.dayKey = Number(`${this.now.getFullYear()}${String(this.now.getMonth() + 1).padStart(2, '0')}${String(this.now.getDate()).padStart(2, '0')}`);
+    }
+
+    async goDay(delta) {
+        this.back = Math.max(0, this.back - delta);
+        this.setDay();
+        this.stopAudio();
+        this.tafsir = null;
+        await Promise.all([this.pickAyah(seeded(this.dayKey)), this.pickHadith(seeded(this.dayKey * 7 + 3)), this.pickName()]);
+    }
+
+    disconnectedCallback() {
+        this.stopAudio();
+        super.disconnectedCallback();
     }
 
     connectedCallback() {
@@ -158,7 +199,7 @@ export class TodayApp extends I18nElement {
             const [meta, occ] = await Promise.all([fetchJson(`${QURAN}/surahs.json`), fetchJson('/api/today/today.json')]);
             this.meta = meta.surahs;
             this.occasion = occ;
-            await Promise.all([this.pickAyah(seeded(this.dayKey)), this.pickHadith(seeded(this.dayKey * 7 + 3))]);
+            await Promise.all([this.pickAyah(seeded(this.dayKey)), this.pickHadith(seeded(this.dayKey * 7 + 3)), this.pickName()]);
         } catch (err) {
             console.error('Failed to load the texts of the day:', err);
             this.error = true;
@@ -180,7 +221,47 @@ export class TodayApp extends I18nElement {
             const d = await fetchJson(`${QURAN}/editions/${ED[l]}/${s.n}.json`).catch(() => null);
             tr[l] = d?.chapter.find(x => x.verse === v.verse)?.text || '';
         }));
+        this.stopAudio();
+        this.tafsir = null;
         this.ayah = { s: s.n, v: v.verse, ar: v.text, ...tr, today };
+    }
+
+    /** The Name of Allah of the day: one of the 99, by the date. */
+    async pickName() {
+        this.names ??= await fetchJson('/api/names/names.json');
+        this.name = this.names[Math.floor(seeded(this.dayKey * 13 + 5)() * this.names.length)];
+    }
+
+    /** The verse recited, by the reciter chosen in the Quran app. */
+    listen(a) {
+        if (this.playing) return this.stopAudio();
+        const reciter = store.get('quran.prefs', {}).reciter || 'Alafasy_128kbps';
+        const pad3 = n => String(n).padStart(3, '0');
+        this.audio = new Audio(`https://everyayah.com/data/${reciter}/${pad3(a.s)}${pad3(a.v)}.mp3`);
+        this.audio.onended = this.audio.onerror = () => { this.playing = false; };
+        this.audio.play().then(() => { this.playing = true; }).catch(() => { this.playing = false; });
+    }
+
+    stopAudio() {
+        this.audio?.pause();
+        this.audio = null;
+        this.playing = false;
+    }
+
+    /** Al-Jalalayn on the group of verses that holds it; again to close. */
+    async explain(a) {
+        if (this.tafsir) { this.tafsir = null; return; }
+        try {
+            const index = await fetchJson('/api/tafsir/jalalayn/index.json');
+            const starts = index[a.s] || [1];
+            let k = 0;
+            starts.forEach((first, i) => { if (first <= a.v) k = i; });
+            const part = await fetchJson(`/api/tafsir/jalalayn/${a.s}-${k + 1}.json`);
+            const g = part.find(([x, y]) => x <= a.v && a.v <= y);
+            this.tafsir = g ? { from: g[0], to: g[1], text: g[2].replace(/^"سُورَة[^\n]*\n\n/, '') } : null;
+        } catch {
+            this.tafsir = null;
+        }
     }
 
     async pickHadith(rand, today = true) {
@@ -220,7 +301,7 @@ export class TodayApp extends I18nElement {
             </div>`;
     }
 
-    renderAyah(a, kicker, extra = {}) {
+    renderAyah(a, kicker, { main = false, ...extra } = {}) {
         const ref = verseRef(this.meta[a.s - 1], a.v || a.from, a.v ? a.v : a.to || a.from, this.lang);
         const v = a.v || a.from;
         const ar = a.v ? `${a.ar} ﴿${this.num(a.v)}﴾` : a.ar;
@@ -230,6 +311,17 @@ export class TodayApp extends I18nElement {
                 <p class="ar quran" lang="ar">${ar}</p>
                 ${this.sub(a) ? html`<p class="tr" dir="ltr">${this.sub(a)}</p>` : ''}
                 <button class="ref" style="text-align:start" @click=${() => this.renderRoot.querySelector('bb-verse-modal').open(a.s, v, a.to || v)}>${ref}</button>
+                ${main ? html`
+                    <div class="chips" style="justify-content:start">
+                        <button class="btn ghost ${this.playing ? 'on' : ''}" @click=${() => this.listen(a)}>${icon(this.playing ? 'stop' : 'play_arrow')}${this.t(this.playing ? 'stop' : 'listen')}</button>
+                        <button class="btn ghost ${this.tafsir ? 'on' : ''}" @click=${() => this.explain(a)}>${icon('lightbulb')}${this.t('explain')}</button>
+                    </div>
+                    ${this.tafsir ? html`<div class="tafsir">
+                        <small>${this.t('jalalayn')} · ${verseRef(this.meta[a.s - 1], this.tafsir.from, this.tafsir.to, this.lang)}</small>
+                        <p class="ar" lang="ar">${this.tafsir.text}</p>
+                        <a href="/at-tafsir/?s=${a.s}&v=${a.v}">${this.t('moreTafsir')}</a>
+                    </div>` : ''}
+                    <p class="reflect">${this.t('reflect')}</p>` : ''}
                 ${this.tools(a, { ref, quran: true, url: `/al-quran-al-karim/?chapter=${a.s}&verse=${v}&mode=translation`, saveUrl: `/al-quran-al-karim/?chapter=${a.s}&verse=${v}`, ...extra })}
             </article>`;
     }
@@ -256,15 +348,20 @@ export class TodayApp extends I18nElement {
             ${this.error ? errorView(this.t.bind(this), () => this.load()) : !this.ayah || !this.hadith ? loadingView(this.t.bind(this)) : html`
                 <main>
                     <section class="date">
-                        <strong>${date}</strong>
-                        <small>${greg}</small>
+                        <div class="daynav">
+                            <button class="icon-btn" @click=${() => this.goDay(-1)} title=${this.t('prevDay')} aria-label=${this.t('prevDay')}>${icon('chevron_left', 'flip')}</button>
+                            <span class="mid"><strong>${date}</strong><small>${greg}</small></span>
+                            <button class="icon-btn" ?disabled=${!this.back} @click=${() => this.goDay(1)} title=${this.t('nextDay')} aria-label=${this.t('nextDay')}>${icon('chevron_right', 'flip')}</button>
+                        </div>
+                        ${this.back ? html`<button class="btn ghost" @click=${() => this.goDay(this.back)}>${icon('today')}${this.t('backToday')}</button>` : ''}
                         ${this.occasions.length ? html`<div class="chips">${this.occasions.map(o => html`<span class="chip">${pick(OCCASIONS[o], this.lang)}</span>`)}</div>` : ''}
                     </section>
 
                     <h2>${icon('menu_book')}${this.t('ayahTitle')}</h2>
                     ${this.renderAyah(this.ayah, '', {
                         onAnother: () => this.pickAyah(Math.random, false),
-                        onToday: this.ayah.today ? null : () => this.pickAyah(seeded(this.dayKey))
+                        onToday: this.ayah.today ? null : () => this.pickAyah(seeded(this.dayKey)),
+                        main: true
                     })}
 
                     <h2>${icon('auto_stories')}${this.t('hadithTitle')}</h2>
@@ -272,6 +369,15 @@ export class TodayApp extends I18nElement {
                         onAnother: () => this.pickHadith(Math.random, false),
                         onToday: this.hadith.today ? null : () => this.pickHadith(seeded(this.dayKey * 7 + 3))
                     })}
+
+                    ${this.name ? html`
+                        <h2>${icon('auto_awesome')}${this.t('nameTitle')}</h2>
+                        <a class="name card" href="/al-asma-al-husna/?n=${this.name.n}" style="text-decoration:none;color:inherit">
+                            <span class="big" lang="ar">${this.name.ar}</span>
+                            <b>${this.lang === 'ar' ? '' : `${this.name.tr} · `}${this.lang === 'ar' ? this.name.meaning_ar : this.name[this.lang]}</b>
+                            ${this.lang === 'ar' ? '' : html`<p lang="ar" dir="rtl">${this.name.meaning_ar}</p>`}
+                            <small class="ref">${this.t('allNames')} ${icon('chevron_right', 'flip')}</small>
+                        </a>` : ''}
 
                     <h2>${icon('event')}${this.t('forDay')}</h2>
                     ${occ.length ? html`<div class="occ">${occ.flatMap(o => this.occasion[o].map(x =>
