@@ -4,6 +4,7 @@ import { base, icon } from '../lib/ui.js';
 import { kit } from '../lib/kit.js';
 import { appById, isShown } from '../lib/apps.js';
 import { moments, hoursUntil } from '../lib/now.js';
+import { currentWeather } from '../lib/weather.js';
 import { SALAT_NOW, salatWindows, prayerHours } from '../lib/salat-now.js';
 import '../lib/salat-now-card.js';
 
@@ -69,6 +70,7 @@ export class NowBoard extends I18nElement {
 
     connectedCallback() {
         super.connectedCallback();
+        currentWeather().then(w => w && this.requestUpdate());
         const tick = () => { this.now = new Date(); this._t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };
         this._t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
     }

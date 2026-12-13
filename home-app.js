@@ -1,6 +1,7 @@
 import { html, css } from './lib/lit.js';
 import { salatNow } from './lib/salat-now.js';
 import { moments } from './lib/now.js';
+import { currentWeather } from './lib/weather.js';
 import './lib/salat-now-card.js';
 import { I18nElement, pick, pluralForm } from './lib/i18n.js';
 import { base, icon, toast } from './lib/ui.js';
@@ -136,7 +137,10 @@ export class HomeApp extends I18nElement {
         .hero h1 .ar { font-weight: 600; }
         .hero p { max-width: 58ch; opacity: .92; font-size: 1.05rem; line-height: 1.6; }
         .hero .facts { display: flex; flex-wrap: wrap; gap: 8px; }
-        .all-now { margin-top: 10px; text-decoration: none; color: var(--bb-muted); }
+        /* «Now»: the prayer of the hour, the moments on now, and the link to all of them, spaced as one block. */
+        section.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        section.now > h2 { margin: 0; }
+        .all-now { justify-self: start; text-decoration: none; color: var(--bb-muted); }
         .all-now:hover { color: var(--bb-text); }
         .hero .chip {
             background: rgba(255, 255, 255, .16);
@@ -307,6 +311,8 @@ export class HomeApp extends I18nElement {
             this._clock = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
         };
         tick();
+        // The weather for the «Now» of rain and heat (only with a city saved in Prayer times).
+        currentWeather().then(w => w && this.requestUpdate());
     }
 
     disconnectedCallback() {
