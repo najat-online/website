@@ -9,6 +9,14 @@ import { store, saveProgress, getQuery } from '../lib/store.js';
 
 const KEY = 'arbain.state';             // { "1": "learning" | "done" }
 const STATES = ['new', 'learning', 'done'];
+// A memorized hadith comes back for review 1, 2, 4, 7, 15, then every 30 days; one said with mistakes comes back tomorrow
+// (the same schedule as the hifz review). "bb.arbain.review" = { "1": { step, due: 'YYYY-MM-DD', last } }.
+const RKEY = 'arbain.review';
+const STEPS = [1, 2, 4, 7, 15, 30];
+const pad = n => String(n).padStart(2, '0');
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dayKey(d); };
+const daysTo = k => Math.round((new Date(`${k}T12:00:00`) - new Date(`${dayKey()}T12:00:00`)) / 86400000);
 
 // The text to learn is the first paragraph; what follows («رواه البخاري…») is its source.
 const body = t => t.split('\n')[0].trim();
@@ -31,9 +39,12 @@ export class ArbainApp extends I18nElement {
     static properties = { list: { state: true }, tr: { state: true }, n: { state: true }, test: { state: true }, shown: { state: true }, state: { state: true }, filter: { state: true } };
 
     static strings = {
-        en: { title: 'Memorize the Forty', progress: 'memorized', of: 'of', new: 'New', learning: 'Learning', done: 'Memorized', all: 'All', next: 'Next to learn', test: 'Test myself', read: 'Read', more: 'More words', reveal: 'Show all', again: 'Start again', prev: 'Previous', nextH: 'Next', back: 'All hadiths', loading: 'Loading…', error: 'Could not load the hadiths. Check your connection.', tip: 'One hadith a week: read it each day, then test yourself until you say it without looking.', source: 'Source', mark: 'My progress', allDone: 'You have memorized all forty-two. May Allah accept it.' },
-        ar: { title: 'حفظ الأربعين النووية', progress: 'محفوظ', of: 'من', new: 'جديد', learning: 'أحفظه', done: 'حفظته', all: 'الكل', next: 'التالي للحفظ', test: 'اختبر نفسك', read: 'القراءة', more: 'كلمات أخرى', reveal: 'أظهر الكل', again: 'من جديد', prev: 'السابق', nextH: 'التالي', back: 'كل الأحاديث', loading: 'جارٍ التحميل…', error: 'تعذّر تحميل الأحاديث. تحقق من الاتصال.', tip: 'حديث كل أسبوع: اقرأه كل يوم، ثم اختبر نفسك حتى تقوله دون أن تنظر.', source: 'المصدر', mark: 'تقدّمي', allDone: 'حفظت الأحاديث الاثنين والأربعين كلها، تقبّل الله منك.' },
-        fr: { title: 'Mémoriser les Quarante', progress: 'mémorisés', of: 'sur', new: 'Nouveau', learning: 'En cours', done: 'Mémorisé', all: 'Tous', next: 'Le prochain à apprendre', test: 'Me tester', read: 'Lire', more: 'Plus de mots', reveal: 'Tout afficher', again: 'Recommencer', prev: 'Précédent', nextH: 'Suivant', back: 'Tous les hadiths', loading: 'Chargement…', error: 'Impossible de charger les hadiths. Vérifie ta connexion.', tip: 'Un hadith par semaine : lis-le chaque jour, puis teste-toi jusqu’à le dire sans regarder.', source: 'Source', mark: 'Mes progrès', allDone: 'Tu as mémorisé les quarante-deux. Qu’Allah l’accepte.' }
+        en: { title: 'Memorize the Forty', progress: 'memorized', of: 'of', new: 'New', learning: 'Learning', done: 'Memorized', all: 'All', next: 'Next to learn', test: 'Test myself', read: 'Read', more: 'More words', reveal: 'Show all', again: 'Start again', prev: 'Previous', nextH: 'Next', back: 'All hadiths', loading: 'Loading…', error: 'Could not load the hadiths. Check your connection.', tip: 'One hadith a week: read it each day, then test yourself until you say it without looking.', source: 'Source', mark: 'My progress', allDone: 'You have memorized all forty-two. May Allah accept it.',
+            dueN: { one: '1 hadith to review today', other: '{n} hadiths to review today' }, review: 'Review', reviewQ: 'Time to review it: test yourself, then say how it went.', good: 'I said it well', weak: 'I stumbled', inN: { one: 'Next review tomorrow', other: 'Next review in {n} days' }, reviewTip: 'A memorized hadith comes back after 1, 2, 4, 7, 15, then 30 days; one you stumble on comes back tomorrow.' },
+        ar: { title: 'حفظ الأربعين النووية', progress: 'محفوظ', of: 'من', new: 'جديد', learning: 'أحفظه', done: 'حفظته', all: 'الكل', next: 'التالي للحفظ', test: 'اختبر نفسك', read: 'القراءة', more: 'كلمات أخرى', reveal: 'أظهر الكل', again: 'من جديد', prev: 'السابق', nextH: 'التالي', back: 'كل الأحاديث', loading: 'جارٍ التحميل…', error: 'تعذّر تحميل الأحاديث. تحقق من الاتصال.', tip: 'حديث كل أسبوع: اقرأه كل يوم، ثم اختبر نفسك حتى تقوله دون أن تنظر.', source: 'المصدر', mark: 'تقدّمي', allDone: 'حفظت الأحاديث الاثنين والأربعين كلها، تقبّل الله منك.',
+            dueN: { one: 'حديث واحد للمراجعة اليوم', two: 'حديثان للمراجعة اليوم', few: '{n} أحاديث للمراجعة اليوم', many: '{n} حديثًا للمراجعة اليوم' }, review: 'راجِع', reviewQ: 'حان وقت مراجعته: اختبر نفسك، ثم قل كيف كان.', good: 'قلته متقنًا', weak: 'تعثّرت', inN: { one: 'المراجعة القادمة غدًا', two: 'المراجعة القادمة بعد يومين', few: 'المراجعة القادمة بعد {n} أيام', many: 'المراجعة القادمة بعد {n} يومًا' }, reviewTip: 'يعود الحديث المحفوظ للمراجعة بعد يوم، ثم يومين، ثم ٤ و٧ و١٥، ثم كل ٣٠ يومًا؛ وما تعثّرت فيه يعود غدًا.' },
+        fr: { title: 'Mémoriser les Quarante', progress: 'mémorisés', of: 'sur', new: 'Nouveau', learning: 'En cours', done: 'Mémorisé', all: 'Tous', next: 'Le prochain à apprendre', test: 'Me tester', read: 'Lire', more: 'Plus de mots', reveal: 'Tout afficher', again: 'Recommencer', prev: 'Précédent', nextH: 'Suivant', back: 'Tous les hadiths', loading: 'Chargement…', error: 'Impossible de charger les hadiths. Vérifie ta connexion.', tip: 'Un hadith par semaine : lis-le chaque jour, puis teste-toi jusqu’à le dire sans regarder.', source: 'Source', mark: 'Mes progrès', allDone: 'Tu as mémorisé les quarante-deux. Qu’Allah l’accepte.',
+            dueN: { one: '1 hadith à réviser aujourd’hui', other: '{n} hadiths à réviser aujourd’hui' }, review: 'Réviser', reviewQ: 'C’est le moment de le réviser : teste-toi, puis dis comment ça s’est passé.', good: 'Je l’ai bien dit', weak: 'J’ai hésité', inN: { one: 'Prochaine révision demain', other: 'Prochaine révision dans {n} jours' }, reviewTip: 'Un hadith mémorisé revient après 1, 2, 4, 7, 15, puis 30 jours ; celui où tu hésites revient demain.' }
     };
 
     static styles = [base, css`
@@ -54,6 +65,8 @@ export class ArbainApp extends I18nElement {
         li .ar { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .tag { font-size: .72rem; padding: 2px 8px; border-radius: 999px; background: var(--bb-surface-2); color: var(--bb-muted); white-space: nowrap; }
         .tag.learning { background: color-mix(in srgb, #c08a2a 18%, transparent); color: #9a6a12; }
+        .tag.due { background: color-mix(in srgb, #b4532a 16%, transparent); color: #9a4220; }
+        .review { display: grid; gap: 8px; padding: 12px; border-radius: var(--bb-radius); background: color-mix(in srgb, var(--c) 10%, transparent); }
         .tag.done { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
         .text.ar { font-size: 1.35rem; line-height: 2.2; }
         .text .chain { color: var(--bb-muted); }
@@ -68,6 +81,10 @@ export class ArbainApp extends I18nElement {
         super();
         this.list = null; this.tr = null; this.test = false; this.shown = 0;
         this.state = store.get(KEY, {});
+        this.rev = store.get(RKEY, {});
+        // Memorized before the schedule existed: they join it, the first review tomorrow.
+        const missing = Object.keys(this.state).filter(k => this.state[k] === 'done' && !this.rev[k]);
+        if (missing.length) this.saveRev({ ...this.rev, ...Object.fromEntries(missing.map(k => [k, { step: 0, due: addDays(1), last: dayKey() }])) });
         this.filter = 'all';
         const n = Number(getQuery('h'));
         this.n = n >= 1 && n <= 42 ? n : 0;
@@ -114,6 +131,23 @@ export class ArbainApp extends I18nElement {
         const all = { ...this.state };
         if (s === 'new') delete all[n]; else all[n] = s;
         this.state = all; store.set(KEY, all);
+        // Memorized: it enters the review schedule (first review tomorrow); otherwise it leaves it.
+        const rev = { ...this.rev };
+        if (s === 'done') rev[n] ||= { step: 0, due: addDays(1), last: dayKey() }; else delete rev[n];
+        this.saveRev(rev);
+    }
+
+    saveRev(rev) { this.rev = rev; store.set(RKEY, rev); }
+
+    reviewed(n, good) {
+        const cur = this.rev[n] || { step: 0 }, step = good ? Math.min(STEPS.length - 1, cur.step + 1) : 0;
+        this.saveRev({ ...this.rev, [n]: { step, due: addDays(good ? STEPS[step] : 1), last: dayKey() } });
+        this.test = false;
+    }
+
+    /** The memorized hadiths whose review is due, in order. */
+    get dueList() {
+        return Object.keys(this.rev).map(Number).filter(n => this.state[n] === 'done' && daysTo(this.rev[n].due) <= 0).sort((a, b) => a - b);
     }
 
     get doneCount() { return Object.values(this.state).filter(s => s === 'done').length; }
@@ -125,14 +159,18 @@ export class ArbainApp extends I18nElement {
     }
 
     renderList() {
-        const done = this.doneCount, nx = this.nextToLearn;
+        const done = this.doneCount, nx = this.nextToLearn, due = this.dueList;
         const items = this.list.filter(h => this.filter === 'all' || (this.state[h.hadithnumber] || 'new') === this.filter);
         return html`
             <section class="card head">
                 <b>${this.digitsIn(String(done))} <small class="muted">${this.t('of')} ${this.digitsIn('42')} ${this.t('progress')}</small></b>
                 <div class="bar"><i style="width:${done / 42 * 100}%"></i></div>
                 <p class="muted">${done === 42 ? this.t('allDone') : this.t('tip')}</p>
-                ${nx ? html`<div class="row"><button class="btn" @click=${() => this.go(nx)}>${icon('school')}${this.t('next')} · ${this.digitsIn(String(nx))}</button></div>` : ''}
+                ${nx || due.length ? html`<div class="row">
+                    ${due.length ? html`<button class="btn" @click=${() => this.go(due[0])}>${icon('replay')}${this.tn('dueN', due.length)}</button>` : ''}
+                    ${nx ? html`<button class=${due.length ? 'btn ghost' : 'btn'} @click=${() => this.go(nx)}>${icon('school')}${this.t('next')} · ${this.digitsIn(String(nx))}</button>` : ''}
+                </div>` : ''}
+                ${done ? html`<p class="muted">${this.t('reviewTip')}</p>` : ''}
             </section>
             <div class="filters seg" role="group">
                 ${['all', ...STATES].map(f => html`<button aria-pressed=${this.filter === f} @click=${() => (this.filter = f)}><span>${this.t(f)}</span></button>`)}
@@ -143,7 +181,7 @@ export class ArbainApp extends I18nElement {
                     return html`<li><a href="?h=${h.hadithnumber}" @click=${e => { e.preventDefault(); this.go(h.hadithnumber); }}>
                         <span class="num">${this.digitsIn(String(h.hadithnumber))}</span>
                         <span class="ar" lang="ar">${short(h.text)}</span>
-                        <span class="tag ${s}">${this.t(s)}</span>
+                        ${due.includes(h.hadithnumber) ? html`<span class="tag due">${this.t('review')}</span>` : html`<span class="tag ${s}">${this.t(s)}</span>`}
                     </a></li>`;
                 })}
             </ol>`;
@@ -181,6 +219,13 @@ export class ArbainApp extends I18nElement {
                 ${!this.test && tr ? html`<p class="tr">${tr.text}</p>` : ''}
                 <cite><a href="/al-hadith-an-nabawi/?c=nawawi&h=${this.n}">${this.lang === 'ar' ? 'الأربعون النووية' : this.lang === 'fr' ? 'Les Quarante d’an-Nawawi' : 'al-Nawawi’s Forty'} ${this.digitsIn(String(this.n))}</a></cite>
             </section>
+            ${s === 'done' && this.rev[this.n] ? (daysTo(this.rev[this.n].due) <= 0 ? html`<section class="review" role="status">
+                <b>${this.t('reviewQ')}</b>
+                <div class="row">
+                    <button class="btn" @click=${() => this.reviewed(this.n, true)}>${icon('check')}${this.t('good')}</button>
+                    <button class="btn ghost" @click=${() => this.reviewed(this.n, false)}>${icon('replay')}${this.t('weak')}</button>
+                </div>
+            </section>` : html`<p class="muted">${icon('event')} ${this.tn('inN', daysTo(this.rev[this.n].due))}</p>`) : ''}
             <section class="card">
                 <b>${this.t('mark')}</b>
                 <div class="seg" role="group">

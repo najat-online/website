@@ -1,7 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick, viewPref } from '../lib/i18n.js';
 import { base, icon, toast } from '../lib/ui.js';
-import { store, getProgress, getAllActivity, getActivityLog, getActivity, clearActivity, dayKey } from '../lib/store.js';
+import { store, getProgress, getAllActivity, getActivityLog, getActivity, clearActivity, dayKey, markBackup, backupInfo } from '../lib/store.js';
 import { appById, freshUrl, unlockedApps, unlockedUntil, unlockWith, lockApp, isRemembered, UNLOCK_MINUTES } from '../lib/apps.js';
 import { savedItems, removeSaved } from '../lib/saved.js';
 import { BRAND } from '../lib/brand.js';
@@ -112,6 +112,7 @@ export class ProfileApp extends I18nElement {
             clearConfirm: 'Clear the whole activity history? Your apps keep their own progress.', cancel: 'Cancel',
             exported: 'Profile saved', imported: 'Profile restored', badFile: `This file is not a profile from ${BRAND.en}.`,
             exportHint: 'The file holds everything the apps keep on this device: activity, bookmarks, plans and settings.',
+            backupAt: 'Last saved to a file: {x}.', backupNever: 'Never saved to a file yet. Everything here lives only in this browser: a lost phone or cleared browsing data takes it all.', backupOld: 'It has been a while: save a new copy, and keep it somewhere safe (your email, your cloud drive).',
             savedTitle: 'Saved', savedHint: 'Verses, hadiths and adhkar you saved with the bookmark button. Tap one to open it where it is.', remove: 'Remove',
             unlock: 'App code', unlockHint: 'Some guides, for married adults, stay hidden until you enter their code here. They open for {n} minutes, are never kept in your history, then ask for the code again.', until: 'until {t}', codePlaceholder: 'Code', open2: 'Show', badCode: 'This code opens nothing.', unlocked: 'Now shown: {x}', hide: 'Hide again'
         },
@@ -131,6 +132,7 @@ export class ProfileApp extends I18nElement {
             clearConfirm: 'هل تمسح سجل النشاط كله؟ تحتفظ التطبيقات بتقدّمها.', cancel: 'إلغاء',
             exported: 'حُفظ الملف', imported: 'استُرجع الملف', badFile: `هذا الملف ليس ملفًا من ${BRAND.ar}.`,
             exportHint: 'يحوي الملف كل ما تحفظه التطبيقات على هذا الجهاز: النشاط والعلامات والخطط والإعدادات.',
+            backupAt: 'آخر حفظ في ملف: {x}.', backupNever: 'لم تحفظ نسخة في ملف بعد. كل ما هنا محفوظ في هذا المتصفح وحده: إن ضاع الهاتف أو مُسحت بيانات التصفح ذهب كله.', backupOld: 'مضت مدة: احفظ نسخة جديدة، واجعلها في مكان آمن (بريدك أو تخزينك السحابي).',
             savedTitle: 'المحفوظات', savedHint: 'الآيات والأحاديث والأذكار التي حفظتها بزر الحفظ. اضغط على أحدها لتفتحه في موضعه.', remove: 'إزالة',
             unlock: 'رمز التطبيقات', unlockHint: 'بعض الأدلة الخاصة بالمتزوجين تبقى مخفية حتى تُدخل رمزها هنا. تُفتح {n} دقيقة، ولا تُحفظ في سجلك، ثم يُطلب الرمز من جديد.', until: 'حتى {t}', codePlaceholder: 'الرمز', open2: 'أظهر', badCode: 'هذا الرمز لا يفتح شيئًا.', unlocked: 'ظهر الآن: {x}', hide: 'أخفِه'
         },
@@ -150,6 +152,7 @@ export class ProfileApp extends I18nElement {
             clearConfirm: 'Effacer tout l’historique d’activité ? Les applications gardent leur progression.', cancel: 'Annuler',
             exported: 'Profil enregistré', imported: 'Profil restauré', badFile: `Ce fichier n’est pas un profil ${BRAND.en}.`,
             exportHint: 'Le fichier contient tout ce que les applications gardent sur cet appareil : activité, signets, plans et réglages.',
+            backupAt: 'Dernière copie dans un fichier : {x}.', backupNever: 'Jamais copié dans un fichier. Tout ce qui est ici vit seulement dans ce navigateur : un téléphone perdu ou des données de navigation effacées, et tout disparaît.', backupOld: 'Cela fait un moment : enregistre une nouvelle copie, et garde-la en lieu sûr (ton e-mail, ton cloud).',
             savedTitle: 'Enregistrés', savedHint: 'Les versets, hadiths et adhkar enregistrés avec le bouton signet. Touchez-en un pour l’ouvrir à sa place.', remove: 'Retirer',
             unlock: 'Code des applications', unlockHint: 'Certains guides, pour les adultes mariés, restent cachés tant que leur code n’est pas saisi ici. Ils s’ouvrent {n} minutes, ne sont jamais gardés dans votre historique, puis redemandent le code.', until: 'jusqu’à {t}', codePlaceholder: 'Code', open2: 'Afficher', badCode: 'Ce code n’ouvre rien.', unlocked: 'Affiché désormais : {x}', hide: 'Cacher à nouveau'
         }
@@ -231,6 +234,10 @@ export class ProfileApp extends I18nElement {
         .view { padding: 16px; display: grid; gap: 10px; }
         .view small { color: var(--bb-muted); line-height: 1.6; }
         .data .row { display: flex; flex-wrap: wrap; gap: 8px; }
+        .backup { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; line-height: 1.7; font-size: .9rem; color: var(--bb-muted); }
+        .backup .icon { color: var(--bb-primary); font-size: 22px; }
+        .backup.due { color: var(--bb-text); padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, #c08a2a 14%, transparent); }
+        .backup.due .icon { color: #a8701a; }
         .data .btn { flex: 1 1 160px; min-width: 0; }
         .data small { color: var(--bb-muted); font-size: .8rem; line-height: 1.6; }
         .danger { color: var(--bb-danger); }
@@ -347,7 +354,15 @@ export class ProfileApp extends I18nElement {
         a.download = `${BRAND.id}-profile-${dayKey()}.json`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        markBackup();
+        this.requestUpdate();
         toast(this.t('exported'), 'download');
+    }
+
+    renderBackup() {
+        const b = backupInfo();
+        return html`<p class="backup ${b.due ? 'due' : ''}">${icon(b.due ? 'warning' : 'cloud_done')}<span>
+            ${b.at ? this.t('backupAt', { x: this.ago(b.at) }) : this.t('backupNever')}${b.due && b.at ? ` ${this.t('backupOld')}` : ''}</span></p>`;
     }
 
     async importProfile(e) {
@@ -391,10 +406,11 @@ export class ProfileApp extends I18nElement {
             </section>`;
     }
 
-    // /profile/#unlock (from a locked app) opens at the code. The cards above it draw late and push it down,
+    // /profile/#unlock (from a locked app) opens at the code, /profile/#data (the backup reminder) at the data. The cards above it draw late and push it down,
     // so it is kept in place until the page has been still for half a second (3 s at most), unless the reader moves.
     firstUpdated() {
-        if (location.hash !== '#unlock') return;
+        const id = location.hash.slice(1);
+        if (!['unlock', 'data'].includes(id)) return;
         const events = ['wheel', 'touchstart', 'keydown'];
         let stop = false, still = 0, last = '';
         const cancel = () => (stop = true);
@@ -402,7 +418,7 @@ export class ProfileApp extends I18nElement {
         const until = Date.now() + 3000;
         // A timer, not requestAnimationFrame, which waits while the tab is in the background.
         const step = () => {
-            const el = this.renderRoot.getElementById('unlock');
+            const el = this.renderRoot.getElementById(id);
             if (!stop && el) {
                 el.scrollIntoView({ block: 'start', behavior: 'instant' });
                 const now = `${Math.round(el.getBoundingClientRect().top + scrollY)}|${document.documentElement.scrollHeight}`;
@@ -584,8 +600,9 @@ export class ProfileApp extends I18nElement {
                     <small>${this.t('viewHint')}</small>
                 </section>
 
-                <h2>${this.t('data')}</h2>
+                <h2 id="data">${this.t('data')}</h2>
                 <section class="data card">
+                    ${this.renderBackup()}
                     <div class="row">
                         <button class="btn ghost" @click=${() => this.exportProfile()}>${icon('download')}${this.t('export')}</button>
                         <button class="btn ghost" @click=${() => this.renderRoot.querySelector('input[type=file]').click()}>${icon('upload')}${this.t('import')}</button>

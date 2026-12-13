@@ -27,21 +27,21 @@ export class WeekHarvest extends I18nElement {
 
     static strings = {
         en: { title: 'Week of {a} – {b}', prev: 'Previous week', next: 'Next week', prayers: 'Prayers on time', of35: 'of 35', rakas: 'Sunnah rakʿas', pages: 'Pages of Quran',
-            witr: 'Nights with witr', adhkar: 'Adhkar kept', fasts: 'Days fasted', shukr: 'Days of gratitude', vs: 'last week {n}',
+            witr: 'Nights with witr', adhkar: 'Adhkar kept', fasts: 'Days fasted', sadaqa: 'Sadaqat', shukr: 'Days of gratitude', vs: 'last week {n}',
             weakest: 'The prayer to look after: {p} ({n} of {d} days)', allKept: 'All five prayers every day this week. Al-hamdu lillah — keep it.',
             empty: 'Nothing recorded this week yet. Tick your prayers and deeds in the worship tracker: the harvest comes from there.', openTracker: 'Open the worship tracker',
             goalT: 'One goal for next week', goalHint: 'E.g. Fajr at the mosque twice; two pages after ʿIsha', saveGoal: 'Save', lastGoal: 'The goal of this week', kept: 'Kept', notKept: 'Not yet',
             names: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'ʿAsr', maghrib: 'Maghrib', isha: 'ʿIsha' }, privacy: 'Read from this device only: nothing is sent anywhere.',
             intention: '“The deeds most loved by Allah are those done regularly, even if small” (Bukhari 6464).' },
         ar: { title: 'أسبوع {a} – {b}', prev: 'الأسبوع السابق', next: 'الأسبوع التالي', prayers: 'الصلوات في وقتها', of35: 'من ٣٥', rakas: 'ركعات السنن', pages: 'صفحات القرآن',
-            witr: 'ليالٍ بالوتر', adhkar: 'أذكار محفوظة', fasts: 'أيام صيام', shukr: 'أيام الشكر', vs: 'الأسبوع الماضي {n}',
+            witr: 'ليالٍ بالوتر', adhkar: 'أذكار محفوظة', fasts: 'أيام صيام', sadaqa: 'صدقات', shukr: 'أيام الشكر', vs: 'الأسبوع الماضي {n}',
             weakest: 'الصلاة التي تحتاج عنايتك: {p} ({n} من {d} أيام)', allKept: 'الصلوات الخمس كل يوم هذا الأسبوع. الحمد لله، فداوم.',
             empty: 'لم يُسجَّل شيء هذا الأسبوع بعد. سجّل صلواتك وأعمالك في متابعة العبادات، فمنها يأتي الحصاد.', openTracker: 'افتح متابعة العبادات',
             goalT: 'هدف واحد للأسبوع القادم', goalHint: 'مثلًا: الفجر في المسجد مرتين، صفحتان بعد العشاء', saveGoal: 'احفظ', lastGoal: 'هدف هذا الأسبوع', kept: 'حققته', notKept: 'ليس بعد',
             names: { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, privacy: 'يُقرأ من هذا الجهاز فقط، ولا يُرسل شيء.',
             intention: '«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ» (البخاري ٦٤٦٤).' },
         fr: { title: 'Semaine du {a} au {b}', prev: 'Semaine précédente', next: 'Semaine suivante', prayers: 'Prières accomplies', of35: 'sur 35', rakas: 'Rakʿas sunna', pages: 'Pages de Coran',
-            witr: 'Nuits avec le witr', adhkar: 'Adhkar faits', fasts: 'Jours jeûnés', shukr: 'Jours de gratitude', vs: 'semaine passée {n}',
+            witr: 'Nuits avec le witr', adhkar: 'Adhkar faits', fasts: 'Jours jeûnés', sadaqa: 'Aumônes', shukr: 'Jours de gratitude', vs: 'semaine passée {n}',
             weakest: 'La prière à soigner : {p} ({n} sur {d} jours)', allKept: 'Les cinq prières chaque jour cette semaine. Al-hamdou lillah — continue.',
             empty: 'Rien d’enregistré cette semaine. Coche tes prières et tes actes dans le suivi des adorations : la récolte vient de là.', openTracker: 'Ouvrir le suivi des adorations',
             goalT: 'Un objectif pour la semaine prochaine', goalHint: 'Ex. : le Fajr à la mosquée deux fois ; deux pages après l’Icha', saveGoal: 'Enregistrer', lastGoal: 'L’objectif de cette semaine', kept: 'Tenu', notKept: 'Pas encore',
@@ -81,7 +81,8 @@ export class WeekHarvest extends I18nElement {
     /** The figures of the week `back` weeks ago. */
     figures(back) {
         const log = store.get('tracker', {}), siyam = store.get('siyam.track', { days: {} }).days || {}, shukr = store.get('shukr.journal', {});
-        const f = { prayers: 0, rakas: 0, pages: 0, witr: 0, adhkar: 0, fasts: 0, shukr: 0, per: Object.fromEntries(PRAYERS.map(p => [p, 0])), days: [], any: false };
+        const gifts = (store.get('sadaqa.log', {}).items || []).reduce((m, i) => { m[i.at] = (m[i.at] || 0) + 1; return m; }, {});
+        const f = { prayers: 0, rakas: 0, pages: 0, witr: 0, adhkar: 0, fasts: 0, shukr: 0, sadaqa: 0, per: Object.fromEntries(PRAYERS.map(p => [p, 0])), days: [], any: false };
         const d = saturday(new Date(), back), today = new Date(); today.setHours(23, 0, 0, 0);
         for (let i = 0; i < 7; i++, d.setDate(d.getDate() + 1)) {
             const k = dayKey(d), e = log[k], done = e?.done || {};
@@ -94,7 +95,8 @@ export class WeekHarvest extends I18nElement {
             f.adhkar += ADHKAR.filter(a => done[a]).length;
             if (siyam[k] === 'v' || siyam[k] === 'q' || done.fast || done.ramadanFast) f.fasts++;
             if (shukr[k]) f.shukr++;
-            if (e || siyam[k] || shukr[k]) f.any = true;
+            f.sadaqa += gifts[k] || 0;
+            if (e || siyam[k] || shukr[k] || gifts[k]) f.any = true;
             f.days.push({ d: new Date(d), n, future: d > today });
         }
         return f;
@@ -116,6 +118,8 @@ export class WeekHarvest extends I18nElement {
 
     render() {
         const f = this.figures(this.back), b = this.figures(this.back + 1);
+        // The sadaqa tile only for those who keep the sadaqa log (/sijill-as-sadaqat/).
+        this.useSadaqa = (store.get('sadaqa.log', {}).items || []).length > 0;
         const first = f.days[0].d, last = f.days[6].d;
         const fmt = new Intl.DateTimeFormat(this.locale(), { day: 'numeric', month: 'short' });
         const wd = new Intl.DateTimeFormat(this.locale(), { weekday: 'narrow' });
@@ -137,6 +141,7 @@ export class WeekHarvest extends I18nElement {
                     ${this.fig(this.t('witr'), f.witr, b.witr)}
                     ${this.fig(this.t('adhkar'), f.adhkar, b.adhkar)}
                     ${this.fig(this.t('fasts'), f.fasts, b.fasts)}
+                    ${this.useSadaqa ? this.fig(this.t('sadaqa'), f.sadaqa, b.sadaqa) : ''}
                 </div>
                 ${past >= 7 && weakest[1] === 7 ? html`<p class="tint">${this.t('allKept')}</p>`
                     : weakest[1] < past ? html`<p class="tint">${this.t('weakest', { p: this.t('names')[weakest[0]], n: this.num(weakest[1]), d: this.num(past) })}</p>` : ''}`

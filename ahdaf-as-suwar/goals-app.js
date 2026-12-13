@@ -1,6 +1,6 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
-import { base, loadingView, errorView } from '../lib/ui.js';
+import { base, icon, loadingView, errorView } from '../lib/ui.js';
 import '../lib/reel.js';
 import { fetchJson, countWords } from '../lib/net.js';
 import { setQuery, getQuery, saveProgress } from '../lib/store.js';
@@ -18,13 +18,19 @@ export class GoalsApp extends I18nElement {
     };
 
     static strings = {
-        en: { goal: 'Goal of the surah', surah: 'Surah {name}', source: 'Lamahat Quraniyya' },
-        ar: { goal: 'هدف السورة', surah: 'سورة {name}', source: 'لمحات قرآنية' },
-        fr: { goal: 'Objectif de la sourate', surah: 'Sourate {name}', source: 'Lamahat Quraniyya' }
+        en: { goal: 'Goal of the surah', surah: 'Surah {name}', source: 'Lamahat Quraniyya', read: 'Read & listen', tafsir: 'Tafsir', words: 'Word meanings' },
+        ar: { goal: 'هدف السورة', surah: 'سورة {name}', source: 'لمحات قرآنية', read: 'اقرأ واستمع', tafsir: 'التفسير', words: 'معاني الكلمات' },
+        fr: { goal: 'Objectif de la sourate', surah: 'Sourate {name}', source: 'Lamahat Quraniyya', read: 'Lire et écouter', tafsir: 'Tafsir', words: 'Sens des mots' }
     };
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; }
+        /* The surah on screen, in the other apps: read and listen, its tafsir, the meanings of its words. */
+        nav.go { height: 48px; box-sizing: border-box; display: flex; gap: 6px; align-items: center; justify-content: center; padding: 0 var(--bb-gutter);
+            overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--bb-border); }
+        nav.go a { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 0 12px; border-radius: 999px; font-size: .85rem;
+            background: var(--bb-surface-2); color: var(--bb-text); text-decoration: none; white-space: nowrap; }
+        nav.go .icon { font-size: 18px; color: var(--app-color, var(--bb-primary)); }
     `];
 
     constructor() {
@@ -112,7 +118,12 @@ export class GoalsApp extends I18nElement {
                 : !this.items
                     ? loadingView(this.t.bind(this))
                     : html`
-                        <bb-reel key="goals"
+                        ${section ? html`<nav class="go">
+                            <a href="/al-quran-al-karim/?chapter=${section.surah}">${icon('menu_book')}${this.t('read')}</a>
+                            <a href="/at-tafsir/?s=${section.surah}&v=1">${icon('auto_stories')}${this.t('tafsir')}</a>
+                            <a href="/maani-kalimat-al-quran/?s=${section.surah}">${icon('translate')}${this.t('words')}</a>
+                        </nav>` : ''}
+                        <bb-reel key="goals" style="height:calc(100dvh - var(--bb-bar-h) - 48px)"
                                  share-title=${section ? section.label : ''}
                                  .items=${this.items}
                                  .index=${this.index}

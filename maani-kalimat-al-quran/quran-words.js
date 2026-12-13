@@ -60,6 +60,8 @@ export class QuranWords extends I18nElement {
         super();
         const at = store.get(KEY, { juz: 1, surah: 1 });
         this.juz = at.juz; this.surah = at.surah;
+        // ?s=18 (from the surah goals and other pages): open that surah, in the juz where it starts.
+        this.wantS = parseInt(new URLSearchParams(location.search).get('s'), 10) || 0;
         this.testMode = false; this.shown = {}; this.loadState = 'loading';
     }
 
@@ -75,6 +77,12 @@ export class QuranWords extends I18nElement {
     async load() {
         this.loadState = 'loading';
         try {
+            if (this.wantS) {
+                this.meta ||= await fetchJson('/api/quran/surahs.json');
+                const m = this.meta.surahs[this.wantS - 1];
+                if (m) { this.juz = m.juz; this.surah = this.wantS; this.save(); }
+                this.wantS = 0;
+            }
             const [g, meta] = await Promise.all([fetchJson(`/maani-kalimat-al-quran/juz/${this.juz}.json`), this.meta || fetchJson('/api/quran/surahs.json')]);
             this.gloss = g.surahs; this.meta = meta;
             if (!this.surahsInJuz().includes(this.surah)) this.surah = this.surahsInJuz()[0];
