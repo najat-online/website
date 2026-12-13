@@ -1,7 +1,7 @@
 import { html, css } from '../lib/lit.js';
 import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 import { I18nElement, pick } from '../lib/i18n.js';
-import { base, icon, jumpTo } from '../lib/ui.js';
+import { base, icon, jumpTo, pinnedRow, SectionSpy } from '../lib/ui.js';
 import { store, saveProgress } from '../lib/store.js';
 import '../lib/verse-modal.js';
 import '../lib/verse-quote.js';
@@ -189,7 +189,7 @@ export class NewmuslimApp extends I18nElement {
         fr: { title: 'Bienvenue dans l’islam', lead: 'Un parcours pour les nouveaux musulmans : dix étapes, à votre rythme. Cochez-les au fur et à mesure.', progress: '{a} étapes sur {b}', mark: 'C’est fait', path: 'Votre parcours de 30 jours', faq: 'Questions des nouveaux musulmans', inThis: 'Dans cette page' }
     };
 
-    static styles = [base, verseStyles, css`
+    static styles = [base, pinnedRow, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #365191;
             background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -213,7 +213,7 @@ export class NewmuslimApp extends I18nElement {
         .hadith cite { font-style: normal; font-size: .85rem; color: var(--bb-muted); }
         label.mark { display: flex; align-items: center; gap: 8px; color: var(--bb-muted); font-size: .92rem; cursor: pointer; }
         label.mark input { width: 20px; height: 20px; accent-color: var(--c); }
-        h2 { font-size: var(--bb-h2, 1.05rem); scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
+        h2 { font-size: var(--bb-h2, 1.05rem); scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .faq { display: grid; gap: 8px; }
         .when { font-size: .75rem; min-height: 26px; color: var(--ct); border-color: var(--c); }
         .faq details { padding: 14px 16px; }
@@ -223,6 +223,7 @@ export class NewmuslimApp extends I18nElement {
 
     constructor() {
         super();
+        this.spy = new SectionSpy(this, () => this.sections.map(x => this.section(x.id)));
         this.done = store.get('newmuslim.done', []);
     }
 
@@ -246,6 +247,11 @@ export class NewmuslimApp extends I18nElement {
             { id: 'path', icon: 'stairs', title: this.t('path') },
             { id: 'faq', icon: 'help', title: this.t('faq') },
             ...g(WELCOME)];
+    }
+
+    /** A section's element, on this page or inside one of its two guides. */
+    section(id) {
+        return this.renderRoot.getElementById(id) || [...this.renderRoot.querySelectorAll('bb-guide')].map(g => g.renderRoot?.getElementById(id)).find(Boolean);
     }
 
     /** Scroll to a section (inside a guide or on this page) and put it in the URL. */
@@ -273,8 +279,8 @@ export class NewmuslimApp extends I18nElement {
             <bb-app-bar app="newmuslim"></bb-app-bar>
             <main @open-verse=${e => this.renderRoot.querySelector('bb-verse-modal').open(e.detail.s, e.detail.from, e.detail.to)}>
                 <section class="hero"><h1>${this.t('title')}</h1><p>${this.t('lead')}</p></section>
-                <nav class="toc" aria-label=${this.t('inThis')}>
-                    ${this.sections.map(x => html`<button class="chip" @click=${() => this.jump(x.id)}>${icon(x.icon)}${typeof x.title === 'string' ? x.title : pick(x.title, Lg)}</button>`)}
+                <nav class="toc pinned" aria-label=${this.t('inThis')}>
+                    ${this.sections.map(x => html`<button class="chip ${this.spy.active === x.id ? 'on' : ''}" @click=${() => this.jump(x.id)}>${icon(x.icon)}${typeof x.title === 'string' ? x.title : pick(x.title, Lg)}</button>`)}
                 </nav>
                 <bb-guide .doc=${HOW} key="newmuslim.how" style="--app-color:var(--c)"></bb-guide>
                 <h2 id="path">${this.t('path')}</h2>

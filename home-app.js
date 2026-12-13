@@ -4,7 +4,7 @@ import { moments } from './lib/now.js';
 import { currentWeather } from './lib/weather.js';
 import './lib/salat-now-card.js';
 import { I18nElement, pick, pluralForm } from './lib/i18n.js';
-import { base, icon, toast } from './lib/ui.js';
+import { base, icon, toast, SectionSpy } from './lib/ui.js';
 import { APPS, GROUPS, appById, isShown, isRemembered, groupApps, freshUrl, kidsMode, simpleMode, setMode, KIDS_HIDDEN_GROUPS } from './lib/apps.js';
 import { getProgress, store } from './lib/store.js';
 import './lib/events.js';
@@ -44,7 +44,7 @@ const MAX_FAVORITES = 3;
 const hijriParts = date => hijri(utcDay(date));
 
 export class HomeApp extends I18nElement {
-    static properties = { now: { state: true }, favorites: { state: true }, find: { state: true }, active: { state: true } };
+    static properties = { now: { state: true }, favorites: { state: true }, find: { state: true } };
 
     static strings = {
         en: {
@@ -337,7 +337,8 @@ export class HomeApp extends I18nElement {
         this.favorites = store.get('favorites', []).filter(id => isRemembered(appById(id))).slice(0, MAX_FAVORITES);
         this.now = new Date();
         this.find = '';
-        this.active = '';
+        // The section in view lights its chip in the bar of sections (lib/ui.js).
+        this.spy = new SectionSpy(this, 'section.group', 0.4);
     }
 
     /** The apps whose name (in any language) or description has the words typed, names first. */
@@ -354,26 +355,6 @@ export class HomeApp extends I18nElement {
         e.preventDefault();
         const q = this.find.trim();
         if (q) location.href = `/al-bahth-ash-shamil/?q=${encodeURIComponent(q)}`;
-    }
-
-    // The section in view lights its chip: watched as the sections come and go (they leave while searching).
-    updated(changed) {
-        if (!this._io) {
-            this._io = new IntersectionObserver(entries => {
-                for (const e of entries) if (e.isIntersecting) this.active = e.target.id;
-            }, { rootMargin: '-40% 0px -55% 0px' });
-            this._watched = new WeakSet();
-        }
-        this.renderRoot.querySelectorAll('section.group').forEach(el => {
-            if (!this._watched.has(el)) { this._watched.add(el); this._io.observe(el); }
-        });
-        if (changed.has('active') && this.active) {
-            const nav = this.renderRoot.querySelector('.sections'), chip = nav?.querySelector('.chip.on');
-            if (chip) {
-                const n = nav.getBoundingClientRect(), c = chip.getBoundingClientRect();
-                nav.scrollBy({ left: c.left + c.width / 2 - (n.left + n.width / 2), behavior: 'smooth' });
-            }
-        }
     }
 
     connectedCallback() {
@@ -394,7 +375,6 @@ export class HomeApp extends I18nElement {
     disconnectedCallback() {
         clearTimeout(this._clock);
         this._unwake?.();
-        this._io?.disconnect();
         window.removeEventListener('hashchange', this._onHash);
         super.disconnectedCallback();
     }
@@ -641,8 +621,8 @@ export class HomeApp extends I18nElement {
                         </div>
                     </section>` : ''}
 
-                <nav class="sections" aria-label=${this.t('apps')}>
-                    ${this.shownGroups().map(g => html`<a class="chip ${this.active === g.id ? 'on' : ''}" aria-current=${this.active === g.id ? 'true' : 'false'} href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
+                <nav class="sections pinned" aria-label=${this.t('apps')}>
+                    ${this.shownGroups().map(g => html`<a class="chip ${this.spy.active === g.id ? 'on' : ''}" aria-current=${this.spy.active === g.id ? 'true' : 'false'} href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
                 </nav>
 
                 ${this.shownGroups().map(group => html`
