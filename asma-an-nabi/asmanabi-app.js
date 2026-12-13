@@ -16,7 +16,7 @@ const DOC = {
                     '« J’ai cinq noms : je suis Muhammad et Ahmad ; je suis al-Mahi, par qui Allah efface la mécréance ; je suis al-Hachir, aux pieds de qui les gens seront rassemblés ; et je suis al-ʿAqib. »'),
                     ref: t('Bukhari 3532', 'البخاري ٣٥٣٢', 'Boukhari 3532') } },
                 { cards: [
-                    { icon: 'star', title: t('Muhammad · محمد', 'محمد', 'Muhammad · محمد'), text: t('The one praised again and again. Named in the Quran four times (3:144, 33:40, 47:2, 48:29).', 'الذي يُحمد مرة بعد مرة. ورد في القرآن أربع مرات (آل عمران ١٤٤، الأحزاب ٤٠، محمد ٢، الفتح ٢٩).', 'Celui qui est loué encore et encore. Cité quatre fois dans le Coran (3:144, 33:40, 47:2, 48:29).') },
+                    { icon: 'star', title: t('Muhammad · محمد', 'محمد', 'Muhammad · محمد'), text: t('The one praised again and again. Named in the Quran four times (3:144), (33:40), (47:2), (48:29).', 'الذي يُحمد مرة بعد مرة. ورد في القرآن أربع مرات (آل عمران ١٤٤)، (الأحزاب ٤٠)، (محمد ٢)، (الفتح ٢٩).', 'Celui qui est loué encore et encore. Cité quatre fois dans le Coran (3:144), (33:40), (47:2), (48:29).') },
                     { icon: 'star', title: t('Ahmad · أحمد', 'أحمد', 'Ahmad · أحمد'), text: t('The one who praises Allah most. The name ʿIsa announced (61:6).', 'أكثر الناس حمدًا لربه. وهو الاسم الذي بشّر به عيسى عليه السلام (الصف ٦).', 'Celui qui loue le plus Allah. Le nom annoncé par ʿIsa (61:6).') },
                     { icon: 'auto_fix_high', title: t('al-Mahi · الماحي', 'الماحي', 'al-Mahi · الماحي'), text: t('The eraser: through him Allah erases disbelief.', 'يمحو الله به الكفر.', 'Celui qui efface : par lui Allah efface la mécréance.') },
                     { icon: 'groups', title: t('al-Hashir · الحاشر', 'الحاشر', 'al-Hachir · الحاشر'), text: t('The gatherer: people are gathered after him, on the Day of Resurrection.', 'يُحشر الناس على قدمه، أي بعده، يوم القيامة.', 'Le rassembleur : les gens sont rassemblés après lui, au Jour de la Résurrection.') },
@@ -34,12 +34,12 @@ const DOC = {
                 { p: t('These are descriptions rather than proper names, and they tell who he is:', 'هذه أوصاف لا أعلام، وهي تعرّف به ﷺ:', 'Ce sont des descriptions plutôt que des noms propres, et elles disent qui il est :') },
                 { verse: [33, 45, 46] },
                 { cards: [
-                    { icon: 'last_page', title: t('The Seal of the prophets · خاتم النبيين', 'خاتم النبيين', 'Le Sceau des prophètes · خاتم النبيين'), text: t('33:40', 'الأحزاب ٤٠', '33:40') },
-                    { icon: 'favorite', title: t('A mercy to the worlds · رحمة للعالمين', 'رحمة للعالمين', 'Une miséricorde pour les mondes'), text: t('21:107', 'الأنبياء ١٠٧', '21:107') },
-                    { icon: 'healing', title: t('Kind and merciful to the believers · رءوف رحيم', 'بالمؤمنين رءوف رحيم', 'Compatissant et miséricordieux'), text: t('9:128', 'التوبة ١٢٨', '9:128') },
-                    { icon: 'school', title: t('The unlettered Prophet · النبي الأمي', 'النبي الأمي', 'Le Prophète illettré · النبي الأمي'), text: t('7:157', 'الأعراف ١٥٧', '7:157') },
-                    { icon: 'light_mode', title: t('A light-giving lamp · سراج منير', 'سراجًا منيرًا', 'Une lampe éclairante · سراج منير'), text: t('33:46', 'الأحزاب ٤٦', '33:46') },
-                    { icon: 'diversity_3', title: t('Witness, bearer of good news, warner · شاهد، مبشر، نذير', 'شاهدًا ومبشرًا ونذيرًا', 'Témoin, annonciateur, avertisseur'), text: t('33:45', 'الأحزاب ٤٥', '33:45') }
+                    { icon: 'last_page', title: t('The Seal of the prophets · خاتم النبيين', 'خاتم النبيين', 'Le Sceau des prophètes · خاتم النبيين'), text: t('(33:40)', '(الأحزاب ٤٠)', '(33:40)') },
+                    { icon: 'favorite', title: t('A mercy to the worlds · رحمة للعالمين', 'رحمة للعالمين', 'Une miséricorde pour les mondes'), text: t('(21:107)', '(الأنبياء ١٠٧)', '(21:107)') },
+                    { icon: 'healing', title: t('Kind and merciful to the believers · رءوف رحيم', 'بالمؤمنين رءوف رحيم', 'Compatissant et miséricordieux'), text: t('(9:128)', '(التوبة ١٢٨)', '(9:128)') },
+                    { icon: 'school', title: t('The unlettered Prophet · النبي الأمي', 'النبي الأمي', 'Le Prophète illettré · النبي الأمي'), text: t('(7:157)', '(الأعراف ١٥٧)', '(7:157)') },
+                    { icon: 'light_mode', title: t('A light-giving lamp · سراج منير', 'سراجًا منيرًا', 'Une lampe éclairante · سراج منير'), text: t('(33:46)', '(الأحزاب ٤٦)', '(33:46)') },
+                    { icon: 'diversity_3', title: t('Witness, bearer of good news, warner · شاهد، مبشر، نذير', 'شاهدًا ومبشرًا ونذيرًا', 'Témoin, annonciateur, avertisseur'), text: t('(33:45)', '(الأحزاب ٤٥)', '(33:45)') }
                 ] }
             ]
         },

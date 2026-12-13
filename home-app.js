@@ -1,5 +1,6 @@
 import { html, css } from './lib/lit.js';
 import { salatNow } from './lib/salat-now.js';
+import { moments } from './lib/now.js';
 import './lib/salat-now-card.js';
 import { I18nElement, pick, pluralForm } from './lib/i18n.js';
 import { base, icon, toast } from './lib/ui.js';
@@ -36,32 +37,6 @@ const SEASONS = [
       apps: [{ id: 'kahf' }, { id: 'jumua' }, { id: 'duas' }] }
 ];
 
-// «Now»: what fits this moment, at the top of the home page, so the order of the apps follows the day.
-// Times come from the prayer times cached by /mawaqit-as-salat/ today; without them, usual hours stand in.
-const NOW = {
-    morning: t3('Morning adhkar', 'أذكار الصباح', 'Adhkar du matin'),
-    duha: t3('Time for the Duha prayer', 'وقت صلاة الضحى', 'L’heure de la prière du Douha'),
-    evening: t3('Evening adhkar', 'أذكار المساء', 'Adhkar du soir'),
-    wake: t3('On waking', 'عند الاستيقاظ', 'Au réveil'),
-    out: t3('Duʿa for leaving home', 'دعاء الخروج من البيت', 'L’invocation en sortant'),
-    sleep: t3('Duʿa before sleep', 'دعاء النوم', 'L’invocation avant de dormir'),
-    third: t3('The last third of the night', 'الثلث الأخير من الليل', 'Le dernier tiers de la nuit'),
-    kahf: t3('Read Surah al-Kahf', 'اقرأ سورة الكهف', 'Lisez la sourate al-Kahf'),
-    jumua: t3('The rituals of Friday', 'سنن يوم الجمعة', 'Les rites du vendredi'),
-    nails: t3('Clip your nails', 'تقليم الأظفار', 'Coupez vos ongles'),
-    fitr: t3('Eid al-Fitr is coming', 'عيد الفطر', 'L’Aïd al-Fitr approche'),
-    adha: t3('Eid al-Adha is coming', 'عيد الأضحى', 'L’Aïd al-Adha approche'),
-    iftar: t3('Iftar in {t}', 'الإفطار بعد {t}', 'Iftar dans {t}'),
-    iftarNow: t3('Iftar time: «ذَهَبَ الظَّمَأُ…»', 'حان الإفطار: «ذهب الظمأ…»', 'L’heure de l’iftar : «ذَهَبَ الظَّمَأُ…»'),
-    suhur: t3('Suhur: {t} left before Fajr', 'السحور: بقي {t} على الفجر', 'Souhour : encore {t} avant le Fajr'),
-    tarawih: t3('Tarawih at the mosque', 'التراويح في المسجد', 'Les Tarawih à la mosquée'),
-    qiyam: t3('The last third: night prayer and duʿa', 'الثلث الأخير: القيام والدعاء', 'Le dernier tiers : prière de nuit et invocation'),
-    qadr: t3('The last ten nights: seek Laylat al-Qadr', 'العشر الأواخر: تحرَّ ليلة القدر', 'Les dix dernières nuits : cherchez Laylat al-Qadr'),
-    fastTomorrow: t3('Fasting tomorrow? {d}', 'صيام غدٍ؟ {d}', 'Jeûner demain ? {d}'),
-    monday: t3('Monday', 'الاثنين', 'lundi'),
-    thursday: t3('Thursday', 'الخميس', 'jeudi'),
-    white: t3('a white day', 'من الأيام البيض', 'un jour blanc')
-};
 const MAX_FAVORITES = 3;
 
 const hijriParts = date => hijri(utcDay(date));
@@ -77,7 +52,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'The essentials of every day: the prayer, the Quran and remembrance.',
             showAll: 'Show every app',
             tagline: 'Islamic apps to read, remember and practise — in Arabic, English and French.',
-            nowTitle: 'Now', prayerIn: '{p} in {n} min',
+            nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
             featured: 'Featured', favorites: 'My favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites', favFull: 'Up to 3 favourites: remove one first.',
             continue: 'Continue where you left off',
             nextPrayer: 'Next prayer',
@@ -91,7 +66,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'أساسيات كل يوم: الصلاة والقرآن والذكر.',
             showAll: 'عرض كل التطبيقات',
             tagline: 'تطبيقات إسلامية للقراءة والذكر والعبادة — بالعربية والإنجليزية والفرنسية.',
-            nowTitle: 'الآن', prayerIn: '{p} بعد {n} دقيقة',
+            nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
             featured: 'مقترحات اليوم', favorites: 'مفضّلتي', addFav: 'أضف إلى المفضلة', removeFav: 'أزل من المفضلة', favFull: 'ثلاثة تطبيقات مفضّلة على الأكثر: أزل واحدًا أولًا.',
             continue: 'تابع من حيث توقفت',
             nextPrayer: 'الصلاة القادمة',
@@ -110,7 +85,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'L’essentiel de chaque jour : la prière, le Coran et le rappel.',
             showAll: 'Voir toutes les applications',
             tagline: 'Des applications islamiques pour lire, invoquer et pratiquer — en arabe, anglais et français.',
-            nowTitle: 'Maintenant', prayerIn: '{p} dans {n} min',
+            nowTitle: 'Maintenant', allNow: 'Tous les moments de la journée', prayerIn: '{p} dans {n} min',
             featured: 'À la une', favorites: 'Mes favoris', addFav: 'Ajouter aux favoris', removeFav: 'Retirer des favoris', favFull: 'Trois favoris au plus : retirez-en un d’abord.',
             continue: 'Reprendre là où vous étiez',
             nextPrayer: 'Prochaine prière',
@@ -161,6 +136,8 @@ export class HomeApp extends I18nElement {
         .hero h1 .ar { font-weight: 600; }
         .hero p { max-width: 58ch; opacity: .92; font-size: 1.05rem; line-height: 1.6; }
         .hero .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+        .all-now { margin-top: 10px; text-decoration: none; color: var(--bb-muted); }
+        .all-now:hover { color: var(--bb-text); }
         .hero .chip {
             background: rgba(255, 255, 255, .16);
             border-color: rgba(255, 255, 255, .25);
@@ -393,18 +370,9 @@ export class HomeApp extends I18nElement {
         return null;
     }
 
-    /** What fits this moment, in order: the coming prayer, then the hour, the weekday and the season. */
+    /** What fits this moment, in order: the coming prayer, then the moments of lib/now.js that are on now. */
     nowItems() {
         const now = this.now;
-        const hour = now.getHours() + now.getMinutes() / 60;
-        const wd = now.getDay();
-        const cache = store.get('prayer.cache');
-        const timings = cache && cache.day === now.toDateString() ? cache.timings : {};
-        const at = (name, fallback) => {
-            const [h, m] = String(timings[name] || '').split(':').map(Number);
-            return Number.isFinite(h) && Number.isFinite(m) ? h + m / 60 : fallback;
-        };
-        const fajr = at('Fajr', 5), sunrise = at('Sunrise', 7), dhuhr = at('Dhuhr', 12.5), asr = at('Asr', 15.5), maghrib = at('Maghrib', 18.5), isha = at('Isha', 20);
         const items = [], seen = new Set();
         const add = (id, label, path) => {
             const app = appById(id);
@@ -413,7 +381,6 @@ export class HomeApp extends I18nElement {
             seen.add(path);
             items.push({ app, label, path });
         };
-
         // The coming prayer, in the hour before it.
         const next = this.nextPrayer();
         if (next) {
@@ -421,42 +388,8 @@ export class HomeApp extends I18nElement {
             const mins = h * 60 + m - (now.getHours() * 60 + now.getMinutes());
             if (mins <= 60) add('prayer', this.t('prayerIn', { p: next.label, n: this.num(mins) }));
         }
-        // The last third of the night: Maghrib to Fajr, cut in three.
-        const third = (maghrib + ((24 - maghrib + fajr) * 2) / 3) % 24;
-        const h = hijriParts(now);
-        const ramadan = h.m === 9;
         const span = x => { const m = Math.max(0, Math.round(x * 60)); return this.digitsIn(`${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`); };
-        const fill = (l, v) => Object.fromEntries(Object.entries(l).map(([k, str]) => [k, str.replace('{t}', v).replace('{d}', v)]));
-        // Ramadan: the iftar counted down through the afternoon, the Tarawih after ʿIsha, the suhur before Fajr.
-        if (ramadan && hour >= maghrib - 3 && hour < maghrib) add('suhur', fill(NOW.iftar, span(maghrib - hour)), '/as-suhur-wal-iftar/');
-        if (ramadan && hour >= maghrib && hour < maghrib + 0.5) add('suhur', NOW.iftarNow, '/ramadan-was-siyam/#adab');
-        if (ramadan && hour >= isha && hour < isha + 2.5) add('qiyam', NOW.tarawih, '/qiyam-al-layl/#tarawih');
-        if (ramadan && h.d >= 20 && (hour >= maghrib || hour < fajr)) add('qadr', NOW.qadr);
-        if (ramadan && hour < fajr && hour >= fajr - 1.5) add('suhur', fill(NOW.suhur, span(fajr - hour)), '/as-suhur-wal-iftar/');
-        // The last third of the night: the night prayer (and the bedtime companion's alarms).
-        if (hour >= third && hour < fajr) add('qiyam', NOW.qiyam, '/qiyam-al-layl/#tahajjud');
-        if (hour >= third && hour < fajr) add('sleep', NOW.third, '/rafiq-an-nawm/');
-        // The evening before a recommended fast: Monday, Thursday, the white days (13–15).
-        if (!ramadan && hour >= maghrib && hour < 23) {
-            const tomorrow = hijriParts(new Date(now.getTime() + 864e5));
-            const day = (wd + 1) % 7;
-            const why = tomorrow.d >= 13 && tomorrow.d <= 15 ? NOW.white : day === 1 ? NOW.monday : day === 4 ? NOW.thursday : null;
-            if (why && tomorrow.m !== 10 && !(tomorrow.m === 12 && tomorrow.d === 13)) add('siyam', fill(NOW.fastTomorrow, pick(why, this.lang)), '/siyam-at-tatawwu/');
-        }
-        if (hour >= fajr - 0.5 && hour < sunrise + 1) add('wakeup', NOW.wake);
-        if (hour >= fajr && hour < sunrise + 3) add('sabah', NOW.morning, '/adhkar-as-sabah/');
-        if (hour >= 6 && hour < 10) add('tawfiq', NOW.out, '/adiyat-al-amal-wad-dirasa/#out');
-        if (hour >= sunrise + 1 / 3 && hour < dhuhr - 0.25) add('duha', NOW.duha);
-        if (hour >= asr && hour < 21) add('masa', NOW.evening, '/adhkar-al-masa/');
-        if (hour >= 21 || hour < Math.min(2, fajr)) add('sleep', NOW.sleep, '/rafiq-an-nawm/?dua=1');
-        // Friday, from Thursday's Maghrib: al-Kahf, and the rituals until the Friday prayer.
-        if (wd === 5 || (wd === 4 && hour >= maghrib)) add('kahf', NOW.kahf);
-        if (wd === 5 && hour < 15) add('jumua', NOW.jumua, '/salat-al-jumua/#deeds');
-        // The fitra on the habit days chosen in /sunan-al-fitra/ (Monday and Thursday unless changed).
-        if (store.get('fitra.days', [1, 4]).includes(wd)) add('fitra', NOW.nails);
-        // Before the two Eids.
-        if ((h.m === 9 && h.d >= 25) || (h.m === 10 && h.d === 1)) add('fitr', NOW.fitr);
-        if ((h.m === 11 && h.d >= 25) || (h.m === 12 && h.d <= 13)) add('adha', NOW.adha);
+        for (const m of moments(now, span)) if (m.active) add(m.app, m.label, m.path);
         return items;
     }
 
@@ -555,6 +488,7 @@ export class HomeApp extends I18nElement {
                     <h2>${icon('schedule')}${this.t('nowTitle')}</h2>
                     <bb-salat-now></bb-salat-now>
                     ${nowItems.length ? html`<div class="grid">${nowItems.map(f => this.card(f.app, { path: f.path, label: f.label, delay: delay++ }))}</div>` : ''}
+                    <a class="chip all-now" href="/al-an/">${icon('view_timeline')}${this.t('allNow')}</a>
                 </section>
 
                 ${items.length ? html`
