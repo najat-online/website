@@ -2,7 +2,7 @@ import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
 import { kit } from '../lib/kit.js';
-import { EVENTS } from '../lib/events.js';
+import { EVENTS, eventPage } from '../lib/events.js';
 import { hijri, formatHijri, CAL, DAY, utcDay, loadAhead, monthLength } from '../lib/hijri.js';
 
 // <timeline-list>: every event of the coming year, from today to 365 days ahead, in one long list under the Hijri
@@ -42,15 +42,15 @@ export class TimelineList extends I18nElement {
         en: { all: 'All', groups: { fasting: 'Fasting', virtuous: 'Virtuous days', seasons: 'Seasons', other: 'Other dates' }, weekly: 'Weekly days',
             today: 'Today', tomorrow: 'Tomorrow', inDays: { one: 'in {n} day', other: 'in {n} days' }, now: 'Now', days: { one: '{n} day', other: '{n} days' },
             count: { one: '{n} date in the next 365 days', other: '{n} dates in the next 365 days' }, until: 'until', none: 'Nothing with this filter.',
-            note: 'Hijri months as announced where known, else the Umm al-Qura calculation: a date may move by a day.' },
+            learn: 'Learn more', note: 'Hijri months as announced where known, else the Umm al-Qura calculation: a date may move by a day.' },
         ar: { all: 'الكل', groups: { fasting: 'الصيام', virtuous: 'أيام فاضلة', seasons: 'المواسم', other: 'تواريخ أخرى' }, weekly: 'الأيام الأسبوعية',
             today: 'اليوم', tomorrow: 'غدًا', inDays: { one: 'بعد يوم', two: 'بعد يومين', few: 'بعد {n} أيام', many: 'بعد {n} يومًا' }, now: 'الآن', days: { one: 'يوم', two: 'يومان', few: '{n} أيام', many: '{n} يومًا' },
             count: { one: 'تاريخ واحد في الـ٣٦٥ يومًا القادمة', two: 'تاريخان في الـ٣٦٥ يومًا القادمة', few: '{n} تواريخ في الـ٣٦٥ يومًا القادمة', many: '{n} تاريخًا في الـ٣٦٥ يومًا القادمة' }, until: 'إلى', none: 'لا شيء بهذا التصفية.',
-            note: 'الشهور الهجرية كما أُعلنت إن عُرفت، وإلا فبحساب أم القرى: قد يتقدّم التاريخ أو يتأخّر يومًا.' },
+            learn: 'اقرأ المزيد', note: 'الشهور الهجرية كما أُعلنت إن عُرفت، وإلا فبحساب أم القرى: قد يتقدّم التاريخ أو يتأخّر يومًا.' },
         fr: { all: 'Tout', groups: { fasting: 'Jeûne', virtuous: 'Jours de mérite', seasons: 'Saisons', other: 'Autres dates' }, weekly: 'Jours hebdomadaires',
             today: 'Aujourd’hui', tomorrow: 'Demain', inDays: { one: 'dans {n} jour', other: 'dans {n} jours' }, now: 'En cours', days: { one: '{n} jour', other: '{n} jours' },
             count: { one: '{n} date dans les 365 prochains jours', other: '{n} dates dans les 365 prochains jours' }, until: 'au', none: 'Rien avec ce filtre.',
-            note: 'Mois hégiriens tels qu’annoncés quand on les connaît, sinon le calcul d’Umm al-Qura : une date peut bouger d’un jour.' }
+            learn: 'En savoir plus', note: 'Mois hégiriens tels qu’annoncés quand on les connaît, sinon le calcul d’Umm al-Qura : une date peut bouger d’un jour.' }
     };
 
     static styles = [base, kit, css`
@@ -79,6 +79,7 @@ export class TimelineList extends I18nElement {
         .dates { color: var(--bb-muted); font-size: .84rem; line-height: 1.6; }
         .txt { font-size: .9rem; line-height: 1.7; }
         .tips { margin: 4px 0 0; padding-inline-start: 18px; font-size: .86rem; line-height: 1.7; color: var(--bb-muted); }
+        .learn { font-size: .85rem; font-weight: 600; color: var(--ec); text-decoration: none; }
         cite { font-style: normal; font-size: .78rem; color: var(--bb-muted); }
     `];
 
@@ -159,6 +160,7 @@ export class TimelineList extends I18nElement {
                 <span class="txt">${pick(r.e.text, this.lang)}</span>
                 ${open && r.e.tips?.length ? html`<ul class="tips">${r.e.tips.map(x => html`<li>${pick(x, this.lang)}</li>`)}</ul>` : ''}
                 ${r.e.ref ? html`<cite>${pick(r.e.ref, this.lang)}</cite>` : ''}
+                ${open && eventPage(r.e) ? html`<a class="learn" href=${eventPage(r.e)} @click=${e => e.stopPropagation()}>${this.t('learn')} ›</a>` : ''}
             </span>
         </button>`;
     }
