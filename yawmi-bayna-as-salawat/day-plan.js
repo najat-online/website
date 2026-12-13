@@ -3,24 +3,13 @@ import { I18nElement, pick } from '../lib/i18n.js';
 import { base, icon } from '../lib/ui.js';
 import { kit } from '../lib/kit.js';
 import { store, dayKey } from '../lib/store.js';
-import { prayerHours } from '../lib/salat-now.js';
-import { savedLocation } from '../lib/geo.js';
-import { methodFor, prayerTimes } from '../lib/praytimes.js';
+import { prayerHours, onWake } from '../lib/salat-now.js';
 
 // <day-plan>: the day in blocks between the prayers (today's times from /mawaqit-as-salat/, or usual hours), two or
 // three tasks in each, the block of this moment marked with the time left, and a word on what fits each block.
 // What was not done yesterday comes back today. "bb.day.plan" = { day, blocks: { fajr: [{ id, t, done }], … } }.
 const KEY = 'day.plan';
 
-/** Today's prayer hours: those the prayer times page cached today, else worked out for the saved city, else usual hours. */
-function todayHours(now) {
-    const p = prayerHours(now), loc = savedLocation();
-    if (p.known || !Number.isFinite(loc?.lat)) return p;
-    const prefs = store.get('prayer.prefs', {}), method = (prefs.method ?? -1) < 0 ? methodFor(loc.country || '') : prefs.method;
-    const at = prayerTimes({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() }, loc.lat, loc.lng, method, (prefs.school || 0) + 1);
-    const h = d => d.getHours() + d.getMinutes() / 60;
-    return { known: true, fajr: h(at.Fajr), sunrise: h(at.Sunrise), dhuhr: h(at.Dhuhr), asr: h(at.Asr), maghrib: h(at.Maghrib), isha: h(at.Isha) };
-}
 const t3 = (en, ar, fr) => ({ en, ar, fr });
 const BLOCKS = [
     { id: 'fajr', icon: 'wb_twilight', from: 'fajr', to: 'sunrise', title: t3('After Fajr', 'بعد الفجر', 'Après le Fajr'),
@@ -79,8 +68,13 @@ export class DayPlan extends I18nElement {
         this.plan = this.load();
     }
 
-    connectedCallback() { super.connectedCallback(); this._tick = setInterval(() => { this.now = new Date(); if (this.plan.day !== dayKey()) this.plan = this.load(); }, 60000); }
-    disconnectedCallback() { clearInterval(this._tick); super.disconnectedCallback(); }
+    connectedCallback() {
+        super.connectedCallback();
+        const tick = () => { this.now = new Date(); if (this.plan.day !== dayKey()) this.plan = this.load(); };
+        this._tick = setInterval(tick, 60000);
+        this._unwake = onWake(tick);
+    }
+    disconnectedCallback() { clearInterval(this._tick); this._unwake?.(); super.disconnectedCallback(); }
 
     /** Today's plan; on a new day, yesterday's unfinished tasks come back in their blocks. */
     load() {
@@ -116,7 +110,7 @@ export class DayPlan extends I18nElement {
     }
 
     render() {
-        const p = todayHours(this.now), hour = this.now.getHours() + this.now.getMinutes() / 60;
+        const p = prayerHours(this.now), hour = this.now.getHours() + this.now.getMinutes() / 60;
         const end = b => (b.to ? p[b.to] : 24);
         // Before Fajr the night still belongs to «after ʿIsha».
         const nowId = hour < p.fajr ? 'isha' : BLOCKS.find(b => hour >= p[b.from] && hour < end(b))?.id;

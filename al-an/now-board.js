@@ -5,7 +5,7 @@ import { kit } from '../lib/kit.js';
 import { appById, isShown } from '../lib/apps.js';
 import { moments, hoursUntil } from '../lib/now.js';
 import { currentWeather } from '../lib/weather.js';
-import { SALAT_NOW, salatWindows, prayerHours } from '../lib/salat-now.js';
+import { SALAT_NOW, salatWindows, prayerHours, onWake } from '../lib/salat-now.js';
 import '../lib/salat-now-card.js';
 
 // <now-board>: every moment of «Now» (lib/now.js, lib/salat-now.js) at once. What is on now in colour at the top;
@@ -74,12 +74,14 @@ export class NowBoard extends I18nElement {
     connectedCallback() {
         super.connectedCallback();
         currentWeather().then(w => w && this.requestUpdate());
-        const tick = () => { this.now = new Date(); this._t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };
-        this._t = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+        const tick = () => { clearTimeout(this._tick); this.now = new Date(); this._tick = setTimeout(tick, 60000 - (Date.now() % 60000) + 50); };
+        this._tick = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+        this._unwake = onWake(tick);
     }
 
     disconnectedCallback() {
-        clearTimeout(this._t);
+        clearTimeout(this._tick);
+        this._unwake?.();
         super.disconnectedCallback();
     }
 

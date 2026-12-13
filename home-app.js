@@ -1,5 +1,5 @@
 import { html, css } from './lib/lit.js';
-import { salatNow } from './lib/salat-now.js';
+import { salatNow, onWake } from './lib/salat-now.js';
 import { moments } from './lib/now.js';
 import { currentWeather } from './lib/weather.js';
 import './lib/salat-now-card.js';
@@ -381,16 +381,19 @@ export class HomeApp extends I18nElement {
         this.toggleAttribute('kids', kidsMode());
         // The banner's clock: ticks on the minute.
         const tick = () => {
+            clearTimeout(this._clock);
             this.now = new Date();
             this._clock = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
         };
         tick();
+        this._unwake = onWake(tick);
         // The weather for the «Now» of rain and heat (only with a city saved in Prayer times).
         currentWeather().then(w => w && this.requestUpdate());
     }
 
     disconnectedCallback() {
         clearTimeout(this._clock);
+        this._unwake?.();
         this._io?.disconnect();
         window.removeEventListener('hashchange', this._onHash);
         super.disconnectedCallback();
