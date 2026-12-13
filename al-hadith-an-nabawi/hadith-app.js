@@ -1,6 +1,6 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
-import { base, icon, jumpTo, loadingView, errorView } from '../lib/ui.js';
+import { base, icon, jumpTo, loadingView, errorView, pinnedRow, SectionSpy } from '../lib/ui.js';
 import { coverControls } from '../lib/cover.js';
 import '../lib/reel.js';
 import { fetchJson } from '../lib/net.js';
@@ -59,7 +59,7 @@ export class HadithApp extends I18nElement {
         }
     };
 
-    static styles = [base, coverControls, css`
+    static styles = [base, pinnedRow, coverControls, css`
         :host { display: block; min-height: 100vh; --c: #763ea8; }
         main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
         h2 { font-size: var(--bb-h2, 1.05rem); margin-bottom: 12px; }
@@ -87,7 +87,7 @@ export class HadithApp extends I18nElement {
         .hero .sacred { font-family: var(--bb-font-quran); font-size: 1.5rem; color: #763ea8; }
         .hero p { color: var(--bb-muted); line-height: 1.7; max-width: 36em; }
         .counter { font-weight: 700; color: #763ea8; font-variant-numeric: tabular-nums; }
-        .group { display: grid; gap: 12px; scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
+        .group { display: grid; gap: 12px; scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .group header { display: grid; gap: 4px; }
         .group header h2 { margin: 0; font-size: var(--bb-h2, 1.05rem); }
         .group header small { color: #763ea8; font-weight: 600; }
@@ -119,6 +119,7 @@ export class HadithApp extends I18nElement {
 
     constructor() {
         super();
+        this.spy = new SectionSpy(this, 'section.group');
         this.collections = null;
         this.items = null;
         this.filter = '';
@@ -317,9 +318,9 @@ export class HadithApp extends I18nElement {
                     </label>
                 </bb-cover>
                 ${found ? this.renderResults(found) : html`
-                    <nav class="toc">
+                    <nav class="toc pinned">
                         ${[...GROUPS.map(g => [g.id, g.id === 'six' ? 'library_books' : 'menu_book', pick(g.title, this.lang)]), ['faq', 'help', this.t('faq')]].map(([id, icn, title]) => html`
-                            <button class="chip" @click=${() => jumpTo(this.renderRoot, id)}>${icon(icn)}${title}</button>`)}
+                            <button class="chip ${this.spy.active === id ? 'on' : ''}" @click=${() => jumpTo(this.renderRoot, id)}>${icon(icn)}${title}</button>`)}
                     </nav>
                     ${GROUPS.map(g => html`
                         <section class="group" id=${g.id}>

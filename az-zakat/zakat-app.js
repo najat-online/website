@@ -1,6 +1,6 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick, format } from '../lib/i18n.js';
-import { base, icon } from '../lib/ui.js';
+import { base, icon, pinnedRow, SectionSpy } from '../lib/ui.js';
 import { store, saveProgress, setQuery, getQuery } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import '../lib/verse-modal.js';
@@ -124,7 +124,7 @@ export class ZakatApp extends I18nElement {
         }
     };
 
-    static styles = [base, verseStyles, css`
+    static styles = [base, pinnedRow, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #a83e81; }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .note { color: var(--bb-muted); text-align: center; line-height: 1.7; }
@@ -147,7 +147,7 @@ export class ZakatApp extends I18nElement {
         .views .seg { width: min(100%, 360px); }
         .views .seg button { flex: 1; justify-content: center; }
         .toc .chip { display: inline-flex; align-items: center; gap: 6px; }
-        .section { padding: 18px; display: grid; gap: 14px; scroll-margin-top: 72px; }
+        .section { padding: 18px; display: grid; gap: 14px; scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .section > header { display: flex; align-items: center; gap: 10px; }
         .section > header > .icon { color: var(--ct); }
         .section > header h2 { flex: 1; font-size: var(--bb-h2, 1.05rem); }
@@ -210,6 +210,7 @@ export class ZakatApp extends I18nElement {
 
     constructor() {
         super();
+        this.spy = new SectionSpy(this, 'section.section');
         this.quran = quranText(this);
         const saved = store.get('zakat', {});
         const currency = SYMBOLS[saved.currency?.trim()] ?? saved.currency?.trim().toUpperCase();
@@ -503,8 +504,8 @@ export class ZakatApp extends I18nElement {
 
     renderGuide() {
         return html`
-                <nav class="toc" aria-label=${this.t('contents')}>
-                    ${SECTIONS.map(s => html`<button class="chip" @click=${() => this.goto(s.id)}>${icon(s.icon)}${pick(s.title, this.lang)}</button>`)}
+                <nav class="toc pinned" aria-label=${this.t('contents')}>
+                    ${SECTIONS.map(s => html`<button class="chip ${this.spy.active === s.id ? 'on' : ''}" @click=${() => this.goto(s.id)}>${icon(s.icon)}${pick(s.title, this.lang)}</button>`)}
                 </nav>
                 <p class="diff">${icon('info')}<span>${this.txt(DISCLAIMER)}</span></p>
                 ${SECTIONS.map(s => html`

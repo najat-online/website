@@ -1,6 +1,6 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick, preferReel } from '../lib/i18n.js';
-import { base, icon, contentPicker, loadingView, errorView } from '../lib/ui.js';
+import { base, icon, contentPicker, loadingView, errorView, pinnedRow, SectionSpy } from '../lib/ui.js';
 import '../lib/reel.js';
 import '../lib/verse-modal.js';
 import { fetchJson } from '../lib/net.js';
@@ -112,10 +112,11 @@ export class HisnApp extends I18nElement {
         }
     };
 
-    static styles = [base, verseStyles, hadithStyles, css`
+    static styles = [base, pinnedRow, verseStyles, hadithStyles, css`
         :host { display: block; min-height: 100vh; --c: var(--app-color, var(--bb-primary)); }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 96px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         [id] { scroll-margin-top: calc(var(--bb-bar-h) + 14px); }
+        section[id^='t-'] { scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .center { display: flex; justify-content: center; }
         .center .seg { width: min(100%, 460px); }
         a.chip:hover { border-color: var(--c); }
@@ -178,6 +179,7 @@ export class HisnApp extends I18nElement {
 
     constructor() {
         super();
+        this.spy = new SectionSpy(this, "section[id^='t-']");
         this.duas = null;
         this.chapters = [];
         this.sharh = null;
@@ -442,8 +444,8 @@ export class HisnApp extends I18nElement {
             <label class="search">${icon('search')}
                 <input type="search" .value=${this.q} placeholder=${this.t('find')} aria-label=${this.t('find')} @input=${e => (this.q = e.target.value)}></label>
             ${q ? '' : html`
-                <nav class="chips" aria-label=${this.t('all')}>${THEMES.map(th => html`
-                    <a class="chip" href="#t-${th.id}" @click=${e => jump(e, `t-${th.id}`)}>${icon(th.icon)}${pick(th.name, this.lang)}</a>`)}</nav>
+                <nav class="chips pinned" aria-label=${this.t('all')}>${THEMES.map(th => html`
+                    <a class="chip ${this.spy.active === `t-${th.id}` ? 'on' : ''}" href="#t-${th.id}" @click=${e => jump(e, `t-${th.id}`)}>${icon(th.icon)}${pick(th.name, this.lang)}</a>`)}</nav>
                 <a class="intro card" href="?ch=0" @click=${e => { e.preventDefault(); this.go(0); }}>
                     <span class="icon bg" aria-hidden="true">auto_awesome</span>
                     <span class="badge">${icon('auto_awesome')}</span>

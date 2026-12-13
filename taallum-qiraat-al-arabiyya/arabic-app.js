@@ -1,6 +1,6 @@
 import { html, css } from '../lib/lit.js';
 import { I18nElement, pick } from '../lib/i18n.js';
-import { base, icon, jumpTo } from '../lib/ui.js';
+import { base, icon, jumpTo, pinnedRow, SectionSpy } from '../lib/ui.js';
 import { copyText, shareContent } from '../lib/share.js';
 import { store, saveProgress } from '../lib/store.js';
 import { t } from '../lib/guide.js';
@@ -138,12 +138,12 @@ const JOIN = [['ب س م', 'بسم'], ['ر ح م ن', 'رحمن'], ['د ر س', 
 
 export class ArabicApp extends I18nElement {
     static properties = { q: { state: true }, picked: { state: true }, score: { state: true } };
-    static styles = [base, css`
-        section.card { scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
+    static styles = [base, pinnedRow, css`
+        section.card { scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .tools { display: flex; justify-content: flex-end; gap: 2px; border-top: 1px solid var(--bb-border); padding-top: 4px; margin-top: 8px; }
         :host { display: block; min-height: 100vh; --c: #56708a; }
         main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 16px; }
-        section { scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
+        section { scroll-margin-top: calc(var(--bb-bar-h) + 62px); }
         .lead, .muted { color: var(--bb-muted); line-height: 1.8; }
         section { padding: 18px; display: grid; gap: 12px; }
         h2 { font-size: var(--bb-h2, 1.05rem); display: flex; align-items: center; gap: 8px; }
@@ -174,7 +174,7 @@ export class ArabicApp extends I18nElement {
         .opts button.ko { border-color: var(--bb-danger); background: color-mix(in srgb, var(--bb-danger) 18%, transparent); }
     `];
 
-    constructor() { super(); this.score = store.get('arabic.score', { ok: 0, all: 0 }); this.newQ(); }
+    constructor() { super(); this.spy = new SectionSpy(this, 'section.card'); this.score = store.get('arabic.score', { ok: 0, all: 0 }); this.newQ(); }
     connectedCallback() { super.connectedCallback(); loadSurahs().then(() => this.requestUpdate()); saveProgress('arabic', { ar: 'تعلّم قراءة العربية', en: 'Learn to read Arabic', fr: 'Apprendre à lire l’arabe' }); }
 
     newQ() {
@@ -213,9 +213,9 @@ export class ArabicApp extends I18nElement {
             <bb-app-bar app="arabic"></bb-app-bar>
             <main>
                 <p class="lead">${p(S.lead)}</p>
-                <nav class="toc">
+                <nav class="toc pinned">
                     ${[['letters', 'abc', S.letters], ['joining', 'link', S.joining], ['marks', 'edit_note', S.marks], ['quiz', 'quiz', S.quiz], ['words', 'translate', S.words]].map(([id, icn, title]) => html`
-                        <button class="chip" @click=${() => jumpTo(this.renderRoot, id)}>${icon(icn)}${p(title)}</button>`)}
+                        <button class="chip ${this.spy.active === id ? 'on' : ''}" @click=${() => jumpTo(this.renderRoot, id)}>${icon(icn)}${p(title)}</button>`)}
                 </nav>
                 <section class="card" id="letters">
                     <h2>${icon('abc')}${p(S.letters)}</h2>

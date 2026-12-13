@@ -86,7 +86,7 @@ export class PrayerApp extends I18nElement {
         en: {
             Fajr: 'Fajr', Sunrise: 'Sunrise', Dhuhr: 'Dhuhr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Isha',
             next: 'Next prayer', in: 'in', useLocation: 'Use my location', orCity: 'or search a city',
-            cityPlaceholder: 'City, country — e.g. Paris, France', find: 'Find',
+            cityPlaceholder: 'Your city, e.g. Paris', find: 'Find',
             intro: 'Prayer times are calculated on this device for your location. Your position never leaves it.',
             denied: 'Location access was refused. Search for your city instead.', notFound: 'City not found.',
             method: 'Calculation method', school: 'Asr time', shafi: 'Standard (Shafi‘i, Maliki, Hanbali)', hanafi: 'Hanafi',
@@ -95,7 +95,7 @@ export class PrayerApp extends I18nElement {
         ar: {
             Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء',
             next: 'الصلاة القادمة', in: 'بعد', useLocation: 'استخدم موقعي', orCity: 'أو ابحث عن مدينة',
-            cityPlaceholder: 'المدينة، الدولة — مثال: الجزائر', find: 'بحث',
+            cityPlaceholder: 'مدينتك، مثل: الجزائر', find: 'بحث',
             intro: 'تُحسب المواقيت على جهازك حسب موقعك، ولا يغادره موقعك أبداً.',
             denied: 'تم رفض الوصول إلى الموقع. ابحث عن مدينتك بدلاً من ذلك.', notFound: 'لم يتم العثور على المدينة.',
             method: 'طريقة الحساب', school: 'وقت العصر', shafi: 'الجمهور (شافعي، مالكي، حنبلي)', hanafi: 'حنفي',
@@ -104,7 +104,7 @@ export class PrayerApp extends I18nElement {
         fr: {
             Fajr: 'Fajr', Sunrise: 'Lever du soleil', Dhuhr: 'Dhohr', Asr: 'Asr', Maghrib: 'Maghrib', Isha: 'Icha',
             next: 'Prochaine prière', in: 'dans', useLocation: 'Utiliser ma position', orCity: 'ou chercher une ville',
-            cityPlaceholder: 'Ville, pays — ex. Lyon, France', find: 'Chercher',
+            cityPlaceholder: 'Votre ville, ex. Lyon', find: 'Chercher',
             intro: 'Les horaires sont calculés sur cet appareil pour votre position, qui ne le quitte jamais.',
             denied: "L'accès à la position a été refusé. Cherchez votre ville.", notFound: 'Ville introuvable.',
             method: 'Méthode de calcul', school: "Heure d'Asr", shafi: 'Standard (chaféite, malikite, hanbalite)', hanafi: 'Hanafite',
