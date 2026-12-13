@@ -58,6 +58,8 @@ export class AdhanNow extends I18nElement {
     };
 
     static styles = [base, kit, css`
+        :host { display: block; }
+        .board { display: grid; gap: 12px; }
         .live { padding: 18px; display: grid; gap: 10px; color: #fff; border-radius: var(--bb-radius);
             background: linear-gradient(135deg, var(--c, #2f6a8f), color-mix(in srgb, var(--c, #2f6a8f) 55%, #0b2a3a)); }
         .live small { opacity: .85; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; font-size: .75rem; }
@@ -65,14 +67,14 @@ export class AdhanNow extends I18nElement {
         .live p { margin: 0; line-height: 1.9; }
         .live .ref { opacity: .8; font-size: .82rem; }
         .live .cd { font-variant-numeric: tabular-nums; font-weight: 700; }
-        .set { display: grid; gap: 8px; margin-top: 12px; }
+        .set { display: grid; gap: 8px; }
         .set h4 { margin: 0; font-size: .9rem; color: var(--bb-muted); }
         .rows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
         .row { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border: 1px solid var(--bb-border); border-radius: 12px; background: var(--bb-elevated); }
         .row b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
         .row small { font-size: .75rem; color: var(--bb-muted); }
-        .row .pm { display: flex; gap: 2px; }
-        .row .pm button { min-width: 28px; min-height: 28px; border: 0; background: none; color: var(--bb-muted); font-size: 1.1rem; cursor: pointer; border-radius: 8px; }
+        .row .pm { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 2px; }
+        .row .pm button { min-height: 32px; padding: 0; border: 0; background: none; color: var(--bb-muted); font-size: 1.1rem; cursor: pointer; border-radius: 8px; }
         .row .pm button:hover { background: var(--bb-surface-2); color: var(--bb-text); }
         .note { color: var(--bb-muted); font-size: .85rem; line-height: 1.6; }
     `];
@@ -154,7 +156,7 @@ export class AdhanNow extends I18nElement {
     render() {
         const s = this.state();
         const ph = s.phase ? PHASES[s.phase] : null;
-        return html`<div class="card panel">
+        return html`<div class="board">
             ${ph ? html`<section class="live">
                 <small>${this.t('now')} · ${pick(s.name, this.lang)}</small>
                 <strong>${icon(ph.icon)}${pick(ph.title, this.lang)}</strong>

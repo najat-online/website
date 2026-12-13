@@ -22,7 +22,7 @@ export class NowBoard extends I18nElement {
         en: { on: 'On now', today: 'Today, hour by hour', week: 'In the week', year: 'In the year', live: 'Now', in: 'in {t}', left: '{t} left', tomorrow: 'Tomorrow, {t}', laterToday: 'Later today', tomorrowH: 'Tomorrow', next: 'Next: {l}', and: ' ',
             hrs: { one: '1 h', other: '{n} h' }, mins: { one: '1 min', other: '{n} min' }, soon: 'less than a minute', none: 'Nothing else right now.',
             estimated: 'Usual hours: set your city in Prayer times for exact ones.', times: 'Prayer times', timeline: 'The year’s timeline' },
-        ar: { on: 'الآن', today: 'اليوم ساعة بساعة', week: 'في الأسبوع', year: 'في السنة', live: 'الآن', in: 'بعد {t}', left: 'بقي {t}', tomorrow: 'غدًا، {t}', laterToday: 'بقية اليوم', tomorrowH: 'غدًا', next: 'التالي: {l}', and: ' و',
+        ar: { on: 'في هذه اللحظة', today: 'اليوم ساعة بساعة', week: 'في الأسبوع', year: 'في السنة', live: 'الآن', in: 'بعد {t}', left: 'بقي {t}', tomorrow: 'غدًا، {t}', laterToday: 'بقية اليوم', tomorrowH: 'غدًا', next: 'التالي: {l}', and: ' و',
             hrs: { one: 'ساعة', two: 'ساعتين', few: '{n} ساعات', many: '{n} ساعة' }, mins: { one: 'دقيقة', two: 'دقيقتين', few: '{n} دقائق', many: '{n} دقيقة' }, soon: 'أقل من دقيقة', none: 'لا شيء آخر الآن.',
             estimated: 'أوقات تقريبية: اختر مدينتك في مواقيت الصلاة لتدقيقها.', times: 'مواقيت الصلاة', timeline: 'الخط الزمني للسنة' },
         fr: { on: 'En ce moment', today: 'Aujourd’hui, heure par heure', week: 'Dans la semaine', year: 'Dans l’année', live: 'Maintenant', in: 'dans {t}', left: 'encore {t}', tomorrow: 'Demain, {t}', laterToday: 'Plus tard aujourd’hui', tomorrowH: 'Demain', next: 'Ensuite : {l}', and: ' ',
@@ -39,14 +39,17 @@ export class NowBoard extends I18nElement {
         .on .icon { color: var(--c); }
         .on b { font-weight: 600; line-height: 1.5; }
         .rows { display: grid; gap: 4px; }
-        .row { display: grid; grid-template-columns: 7.4em 26px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px;
+        :host { display: block; }
+        .board { display: grid; gap: 18px; }
+        .row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 12px; border-radius: 12px;
             text-decoration: none; color: inherit; opacity: .5; filter: grayscale(1); transition: opacity .2s; }
         .row:hover { opacity: .8; }
         .row.live { opacity: 1; filter: none; background: color-mix(in srgb, var(--c) 12%, var(--bb-surface)); }
-        .row .t { font-variant-numeric: tabular-nums; font-size: .82rem; color: var(--bb-muted); white-space: nowrap; }
+        .row .lbl { display: grid; gap: 1px; min-width: 0; }
+        .row .t { font-variant-numeric: tabular-nums; font-size: .76rem; color: var(--bb-muted); white-space: nowrap; }
         .row .icon { color: var(--c); }
         .row b { font-weight: 500; line-height: 1.5; }
-        .row small { font-size: .78rem; color: var(--bb-muted); white-space: nowrap; }
+        .row small { font-size: .78rem; color: var(--bb-muted); text-align: end; max-width: 8.5em; line-height: 1.35; }
         .row.live small { color: var(--c); font-weight: 700; }
         .row.live { position: relative; overflow: hidden; }
         .row.live::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 1%); background: var(--c); }
@@ -56,10 +59,10 @@ export class NowBoard extends I18nElement {
         .nextup { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--bb-radius); text-decoration: none; color: inherit;
             border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); }
         .nextup .icon { color: var(--c); }
-        .nextup span { flex: 1; line-height: 1.5; }
+        .nextup > span { flex: 1; display: grid; gap: 2px; line-height: 1.5; min-width: 0; }
         .nextup b.cd { font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; }
         .row.wide { grid-template-columns: 26px minmax(0, 1fr); }
-        .row.wide small { white-space: normal; display: block; }
+        .row.wide small { display: block; text-align: start; max-width: none; }
         .links { display: flex; gap: 8px; flex-wrap: wrap; }
     `];
 
@@ -131,12 +134,11 @@ export class NowBoard extends I18nElement {
         const today = upcoming.filter(x => hour + x.until < 24), tomorrow = upcoming.filter(x => hour + x.until >= 24);
         const row = x => html`<a class="row ${x.until === 0 ? 'live' : ''} ${x === next ? 'next' : ''}" href=${x.path || x.app.path}
             style="--c:${x.app.color}${x.until === 0 ? `;--p:${Math.round(100 - (left(x.w) / len(x.w)) * 100)}` : ''}">
-            <span class="t">${this.clock(x.w[0])} – ${this.clock(x.w[1])}</span>${icon(x.icon || x.app.icon)}
-            <b>${pick(x.label, this.lang)}</b><small>${x.until === 0 ? this.t('left', { t: this.dur(left(x.w)) }) : this.wait(x, hour)}</small></a>`;
+            ${icon(x.icon || x.app.icon)}<span class="lbl"><span class="t">${this.clock(x.w[0])} – ${this.clock(x.w[1])}</span><b>${pick(x.label, this.lang)}</b></span><small>${x.until === 0 ? this.t('left', { t: this.dur(left(x.w)) }) : this.wait(x, hour)}</small></a>`;
         const wide = x => html`<a class="row wide ${x.active ? 'live' : ''}" href=${x.path || x.app.path} style="--c:${x.app.color}">
             ${icon(x.icon || x.app.icon)}<span><b>${pick(x.label, this.lang)}</b><small>${x.active ? this.t('live') : pick(x.when, this.lang)}</small></span></a>`;
 
-        return html`<div class="card panel">
+        return html`<div class="board">
             <section>
                 <h3>${icon('radio_button_checked')}${this.t('on')}</h3>
                 <bb-salat-now></bb-salat-now>
@@ -146,7 +148,7 @@ export class NowBoard extends I18nElement {
             <section>
                 <h3>${icon('schedule')}${this.t('today')}</h3>
                 ${next ? html`<a class="nextup" href=${next.path || next.app.path} style="--c:${next.app.color}">${icon(next.icon || next.app.icon)}
-                    <span>${this.t('next', { l: pick(next.label, this.lang) })}</span><b class="cd">${this.wait(next, hour)}</b></a>` : ''}
+                    <span><span>${this.t('next', { l: pick(next.label, this.lang) })}</span><b class="cd">${this.wait(next, hour)}</b></span></a>` : ''}
                 <div class="rows">${dayRows.filter(x => x.until === 0).map(row)}</div>
                 ${today.length ? html`<h4>${this.t('laterToday')}</h4><div class="rows">${today.map(row)}</div>` : ''}
                 ${tomorrow.length ? html`<h4>${this.t('tomorrowH')}</h4><div class="rows">${tomorrow.map(row)}</div>` : ''}
