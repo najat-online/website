@@ -9,18 +9,23 @@ import '../lib/salat-now-card.js';
 
 // <now-board>: every moment of «Now» (lib/now.js, lib/salat-now.js) at once. What is on now in colour at the top;
 // then the day hour by hour from this minute on (the prayer of each hour and the daily moments, the ones on now
-// highlighted, the others greyed with when they open), the week, and the year. Redrawn every minute.
+// highlighted with the time left and a bar of how far along, the next one marked, the others greyed with when they
+// open, later today or tomorrow), the week, and the year. Durations are written in words («بعد ساعتين و١٠ دقائق»).
+// Redrawn every minute.
 const fix = x => ((x % 24) + 24) % 24;
 
 export class NowBoard extends I18nElement {
     static properties = { now: { state: true } };
 
     static strings = {
-        en: { on: 'On now', today: 'Today, hour by hour', week: 'In the week', year: 'In the year', live: 'Now', in: 'in {t}', none: 'Nothing else right now.',
+        en: { on: 'On now', today: 'Today, hour by hour', week: 'In the week', year: 'In the year', live: 'Now', in: 'in {t}', left: '{t} left', tomorrow: 'Tomorrow, {t}', laterToday: 'Later today', tomorrowH: 'Tomorrow', next: 'Next: {l}', and: ' ',
+            hrs: { one: '1 h', other: '{n} h' }, mins: { one: '1 min', other: '{n} min' }, soon: 'less than a minute', none: 'Nothing else right now.',
             estimated: 'Usual hours: set your city in Prayer times for exact ones.', times: 'Prayer times', timeline: 'The year’s timeline' },
-        ar: { on: 'الآن', today: 'اليوم ساعة بساعة', week: 'في الأسبوع', year: 'في السنة', live: 'الآن', in: 'بعد {t}', none: 'لا شيء آخر الآن.',
+        ar: { on: 'الآن', today: 'اليوم ساعة بساعة', week: 'في الأسبوع', year: 'في السنة', live: 'الآن', in: 'بعد {t}', left: 'بقي {t}', tomorrow: 'غدًا، {t}', laterToday: 'بقية اليوم', tomorrowH: 'غدًا', next: 'التالي: {l}', and: ' و',
+            hrs: { one: 'ساعة', two: 'ساعتين', few: '{n} ساعات', many: '{n} ساعة' }, mins: { one: 'دقيقة', two: 'دقيقتين', few: '{n} دقائق', many: '{n} دقيقة' }, soon: 'أقل من دقيقة', none: 'لا شيء آخر الآن.',
             estimated: 'أوقات تقريبية: اختر مدينتك في مواقيت الصلاة لتدقيقها.', times: 'مواقيت الصلاة', timeline: 'الخط الزمني للسنة' },
-        fr: { on: 'En ce moment', today: 'Aujourd’hui, heure par heure', week: 'Dans la semaine', year: 'Dans l’année', live: 'Maintenant', in: 'dans {t}', none: 'Rien d’autre en ce moment.',
+        fr: { on: 'En ce moment', today: 'Aujourd’hui, heure par heure', week: 'Dans la semaine', year: 'Dans l’année', live: 'Maintenant', in: 'dans {t}', left: 'encore {t}', tomorrow: 'Demain, {t}', laterToday: 'Plus tard aujourd’hui', tomorrowH: 'Demain', next: 'Ensuite : {l}', and: ' ',
+            hrs: { one: '1 h', other: '{n} h' }, mins: { one: '1 min', other: '{n} min' }, soon: 'moins d’une minute', none: 'Rien d’autre en ce moment.',
             estimated: 'Heures habituelles : choisissez votre ville dans Horaires de prière pour des heures exactes.', times: 'Horaires de prière', timeline: 'La frise de l’année' }
     };
 
@@ -42,6 +47,16 @@ export class NowBoard extends I18nElement {
         .row b { font-weight: 500; line-height: 1.5; }
         .row small { font-size: .78rem; color: var(--bb-muted); white-space: nowrap; }
         .row.live small { color: var(--c); font-weight: 700; }
+        .row.live { position: relative; overflow: hidden; }
+        .row.live::after { content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: calc(var(--p, 0) * 1%); background: var(--c); }
+        .row.next { opacity: .85; filter: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+        .row.next small { color: var(--c); font-weight: 600; }
+        h4 { margin: 6px 2px 0; font-size: .82rem; font-weight: 600; color: var(--bb-muted); }
+        .nextup { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--bb-radius); text-decoration: none; color: inherit;
+            border: 1px dashed color-mix(in srgb, var(--c) 55%, transparent); }
+        .nextup .icon { color: var(--c); }
+        .nextup span { flex: 1; line-height: 1.5; }
+        .nextup b.cd { font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; }
         .row.wide { grid-template-columns: 26px minmax(0, 1fr); }
         .row.wide small { white-space: normal; display: block; }
         .links { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -70,9 +85,17 @@ export class NowBoard extends I18nElement {
         return new Intl.DateTimeFormat(this.locale('gregory'), { hour: 'numeric', minute: '2-digit' }).format(d);
     }
 
-    wait(hours) {
+    /** A duration in words: «ساعتين و١٠ دقائق», «2 h 10 min». */
+    dur(hours) {
         const m = Math.round(hours * 60);
-        return this.t('in', { t: this.digitsIn(m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`) });
+        if (m < 1) return this.t('soon');
+        const h = Math.floor(m / 60), mm = m % 60;
+        return [h ? this.tn('hrs', h) : '', mm ? this.tn('mins', mm) : ''].filter(Boolean).join(this.t('and'));
+    }
+
+    /** When a greyed row opens: «in 2 h 10 min», or «Tomorrow, 4:51» once it is past midnight. */
+    wait(x, hour) {
+        return hour + x.until >= 24 ? this.t('tomorrow', { t: this.clock(x.w[0]) }) : this.t('in', { t: this.dur(x.until) });
     }
 
     render() {
@@ -97,9 +120,16 @@ export class NowBoard extends I18nElement {
         // A salat key whose window is empty tonight (a short night) never opens: leave it out.
         const dayRows = day.filter(x => fix(x.w[1]) !== fix(x.w[0]));
 
-        const row = x => html`<a class="row ${x.until === 0 ? 'live' : ''}" href=${x.path || x.app.path} style="--c:${x.app.color}">
+        // On now: how long is left, and how far along (the bar under the row). The first one to come is marked «next».
+        const len = w => fix(w[1] - w[0]) || 24;
+        const left = w => fix(w[1] - hour);
+        const upcoming = dayRows.filter(x => x.until > 0);
+        const next = upcoming[0];
+        const today = upcoming.filter(x => hour + x.until < 24), tomorrow = upcoming.filter(x => hour + x.until >= 24);
+        const row = x => html`<a class="row ${x.until === 0 ? 'live' : ''} ${x === next ? 'next' : ''}" href=${x.path || x.app.path}
+            style="--c:${x.app.color}${x.until === 0 ? `;--p:${Math.round(100 - (left(x.w) / len(x.w)) * 100)}` : ''}">
             <span class="t">${this.clock(x.w[0])} – ${this.clock(x.w[1])}</span>${icon(x.app.icon)}
-            <b>${pick(x.label, this.lang)}</b><small>${x.until === 0 ? this.t('live') : this.wait(x.until)}</small></a>`;
+            <b>${pick(x.label, this.lang)}</b><small>${x.until === 0 ? this.t('left', { t: this.dur(left(x.w)) }) : this.wait(x, hour)}</small></a>`;
         const wide = x => html`<a class="row wide ${x.active ? 'live' : ''}" href=${x.path || x.app.path} style="--c:${x.app.color}">
             ${icon(x.app.icon)}<span><b>${pick(x.label, this.lang)}</b><small>${x.active ? this.t('live') : pick(x.when, this.lang)}</small></span></a>`;
 
@@ -112,7 +142,11 @@ export class NowBoard extends I18nElement {
             </section>
             <section>
                 <h3>${icon('schedule')}${this.t('today')}</h3>
-                <div class="rows">${dayRows.map(row)}</div>
+                ${next ? html`<a class="nextup" href=${next.path || next.app.path} style="--c:${next.app.color}">${icon(next.app.icon)}
+                    <span>${this.t('next', { l: pick(next.label, this.lang) })}</span><b class="cd">${this.wait(next, hour)}</b></a>` : ''}
+                <div class="rows">${dayRows.filter(x => x.until === 0).map(row)}</div>
+                ${today.length ? html`<h4>${this.t('laterToday')}</h4><div class="rows">${today.map(row)}</div>` : ''}
+                ${tomorrow.length ? html`<h4>${this.t('tomorrowH')}</h4><div class="rows">${tomorrow.map(row)}</div>` : ''}
                 ${p.known ? '' : html`<p class="note">${this.t('estimated')} <a href="/mawaqit-as-salat/">${this.t('times')}</a></p>`}
             </section>
             <section>
