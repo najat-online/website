@@ -4,6 +4,7 @@ import { base, icon, jumpTo, loadingView, errorView } from '../lib/ui.js';
 import { coverControls } from '../lib/cover.js';
 import '../lib/reel.js';
 import { fetchJson } from '../lib/net.js';
+import { ALIAS } from '../lib/hadith-modal.js';
 import { setQuery, getQuery, saveProgress } from '../lib/store.js';
 import { GROUPS, META, FAQ } from './hadith-meta.js';
 
@@ -219,7 +220,8 @@ export class HadithApp extends I18nElement {
             });
         this.items = this.raw;
         if (this.h) {
-            const k = this.items.findIndex(x => Math.floor(Number(c.arabic ? x.a : x.n)) === this.h);
+            const alias = ALIAS[`${c.id}:${this.h}`];
+            const k = this.items.findIndex(x => alias ? x.n === alias : Math.floor(Number(c.arabic ? x.a : x.n)) === this.h);
             if (k >= 0) this.index = k;
             this.h = 0;
         }
