@@ -63,4 +63,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('idda', DOC, { ar: 'حاسبة العدة', en: 'ʿIdda calculator', fr: 'Calculateur de ʿidda' }, { saveProgress });
+makeGuideApp('idda', DOC, { ar: 'حاسبة العدة: الوفاة والطلاق والحامل', en: 'ʿIdda calculator: death, divorce, pregnancy', fr: 'Calculateur de ʿidda : décès, divorce, grossesse' }, { saveProgress });

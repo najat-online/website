@@ -46,7 +46,7 @@ const DOC = {
                     C('pets', '7:175–176', 'The panting dog', 'الكلب يلهث', 'Le chien haletant', 'A man given signs who clung to the earth and followed his desire: pants whether you chase him or leave him.', 'رجل آتاه الله آياته فانسلخ منها وأخلد إلى الأرض واتبع هواه: يلهث إن حملت عليه أو تركته.', 'Un homme qui reçut des signes, s’attacha à la terre et suivit son désir : il halète qu’on le chasse ou qu’on le laisse.')
                 ] },
                 { links: [
-                    { href: '/ar-rijal-fil-quran/', icon: 'man', label: t('Men in the Quran', 'رجال في القرآن', 'Les hommes dans le Coran') },
+                    { href: '/ar-rijal-fil-quran/', icon: 'man', label: t('Men in the Quran', 'الرجال في القرآن', 'Les hommes dans le Coran') },
                     { href: '/qisas-al-quran/', icon: 'auto_stories', label: t('Stories of the Quran', 'قصص القرآن', 'Les récits du Coran') }
                 ] }
             ]

@@ -110,4 +110,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('rijal', DOC, { ar: 'رجال في القرآن', en: 'Men in the Quran', fr: 'Des hommes dans le Coran' }, { saveProgress });
+makeGuideApp('rijal', DOC, { ar: 'الرجال في القرآن', en: 'Men in the Quran', fr: 'Des hommes dans le Coran' }, { saveProgress });

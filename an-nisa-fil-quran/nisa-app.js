@@ -45,7 +45,7 @@ const DOC = {
                 { p: t('And the Prophet ﷺ: “Take care of women with good” (Bukhari 5186, Muslim 1468); asked who most deserves good company, he said three times “your mother”, then “your father” (Bukhari 5971); and “women are the twin halves of men” (Abu Dawud 236, al-Tirmidhi 113).',
                     'وقال النبي ﷺ: «استوصوا بالنساء خيراً» (البخاري ٥١٨٦، مسلم ١٤٦٨)، وسُئل من أحق الناس بحسن الصحبة فقال: «أمك» ثلاثاً ثم «أبوك» (البخاري ٥٩٧١)، و«إنما النساء شقائق الرجال» (أبو داود ٢٣٦، الترمذي ١١٣).',
                     'Et le Prophète ﷺ : « Prenez soin des femmes avec bonté » (Boukhari 5186, Mouslim 1468) ; interrogé sur qui mérite le plus la bonne compagnie, il dit trois fois « ta mère », puis « ton père » (Boukhari 5971) ; et « les femmes sont les sœurs jumelles des hommes » (Abou Daoud 236, at-Tirmidhi 113).') },
-                { links: [{ href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') }, { href: '/ar-rijal-fil-quran/', icon: 'male', label: t('Men in the Quran', 'رجال في القرآن', 'Des hommes dans le Coran') }] }
+                { links: [{ href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') }, { href: '/ar-rijal-fil-quran/', icon: 'male', label: t('Men in the Quran', 'الرجال في القرآن', 'Des hommes dans le Coran') }] }
             ]
         },
         {
