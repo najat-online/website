@@ -139,7 +139,7 @@ export class HijabApp extends I18nElement {
     static styles = [base, coverControls, verseStyles, css`
         :host { display: block; min-height: 100vh; --cloth: #23232b; --face: #f4efe6; --mark: #c8962e; }
         :host-context([data-theme="dark"]) { --cloth: #d9d4e4; --face: #2a2a33; }
-        main { max-width: var(--bb-max); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+        main { max-width: var(--bb-max); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
         section { display: grid; gap: 14px; }
         h2 { margin: 0; font-size: var(--bb-h2, 1.05rem); display: flex; align-items: center; gap: 10px; }
         h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--bb-primary-soft); color: var(--bb-primary); font-size: .85rem; }

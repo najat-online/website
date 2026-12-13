@@ -46,7 +46,7 @@ export class HajjApp extends I18nElement {
 
     static styles = [base, hadithStyles, css`
         :host { display: block; min-height: 100vh; --c: #a83e5e; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .tabs { display: flex; justify-content: center; }
         .tabs .seg { width: min(100%, 680px); }
         .tabs .seg button { flex: 1; justify-content: center; }

@@ -155,7 +155,7 @@ export class AngerApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #968739; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .seg { width: 100%; }
         .seg button { flex: 1; padding-inline: 6px; }
         .sos { border: 0; cursor: pointer; padding: 22px 18px; border-radius: var(--bb-radius); color: #fff; font: inherit; text-align: center; display: grid; gap: 6px; justify-items: center;

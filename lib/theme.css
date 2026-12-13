@@ -43,8 +43,10 @@
   --bb-h1: clamp(1.6rem, 1.2rem + 1.8vw, 2.2rem);   /* the big title of a hero */
   --bb-h1-sm: clamp(1.3rem, 1.1rem + 1vw, 1.7rem);  /* the title of a page head (a surah, a chapter, a step) */
   --bb-h2: 1.05rem;
-  --bb-btn-sm: 38px;   /* a compact button in a row of tools */   /* section headings in every app */
+  --bb-btn-sm: 38px;   /* a compact button in a row of tools */
   --bb-page: 760px;   /* the width of a reading page (guides, calculators, lists) */
+  --bb-page-wide: 900px;   /* a reader with long texts side by side (hadith, tafsir, the Quran) */
+  --bb-page-end: 72px;   /* the space under the last card of a page */
   --bb-ease: cubic-bezier(.2, .7, .2, 1);
 
   color-scheme: light;

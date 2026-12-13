@@ -66,7 +66,7 @@ export class EncyclopediaApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #813ea8; }
-        main { max-width: 900px; margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .intro { color: var(--bb-muted); text-align: center; line-height: 1.7; padding-top: 4px; }
         h2 { font-size: var(--bb-h2, 1.05rem); display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 8px; }
         h2 small { color: var(--bb-muted); font-weight: 500; }

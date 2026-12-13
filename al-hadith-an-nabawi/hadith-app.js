@@ -60,7 +60,7 @@ export class HadithApp extends I18nElement {
 
     static styles = [base, coverControls, css`
         :host { display: block; min-height: 100vh; --c: #763ea8; }
-        main { max-width: 900px; margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+        main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
         h2 { font-size: var(--bb-h2, 1.05rem); margin-bottom: 12px; }
         .head { display: grid; gap: 6px; text-align: center; }
         .head h1 { font-size: var(--bb-h1-sm, 1.5rem); }

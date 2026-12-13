@@ -63,7 +63,7 @@ export class DuakidsApp extends I18nElement {
 
     static styles = [base, deckStyles, hadithStyles, css`
         :host { display: block; min-height: 100vh; }
-        main { max-width: 560px; margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: 560px; margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; }
         /* a 12px dot in a 32px target, easy to tap on a phone */
         .dots button { width: 32px; height: 32px; border-radius: 50%; border: 10px solid transparent; padding: 0; background: var(--bb-border); background-clip: padding-box; cursor: pointer; }

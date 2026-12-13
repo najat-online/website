@@ -83,7 +83,7 @@ export class SalliApp extends I18nElement {
 
     static styles = [base, coverControls, css`
         :host { display: block; min-height: 100vh; --c: #2f7a5f; }
-        main { max-width: 560px; margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+        main { max-width: 560px; margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: flex; flex-direction: column; align-items: center; gap: 18px; }
         bb-cover { align-self: stretch; }
         .chips { display: flex; gap: 8px; overflow-x: auto; width: 100%; padding-bottom: 2px; }
         .goals { display: flex; gap: 8px; align-items: center; }

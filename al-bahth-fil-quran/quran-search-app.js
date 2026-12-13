@@ -50,7 +50,7 @@ export class QuranSearchApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #367391; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .hint { color: var(--bb-muted); text-align: center; line-height: 1.7; }
         .langs { display: flex; align-items: center; gap: 10px; justify-content: center; color: var(--bb-muted); font-size: .9rem; }
         .count { color: var(--bb-muted); font-size: .9rem; }

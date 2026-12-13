@@ -154,7 +154,7 @@ export class SleepApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #8a6a3a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .seg { width: 100%; }
         .seg button { flex: 1; }
         .night { padding: 16px; display: grid; gap: 10px; background: linear-gradient(160deg, #1d2440, #3a3156); color: #f3eedf; border: 0; }

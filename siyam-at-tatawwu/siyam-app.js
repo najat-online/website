@@ -93,7 +93,7 @@ export class SiyamApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #91367f; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         h2 { font-size: var(--bb-h2, 1.05rem); margin-top: 6px; }
         .today { padding: 18px; display: grid; gap: 8px; border-inline-start: 5px solid var(--k, var(--bb-border)); position: relative; }
         .today .share { position: absolute; top: 8px; inset-inline-end: 8px; }

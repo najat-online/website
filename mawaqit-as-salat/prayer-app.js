@@ -115,7 +115,7 @@ export class PrayerApp extends I18nElement {
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #36917a; }
         .info { max-width: 720px; margin: 0 auto; padding: 0 var(--bb-gutter) 48px; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 
         .hero {
             border-radius: var(--bb-radius-lg);

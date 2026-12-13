@@ -228,7 +228,7 @@ export class NasabApp extends I18nElement {
     static styles = [base, coverControls, css`
         :host { display: block; min-height: 100vh; --nasab: #8a3e9e; --gold: #b8862a; }
         :host-context([data-theme="dark"]) { --nasab: #d59be6; --gold: #e2b65c; }
-        main { max-width: var(--bb-max); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        main { max-width: var(--bb-max); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
         .views .seg { width: min(100%, 420px); }
         .lead { color: var(--bb-muted); line-height: 1.8; margin: 0; }
         .hadith { font-family: var(--bb-font-ar); line-height: 2; padding: 14px 16px; border-inline-start: 3px solid var(--gold); margin: 0; }
@@ -243,7 +243,7 @@ export class NasabApp extends I18nElement {
         .join { width: 2px; height: 14px; background: color-mix(in srgb, var(--nasab) 45%, transparent); margin: -14px 0; }
         .group { width: 100%; max-width: 720px; padding: 14px; display: grid; gap: 12px; border-style: dashed; border-color: color-mix(in srgb, var(--nasab) 45%, var(--bb-border)); }
         .group header { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-        .group h2 { margin: 0; font-size: 1.05rem; color: var(--nasab); font-family: var(--bb-font-ar); }
+        .group h2 { margin: 0; font-size: var(--bb-h2); color: var(--nasab); font-family: var(--bb-font-ar); }
         .group h2 small { font-family: var(--bb-font); font-weight: 500; color: var(--bb-muted); font-size: .8rem; margin-inline-start: 6px; }
         .names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         @media (min-width: 640px) { .names { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -261,7 +261,7 @@ export class NasabApp extends I18nElement {
         details ul { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; line-height: 1.7; }
 
         .chainbox { padding: 16px; display: grid; gap: 10px; }
-        .chainbox h2, .method h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+        .chainbox h2, .method h2 { margin: 0; font-size: var(--bb-h2); display: flex; align-items: center; gap: 8px; }
         .chainbox p { margin: 0; font-family: var(--bb-font-ar); font-size: 1.2rem; line-height: 2.2; }
         .chainbox small, .method small { color: var(--bb-muted); }
         .chainbox .row { display: flex; gap: 6px; }

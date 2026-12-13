@@ -95,7 +95,7 @@ export class TasbihApp extends I18nElement {
         main {
             max-width: 560px;
             margin: 0 auto;
-            padding: 18px var(--bb-gutter) 72px;
+            padding: 18px var(--bb-gutter) var(--bb-page-end);
             display: flex;
             flex-direction: column;
             align-items: center;

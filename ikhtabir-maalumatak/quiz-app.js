@@ -71,7 +71,7 @@ export class QuizApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: var(--bb-danger); }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 56px; display: grid; gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 14px; }
         .sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
         .sections button { display: flex; gap: 12px; align-items: center; padding: 16px; text-align: start; color: inherit; }
         .sections button:hover { border-color: var(--c); }

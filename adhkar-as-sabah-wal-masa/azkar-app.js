@@ -57,7 +57,7 @@ export class AzkarApp extends I18nElement {
         main {
             max-width: var(--bb-page, 760px);
             margin: 0 auto;
-            padding: 18px var(--bb-gutter) 64px;
+            padding: 18px var(--bb-gutter) var(--bb-page-end);
             display: flex;
             flex-direction: column;
             gap: 16px;

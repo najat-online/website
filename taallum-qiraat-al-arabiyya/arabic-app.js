@@ -141,7 +141,7 @@ export class ArabicApp extends I18nElement {
         section.card { scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
         .tools { display: flex; justify-content: flex-end; gap: 2px; border-top: 1px solid var(--bb-border); padding-top: 4px; margin-top: 8px; }
         :host { display: block; min-height: 100vh; --c: #56708a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 16px; }
         section { scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
         .lead, .muted { color: var(--bb-muted); line-height: 1.8; }
         section { padding: 18px; display: grid; gap: 12px; }

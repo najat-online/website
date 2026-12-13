@@ -23,7 +23,7 @@ export class TermsApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #4d6680; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .letters { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; position: sticky; top: calc(var(--bb-bar-h) + 4px); z-index: 2;
             padding: 6px; border-radius: var(--bb-radius); background: color-mix(in srgb, var(--bb-bg) 88%, transparent); backdrop-filter: blur(8px); }
         .letters button { min-width: 36px; height: 36px; border-radius: var(--bb-radius-sm); font-weight: 700; font-size: .85rem; color: var(--ct); }

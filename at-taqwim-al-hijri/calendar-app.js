@@ -117,7 +117,7 @@ export class CalendarApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #9d813a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
         .hero {
             border-radius: var(--bb-radius-lg);
             padding: 22px;

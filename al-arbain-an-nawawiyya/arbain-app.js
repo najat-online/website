@@ -38,7 +38,7 @@ export class ArbainApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #5f7a3a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .card { padding: 14px 16px; display: grid; gap: 10px; }
         .head { display: grid; gap: 8px; }
         .head b { font-size: 1.6rem; color: var(--c); }

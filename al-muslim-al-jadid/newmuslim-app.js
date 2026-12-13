@@ -192,7 +192,7 @@ export class NewmuslimApp extends I18nElement {
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #365191;
             background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .hero { text-align: center; display: grid; gap: 8px; padding-top: 10px; }
         .hero h1 { font-size: var(--bb-h1, 1.9rem); }
         .hero p { color: var(--bb-muted); line-height: 1.7; }

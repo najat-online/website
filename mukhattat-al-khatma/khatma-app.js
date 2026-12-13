@@ -302,7 +302,7 @@ export class KhatmaApp extends I18nElement {
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: var(--bb-success); }
         .info { max-width: 720px; margin: 0 auto; padding: 0 var(--bb-gutter) 48px; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .note { color: var(--bb-muted); text-align: center; line-height: 1.7; }
         .note { font-size: .85rem; }
         h2 { font-size: var(--bb-h2, 1.05rem); }

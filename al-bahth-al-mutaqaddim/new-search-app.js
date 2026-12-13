@@ -77,7 +77,7 @@ export class NewSearchApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #2f6a86; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .intro { color: var(--bb-muted); line-height: 1.7; margin: 0; }
         form { display: grid; gap: 12px; }
         .bar { display: flex; gap: 8px; }

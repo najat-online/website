@@ -59,7 +59,7 @@ export class EidApp extends I18nElement {
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #913660;
             background: radial-gradient(120% 50% at 50% 0%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .now { display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: var(--bb-radius); color: #fff;
             background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, var(--bb-accent))); }
         .now b { display: block; }

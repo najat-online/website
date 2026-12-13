@@ -88,7 +88,7 @@ export class SuggestApp extends I18nElement {
 
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #8a5a2f; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; touch-action: pan-y; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; touch-action: pan-y; }
         .seg { justify-self: center; }
         .nav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; }
         .nav .title { text-align: center; display: grid; gap: 2px; }
@@ -105,7 +105,7 @@ export class SuggestApp extends I18nElement {
         @keyframes in-prev { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * -28px)); } }
         @media (prefers-reduced-motion: reduce) { .pane.next, .pane.prev { animation: none; } }
         .card { padding: 14px 16px; display: grid; gap: 8px; }
-        .card h2 { font-size: 1rem; margin: 0; display: flex; gap: 8px; align-items: center; }
+        .card h2 { font-size: var(--bb-h2); margin: 0; display: flex; gap: 8px; align-items: center; }
         .card p { margin: 0; line-height: 1.8; }
         .event { display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--bb-border); }
         .event:first-of-type { border-top: 0; }

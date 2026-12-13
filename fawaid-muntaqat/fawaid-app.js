@@ -59,7 +59,7 @@ export class FawaidApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; }
-        main { max-width: 900px; margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; gap: 18px; }
+        main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 18px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
         .book {
             display: flex;

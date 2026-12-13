@@ -24,7 +24,7 @@ export class KidscardsApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; }
-        main { max-width: 640px; margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        main { max-width: 640px; margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
         .lead { margin-bottom: 4px; }
         .deck { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 14px 16px;
             color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }

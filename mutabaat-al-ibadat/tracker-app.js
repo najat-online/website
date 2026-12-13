@@ -55,7 +55,7 @@ export class TrackerApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #37956e; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .days { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .days .label { text-align: center; display: flex; flex-direction: column; line-height: 1.3; }
         .days .label small { color: var(--bb-muted); }

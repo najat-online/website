@@ -43,7 +43,7 @@ export class HurufApp extends I18nElement {
 
     static styles = [base, kit, css`
         :host { display: block; min-height: 100vh; --c: #d0702a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 14px; }
         .ar { font-family: var(--bb-font-quran, inherit); direction: rtl; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; direction: rtl; }
         .grid button { aspect-ratio: 1; border-radius: 16px; border: 2px solid transparent; background: var(--bb-surface); font-size: 2rem; cursor: pointer; color: inherit; display: grid; place-items: center; }

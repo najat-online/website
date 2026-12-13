@@ -124,7 +124,7 @@ export class QuranApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --ar-size: 1.9rem; --tr-size: 1.05rem; }
-        main { max-width: 900px; margin: 0 auto; padding: 18px var(--bb-gutter) 72px; }
+        main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); }
 
         /* ---------- index ---------- */
         .intro { text-align: center; padding: 18px 0 22px; display: grid; gap: 8px; }

@@ -60,7 +60,7 @@ export class TafsirApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #3e65a8; }
-        main { max-width: 820px; margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page-wide); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         main.index { max-width: 900px; padding-top: 18px; }
         .head { text-align: center; padding: 18px 0 8px; display: grid; gap: 8px; }
         .head .quran { font-size: 2.6rem; color: var(--ct); line-height: 1.6; }

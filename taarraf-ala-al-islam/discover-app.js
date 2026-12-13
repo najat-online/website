@@ -41,7 +41,7 @@ export class DiscoverApp extends I18nElement {
     static styles = [base, verseStyles, css`
         :host { display: block; min-height: 100vh; --c: #3e6fa8;
             background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%); }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 
         .hero { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 28px 8px 8px; }
         .hero .mark { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: #fff;

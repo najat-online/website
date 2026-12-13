@@ -61,7 +61,7 @@ export class SuhurApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: var(--app-color, #6a3d8f); }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 72px; display: grid; gap: 16px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; gap: 16px; }
         .clocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
         .clock { padding: 18px; display: grid; gap: 6px; justify-items: start; }
         .clock .icon { color: var(--ct); font-size: 28px; }

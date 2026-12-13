@@ -56,7 +56,7 @@ export class FitraApp extends I18nElement {
 
     static styles = [base, css`
         :host { display: block; min-height: 100vh; --c: #2f7a8a; }
-        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+        main { max-width: var(--bb-page, 760px); margin: 0 auto; padding: 18px var(--bb-gutter) var(--bb-page-end); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .item { padding: 14px 16px; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
         .item > .icon { width: 40px; height: 40px; border-radius: var(--bb-radius); display: grid; place-items: center; color: var(--ct); background: color-mix(in srgb, var(--c) 14%, transparent); }
         .item b { display: block; }
