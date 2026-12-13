@@ -9,13 +9,15 @@ import { appById } from '../lib/apps.js';
 import { hijri, utcDay } from '../lib/hijri.js';
 import { quranText, verseStyles } from '../lib/verse-links.js';
 import '../lib/verse-modal.js';
+import { currentWeather, HOT } from '../lib/weather.js';
 
 /*
  * Reminders (/at-tadhkirat/): what a Muslim should not let slip — the five prayers on time (men at the
  * mosque, women at home, as the Sunnah teaches), remembrance, charity, the Quran, seeking forgiveness,
  * the Friday, parents — each with its verse or hadith and a link to the app that helps.
- * "Now" picks the reminder for the moment from the prayer times (the Prayer times app's location) and
- * the day. Notifications are shown by the browser while this page is open; nothing is sent to a server.
+ * "Now" picks the reminder for the moment from the prayer times (the Prayer times app's location), the
+ * day and the weather there (lib/weather.js): the duʿas of the adhan in the minutes after it, the duʿas of rain
+ * while it rains, Dhuhr when it cools in great heat. Notifications are shown by the browser while this page is open; nothing is sent to a server.
  */
 const t = (en, ar, fr) => ({ en, ar, fr });
 const PRAYERS = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
@@ -47,6 +49,34 @@ export const REMINDERS = [
         text: t('The month has ended, not the worship: six days of Shawwal, a daily portion of Quran, and a little night prayer. The deeds Allah loves most are the regular ones, even if few.', 'انقضى الشهر لا العبادة: ست من شوال، ووِرد يومي من القرآن، وشيء من قيام الليل. وأحب الأعمال إلى الله أدومها وإن قل.', 'Le mois s’est achevé, pas l’adoration : six jours de Chawwal, une portion quotidienne de Coran, et un peu de prière de nuit. Les actes qu’Allah aime le plus sont les réguliers, même peu nombreux.'),
         links: [{ href: '/ramadan-was-siyam/#after', icon: 'all_inclusive', label: t('After Ramadan', 'ثم ماذا بعد رمضان؟', 'Et après le Ramadan ?') }, { href: '/siyam-at-tatawwu/', icon: 'no_meals', label: t('Six days of Shawwal', 'ست من شوال', 'Six jours de Chawwal') }],
         proof: t('Muslim 1164; Bukhari 6464, Muslim 783', 'مسلم ١١٦٤؛ البخاري ٦٤٦٤، مسلم ٧٨٣', 'Mouslim 1164 ; Boukhari 6464, Mouslim 783')
+    },
+    // Reminders of the moment: the adhan (the minutes after a prayer time), and the weather (rain, great heat).
+    {
+        id: 'adhan', icon: 'campaign', color: appById('prayer').color, href: '/adhkar-al-adhan/',
+        title: t('After the adhan: answer it, then ask', 'بعد الأذان: أجب ثم ادعُ', 'Après l’adhan : répondez, puis demandez'),
+        text: t('Repeat after the muʾadhdhin, send blessings on the Prophet ﷺ, ask for him al-wasila, and make duʿa until the iqama: it is not turned back.',
+            'ردّد مع المؤذن، ثم صلِّ على النبي ﷺ، وسل له الوسيلة، وادعُ إلى الإقامة: فالدعاء بينهما لا يُرد.',
+            'Répétez après le muezzin, priez sur le Prophète ﷺ, demandez pour lui al-wasila, et invoquez jusqu’à l’iqama : ce n’est pas repoussé.'),
+        links: [{ href: '/adhkar-al-adhan/', icon: 'campaign', label: t('The adhkar of the adhan and the iqama', 'أذكار الأذان والإقامة', 'Les adhkar de l’adhan et de l’iqama') }],
+        proof: t('«اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ» (Bukhari 614) — “The duʿa between the adhan and the iqama is not turned back.” (Abu Dawud 521)',
+            '«اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ» (البخاري ٦١٤)، «الدُّعَاءُ لَا يُرَدُّ بَيْنَ الْأَذَانِ وَالْإِقَامَةِ» (أبو داود ٥٢١).',
+            '«اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ» (Boukhari 614) — « L’invocation entre l’adhan et l’iqama n’est pas repoussée. » (Abou Daoud 521)')
+    },
+    {
+        id: 'rain', icon: 'rainy', color: '#2f6f8f', href: '/adiya-hasab-al-hal/', live: true,
+        title: t('It is raining: make duʿa', 'إنها تمطر: ادعُ', 'Il pleut : invoquez'),
+        text: t('Say «اللَّهُمَّ صَيِّبًا نَافِعًا»; if it grows too heavy, «اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا»; and after it, «مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ». He ﷺ would let the rain touch him: “It is fresh from its Lord.” Ask for what you need.',
+            'قل: «اللَّهُمَّ صَيِّبًا نَافِعًا»، وإن اشتدّ: «اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا»، وبعده: «مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ». وكان ﷺ يحسر ثوبه ليصيبه المطر ويقول: «إِنَّهُ حَدِيثُ عَهْدٍ بِرَبِّهِ». وسل حاجتك.',
+            'Dites «اللَّهُمَّ صَيِّبًا نَافِعًا» ; si elle devient trop forte, «اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا» ; et après, «مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ». Il ﷺ se laissait toucher par la pluie : « Elle vient tout juste de son Seigneur. » Demandez ce dont vous avez besoin.'),
+        proof: t('Bukhari 1032, 1014, 846; Muslim 898', 'البخاري ١٠٣٢، ١٠١٤، ٨٤٦؛ مسلم ٨٩٨', 'Boukhari 1032, 1014, 846 ; Mouslim 898')
+    },
+    {
+        id: 'heat', icon: 'thermometer', color: '#b4542f', href: '/salat-adh-dhuhr/', live: true,
+        title: t('Great heat: pray Dhuhr when it cools', 'شدة الحر: أبرِد بالظهر', 'Grande chaleur : priez le Dhohr quand il fait plus frais'),
+        text: t('“When the heat is intense, delay the prayer until it is cooler, for the intensity of heat is from the breath of Hell” — pray Dhuhr a little later, within its time, and let the heat remind you of a greater one.',
+            '«إِذَا اشْتَدَّ الْحَرُّ فَأَبْرِدُوا بِالصَّلَاةِ، فَإِنَّ شِدَّةَ الْحَرِّ مِنْ فَيْحِ جَهَنَّمَ»: أخّر الظهر قليلًا في وقتها، وليذكّرك الحر بما هو أشد.',
+            '« Quand la chaleur est intense, retardez la prière jusqu’à ce qu’il fasse plus frais, car l’intensité de la chaleur vient du souffle de l’Enfer » — priez le Dhohr un peu plus tard, dans son temps, et que la chaleur vous en rappelle une plus grande.'),
+        proof: t('Bukhari 536 — «قُلْ نَارُ جَهَنَّمَ أَشَدُّ حَرًّا» (9:81)', 'البخاري ٥٣٦، ﴿قُلْ نَارُ جَهَنَّمَ أَشَدُّ حَرًّا﴾ (التوبة ٨١)', 'Boukhari 536 — «قُلْ نَارُ جَهَنَّمَ أَشَدُّ حَرًّا» (9:81)')
     },
     {
         id: 'prayer', icon: 'mosque', color: appById('prayer').color, href: '/mawaqit-as-salat/',
@@ -222,10 +252,14 @@ export class RemindersApp extends I18nElement {
         super.connectedCallback();
         saveProgress('reminders', { ar: 'التذكيرات', en: 'Reminders', fr: 'Rappels' });
         this._timer = setInterval(() => { this.now = new Date(); this.checkNotify(); }, 30000);
+        const look = () => currentWeather().then(w => { this.weather = w; this.requestUpdate(); });
+        look();
+        this._weather = setInterval(look, 30 * 60000);
     }
 
     disconnectedCallback() {
         clearInterval(this._timer);
+        clearInterval(this._weather);
         super.disconnectedCallback();
     }
 
@@ -266,6 +300,11 @@ export class RemindersApp extends I18nElement {
         const next = times ? PRAYERS.map(p => [p, times[p]]).find(([, d]) => d > now) : null;
         const after = p => times && times[p] && now >= times[p];
         let id = 'prayer';
+        const last = times ? PRAYERS.map(p => [p, times[p]]).filter(([, d]) => d && d <= now).pop() : null;
+        const w = this.weather, on = x => !this.off.includes(x);
+        if (last && now - last[1] < 15 * 60000 && on('adhan')) return { r: byId('adhan'), next };
+        if (w?.rain && on('rain')) return { r: byId('rain'), next };
+        if (w && w.temp >= HOT && after('Dhuhr') && !after('Asr') && on('heat')) return { r: byId('heat'), next };
         if (next && next[1] - now > 45 * 60000) {
             if (after('Asr') && !after('Maghrib')) id = 'dhikr';
             else if (after('Fajr') && times.Sunrise && now < new Date(times.Sunrise.getTime() + 3 * 3600000) && !after('Dhuhr')) id = 'dhikr';
@@ -280,7 +319,7 @@ export class RemindersApp extends I18nElement {
         const n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
         const season = REMINDERS.find(r => r.season?.(hijri(utcDay())));
         if (season) return season;
-        const pool = REMINDERS.filter(r => r.id !== 'prayer' && !r.season);
+        const pool = REMINDERS.filter(r => r.id !== 'prayer' && !r.season && !r.live);
         return pool[n % pool.length];
     }
 
