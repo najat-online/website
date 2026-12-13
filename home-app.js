@@ -1,4 +1,6 @@
 import { html, css } from './lib/lit.js';
+import { salatNow } from './lib/salat-now.js';
+import './lib/salat-now-card.js';
 import { I18nElement, pick, pluralForm } from './lib/i18n.js';
 import { base, icon, toast } from './lib/ui.js';
 import { APPS, GROUPS, appById, isShown, isRemembered, groupApps, freshUrl, kidsMode, simpleMode, setMode, KIDS_HIDDEN_GROUPS } from './lib/apps.js';
@@ -527,7 +529,8 @@ export class HomeApp extends I18nElement {
         const gregorian = new Intl.DateTimeFormat(this.locale('gregory'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(this.now);
         const time = new Intl.DateTimeFormat(this.locale('gregory'), { hour: 'numeric', minute: '2-digit' }).format(this.now);
         const prayer = this.nextPrayer();
-        const nowItems = this.nowItems();
+        const salat = salatNow(this.now).app;
+        const nowItems = this.nowItems().filter(x => x.app.id !== salat);
         const inNow = new Set(nowItems.map(x => x.app.id));
         const { seasons } = this.featured();
         const items = this.featured().items.filter(x => !inNow.has(x.app.id));
@@ -548,11 +551,11 @@ export class HomeApp extends I18nElement {
                     </div>
                 </section>
 
-                ${nowItems.length ? html`
-                    <section class="now">
-                        <h2>${icon('schedule')}${this.t('nowTitle')}</h2>
-                        <div class="grid">${nowItems.map(f => this.card(f.app, { path: f.path, label: f.label, delay: delay++ }))}</div>
-                    </section>` : ''}
+                <section class="now">
+                    <h2>${icon('schedule')}${this.t('nowTitle')}</h2>
+                    <bb-salat-now></bb-salat-now>
+                    ${nowItems.length ? html`<div class="grid">${nowItems.map(f => this.card(f.app, { path: f.path, label: f.label, delay: delay++ }))}</div>` : ''}
+                </section>
 
                 ${items.length ? html`
                     <section>

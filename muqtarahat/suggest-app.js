@@ -4,6 +4,7 @@ import { base, icon } from '../lib/ui.js';
 import { saveProgress, setQuery, getQuery } from '../lib/store.js';
 import { t } from '../lib/guide.js';
 import { appById } from '../lib/apps.js';
+import '../lib/salat-now-card.js';
 import { EVENTS } from '../lib/events.js';
 import { CAL, DAY, hijri, utcDay, fromHijri, monthLength, formatHijri, loadAround } from '../lib/hijri.js';
 import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
@@ -307,6 +308,7 @@ export class SuggestApp extends I18nElement {
         return html`
             <bb-app-bar app="suggest"></bb-app-bar>
             <main style="--dir:${document.documentElement.dir === 'rtl' ? -1 : 1}" @pointerdown=${e => this.down(e)} @pointerup=${e => this.up(e)} @pointercancel=${() => (this._x = undefined)}>
+                <bb-salat-now></bb-salat-now>
                 <div class="seg" role="group">
                     <button aria-pressed=${this.view === 'day'} @click=${() => this.setView('day')}>${icon('today')}${this.t('day')}</button>
                     <button aria-pressed=${this.view === 'month'} @click=${() => this.setView('month')}>${icon('calendar_month')}${this.t('month')}</button>
