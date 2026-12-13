@@ -54,6 +54,17 @@ const DOC = {
             ]
         },
         {
+            id: 'heaven', icon: 'cloud', title: t('Your provision is in the heaven', 'وفي السماء رزقكم', 'Votre subsistance est dans le ciel'),
+            blocks: [
+                { verse: [51, 22, 23] },
+                { p: t('Your provision is kept with Allah and written in your name. It may be waiting in a place you do not know yet, and it will reach you in its time: no one else can take it, and your Lord does not forget you.',
+                    'رزقك محفوظ عند الله ومكتوب باسمك، وقد يكون موجودًا في مكانٍ لا تعرفه بعد، وسيبلغك في وقته؛ لا يأخذه غيرك، وربك لا ينساك.',
+                    'Votre subsistance est gardée auprès d’Allah et écrite à votre nom. Elle attend peut-être en un lieu que vous ne connaissez pas encore, et elle vous parviendra en son temps : nul autre ne la prendra, et votre Seigneur ne vous oublie pas.') },
+                { verse: [19, 64] },
+                { tip: t('From a short video by خواطر أحمد زيدان.', 'من مقطع قصير لصفحة «خواطر أحمد زيدان».', 'D’après une courte vidéo de خواطر أحمد زيدان.'), icon: 'play_arrow' }
+            ]
+        },
+        {
             id: 'means', icon: 'work', title: t('Take the means', 'خذ بالأسباب', 'Prenez les moyens'),
             blocks: [
                 { list: [

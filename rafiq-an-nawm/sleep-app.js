@@ -105,7 +105,7 @@ const DUAS = { sections: [
 ] };
 
 export class SleepApp extends I18nElement {
-    static properties = { tab: { state: true }, count: { state: true }, log: { state: true }, asleep: { state: true }, playing: { state: true }, now: { state: true }, dua: { state: true } };
+    static properties = { tab: { state: true }, count: { state: true }, log: { state: true }, asleep: { state: true }, playing: { state: true }, now: { state: true }, dua: { state: true }, quickLeft: { state: true } };
 
     static strings = {
         en: {
@@ -115,6 +115,7 @@ export class SleepApp extends I18nElement {
             noTimes: 'Open Prayer times once today: the night is computed from your Maghrib and Fajr.', openPrayer: 'Prayer times',
             alarmTahajjud: 'Tahajjud alarm', alarmFajr: 'Fajr alarm', alarmHint: 'Adds an event with an alarm to your calendar: your phone rings even with the page closed.',
             descent: '“Our Lord descends every night to the lowest heaven when the last third remains, and says: Who calls on Me, that I may answer him?” (Bukhari 1145)',
+            quick: '30 seconds before sleep', quickHint: 'Say it once as you lie down: it takes half a minute.', start: 'Start', again: 'Again', quickDone: 'Done. Sleep well.', secs: '{n} s',
             fatima: 'Tasbih of Fatima', tap: 'Tap', reset: 'Reset', done: 'Done — may Allah accept',
             play: 'Play', stop: 'Stop', recitation: 'Listen before sleep', reciter: 'Mishary Alafasy, verse by verse (everyayah.com)',
             sleepNow: 'I’m going to sleep', woke: 'I woke up', sleepingSince: 'Asleep since {t}', avg: 'Average of the last 7 nights', none: 'No night recorded yet. Tap “I’m going to sleep” at bedtime and “I woke up” in the morning.',
@@ -128,6 +129,7 @@ export class SleepApp extends I18nElement {
             noTimes: 'افتح «مواقيت الصلاة» مرة اليوم: يُحسب الليل من مغربك وفجرك.', openPrayer: 'مواقيت الصلاة',
             alarmTahajjud: 'منبّه التهجد', alarmFajr: 'منبّه الفجر', alarmHint: 'يضيف موعداً بمنبّه إلى تقويمك: يرنّ هاتفك ولو أُغلقت الصفحة.',
             descent: '«يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرُ، يَقُولُ: مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ؟» (البخاري ١١٤٥)',
+            quick: '٣٠ ثانية قبل النوم', quickHint: 'قلها مرة حين تأوي إلى فراشك: لا تأخذ إلا نصف دقيقة.', start: 'ابدأ', again: 'مرة أخرى', quickDone: 'تمّ. نومًا هنيئًا.', secs: '{n} ث',
             fatima: 'تسبيح فاطمة', tap: 'اضغط', reset: 'إعادة', done: 'تمّ — تقبّل الله',
             play: 'تشغيل', stop: 'إيقاف', recitation: 'استمع قبل النوم', reciter: 'مشاري العفاسي، آيةً آية (everyayah.com)',
             sleepNow: 'سأنام الآن', woke: 'استيقظت', sleepingSince: 'نائم منذ {t}', avg: 'متوسط آخر ٧ ليالٍ', none: 'لم تُسجَّل ليلة بعد. اضغط «سأنام الآن» عند النوم و«استيقظت» في الصباح.',
@@ -141,6 +143,7 @@ export class SleepApp extends I18nElement {
             noTimes: 'Ouvrez les Horaires de prière une fois aujourd’hui : la nuit est calculée depuis votre Maghrib et votre Fajr.', openPrayer: 'Horaires de prière',
             alarmTahajjud: 'Alarme du Tahajjud', alarmFajr: 'Alarme du Fajr', alarmHint: 'Ajoute un événement avec alarme à votre agenda : le téléphone sonne même page fermée.',
             descent: '« Notre Seigneur descend chaque nuit au ciel le plus bas quand il reste le dernier tiers, et dit : Qui M’invoque, que Je l’exauce ? » (Boukhari 1145)',
+            quick: '30 secondes avant de dormir', quickHint: 'Dites-la une fois en vous couchant : cela prend une demi-minute.', start: 'Commencer', again: 'Encore', quickDone: 'Terminé. Dormez bien.', secs: '{n} s',
             fatima: 'Tasbih de Fatima', tap: 'Touchez', reset: 'Recommencer', done: 'Terminé — qu’Allah accepte',
             play: 'Écouter', stop: 'Arrêter', recitation: 'Écouter avant de dormir', reciter: 'Mishary Alafasy, verset par verset (everyayah.com)',
             sleepNow: 'Je vais dormir', woke: 'Je me suis réveillé', sleepingSince: 'Endormi depuis {t}', avg: 'Moyenne des 7 dernières nuits', none: 'Aucune nuit notée. Touchez « Je vais dormir » au coucher et « Je me suis réveillé » le matin.',
@@ -166,6 +169,16 @@ export class SleepApp extends I18nElement {
         .night .btn { background: rgba(255, 255, 255, .14); color: inherit; }
         .night small.hint { opacity: .75; font-size: .8rem; line-height: 1.6; }
         .empty { padding: 16px; display: grid; gap: 10px; justify-items: start; color: var(--bb-muted); line-height: 1.7; }
+        .quick { padding: 16px; display: grid; gap: 12px; justify-items: center; text-align: center; background: linear-gradient(160deg, #1d2440, #3a3156); color: #f3eedf; border: 0; }
+        .quick header { width: 100%; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .quick header .icon { color: #ffd68c; }
+        .ring { width: 120px; height: 120px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; font: inherit; color: inherit;
+            background: radial-gradient(closest-side, #262c4c 84%, transparent 85%), conic-gradient(#ffd68c var(--p, 0%), rgba(255, 255, 255, .14) 0); }
+        .ring b { font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+        .ring small { font-size: .85rem; opacity: .85; }
+        .quick .ar { font-family: var(--bb-font-quran); font-size: 1.25rem; line-height: 2; direction: rtl; }
+        .quick .ar.dim { opacity: .55; }
+        .quick p, .quick cite { font-size: .88rem; line-height: 1.7; opacity: .85; font-style: normal; }
         .fatima { padding: 16px; display: grid; gap: 12px; justify-items: center; text-align: center; }
         .fatima header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
         .tap { width: 170px; height: 170px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-content: center; gap: 4px;
@@ -232,6 +245,7 @@ export class SleepApp extends I18nElement {
         this.audio = null;
         // ?dua=1 (the home page's «Now» after 9 pm) opens the bedtime duʿas.
         this.dua = getQuery('dua') ? 0 : -1;
+        this.quickLeft = null;
         this._key = e => {
             if (this.dua < 0) return;
             const rtl = document.documentElement.dir === 'rtl';
@@ -251,9 +265,37 @@ export class SleepApp extends I18nElement {
 
     disconnectedCallback() {
         clearInterval(this._tick);
+        clearInterval(this._quick);
         removeEventListener('keydown', this._key);
         this.stop();
         super.disconnectedCallback();
+    }
+
+    // The 30-second card: a ring that fills while the remembrance is said, then wishes a good night.
+    startQuick() {
+        clearInterval(this._quick);
+        this.quickLeft = 30;
+        this._quick = setInterval(() => {
+            this.quickLeft -= 1;
+            if (this.quickLeft <= 0) { clearInterval(this._quick); this.quickLeft = 0; logActivity('sleep', 1, { label: { en: '30 seconds before sleep', ar: '٣٠ ثانية قبل النوم', fr: '30 secondes avant de dormir' } }); }
+        }, 1000);
+    }
+
+    renderQuick() {
+        const d = BEDTIME.find(b => b.ref.en.startsWith('Ibn Hibban'));
+        const left = this.quickLeft, run = left !== null && left > 0, done = left === 0;
+        const p = left === null ? 0 : ((30 - left) / 30) * 100;
+        return html`<section class="card quick">
+            <header>${icon('timer')}${this.t('quick')}</header>
+            <button class="ring" style="--p:${p}%" @click=${() => !run && this.startQuick()} aria-live="polite">
+                ${run ? html`<b>${this.num(left)}</b>` : done ? html`${icon('check_circle', 'fill')}<small>${this.t('again')}</small>`
+                    : html`<b>${this.num(30)}</b><small>${this.t('start')}</small>`}
+            </button>
+            <div class="ar ${left === null ? 'dim' : ''}">${d.ar}</div>
+            ${this.lang !== 'ar' ? html`<p>${pick(d.meaning, this.lang)}</p>` : ''}
+            <p>${done ? this.t('quickDone') : this.t('quickHint')}</p>
+            <cite>${pick(d.ref, this.lang)}</cite>
+        </section>`;
     }
 
     setTab(tab) {
@@ -450,6 +492,8 @@ export class SleepApp extends I18nElement {
                 </section>` : html`
                 <section class="card empty">${icon('schedule')}<span>${this.t('noTimes')}</span>
                     <a class="btn ghost" href="/mawaqit-as-salat/">${icon('mosque')}${this.t('openPrayer')}</a></section>`}
+
+            ${this.renderQuick()}
 
             <section class="card fatima">
                 <header><b>${this.t('fatima')}</b>${this.count ? html`<button class="chip" @click=${() => (this.count = 0)}>${icon('restart_alt')}${this.t('reset')}</button>` : ''}</header>
