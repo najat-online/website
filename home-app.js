@@ -10,6 +10,7 @@ import { getProgress, store } from './lib/store.js';
 import './lib/events.js';
 import { hijri, utcDay, formatHijri, CAL } from './lib/hijri.js';
 import { BRAND } from './lib/brand.js';
+import { fold } from './lib/fold.js';
 
 // Featured apps, by the Hijri date (Umm al-Qura) and the weekday. A season lists apps (with an optional
 // deep link and label); the section is hidden when no season applies.
@@ -43,7 +44,7 @@ const MAX_FAVORITES = 3;
 const hijriParts = date => hijri(utcDay(date));
 
 export class HomeApp extends I18nElement {
-    static properties = { now: { state: true }, favorites: { state: true } };
+    static properties = { now: { state: true }, favorites: { state: true }, find: { state: true }, active: { state: true } };
 
     static strings = {
         en: {
@@ -56,6 +57,7 @@ export class HomeApp extends I18nElement {
             nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
             featured: 'Featured', favorites: 'My favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites', favFull: 'Up to 3 favourites: remove one first.',
             continue: 'Continue where you left off',
+            findPh: 'Find an app, or search the Quran and adhkar…', findAll: 'Search the Quran, adhkar and hadith for “{q}”', findApps: 'Apps', findNone: 'No app by that name.', clear: 'Clear',
             nextPrayer: 'Next prayer',
             footer: 'May Allah accept from us and from you. Do not forget us in your prayers.',
             ago: { now: 'just now', m: '{n} min ago', h: '{n} h ago', d: '{n} d ago' }
@@ -70,6 +72,7 @@ export class HomeApp extends I18nElement {
             nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
             featured: 'مقترحات اليوم', favorites: 'مفضّلتي', addFav: 'أضف إلى المفضلة', removeFav: 'أزل من المفضلة', favFull: 'ثلاثة تطبيقات مفضّلة على الأكثر: أزل واحدًا أولًا.',
             continue: 'تابع من حيث توقفت',
+            findPh: 'ابحث عن تطبيق، أو في القرآن والأذكار…', findAll: 'ابحث عن «{q}» في القرآن والأذكار والأحاديث', findApps: 'التطبيقات', findNone: 'لا تطبيق بهذا الاسم.', clear: 'امسح',
             nextPrayer: 'الصلاة القادمة',
             footer: 'تقبّل الله منا ومنكم 🤲🏻 لا تنسونا من صالح دعائكم',
             ago: {
@@ -89,6 +92,7 @@ export class HomeApp extends I18nElement {
             nowTitle: 'Maintenant', allNow: 'Tous les moments de la journée', prayerIn: '{p} dans {n} min',
             featured: 'À la une', favorites: 'Mes favoris', addFav: 'Ajouter aux favoris', removeFav: 'Retirer des favoris', favFull: 'Trois favoris au plus : retirez-en un d’abord.',
             continue: 'Reprendre là où vous étiez',
+            findPh: 'Trouver une app, ou chercher dans le Coran et les adhkar…', findAll: 'Chercher « {q} » dans le Coran, les adhkar et les hadiths', findApps: 'Applications', findNone: 'Aucune application de ce nom.', clear: 'Effacer',
             nextPrayer: 'Prochaine prière',
             footer: "Qu'Allah accepte de nous et de vous. Ne nous oubliez pas dans vos invocations.",
             ago: { now: "à l'instant", m: 'il y a {n} min', h: 'il y a {n} h', d: 'il y a {n} j' }
@@ -116,6 +120,7 @@ export class HomeApp extends I18nElement {
                 linear-gradient(135deg, #1f8a90, #0f5960);
             color: #fff;
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 18px;
         }
         .hero::after {
@@ -137,6 +142,21 @@ export class HomeApp extends I18nElement {
         .hero h1 .ar { font-weight: 600; }
         .hero p { max-width: 58ch; opacity: .92; font-size: 1.05rem; line-height: 1.6; }
         .hero .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+        /* Find an app as you type; Enter searches the whole site. */
+        .find { display: flex; align-items: center; gap: 8px; max-width: 560px; padding-block: 0; padding-inline: 14px 6px; min-height: 50px; border-radius: 999px;
+            background: rgba(255, 255, 255, .95); color: #1d2b2c; box-shadow: 0 8px 24px rgba(0, 0, 0, .14); }
+        .find .icon { color: #0f5960; }
+        .find input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 1rem; color: inherit; outline: none; padding: 12px 0; }
+        .find input::placeholder { color: #6b7778; }
+        .find input::-webkit-search-cancel-button { display: none; }
+        .find button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: none; color: #6b7778; cursor: pointer; display: grid; place-items: center; }
+        .find:focus-within { box-shadow: 0 0 0 3px rgba(255, 255, 255, .45), 0 8px 24px rgba(0, 0, 0, .14); }
+        .found { display: grid; gap: 12px; }
+        .found h2 { margin: 0; }
+        .found .everywhere { display: flex; align-items: center; gap: 10px; padding: 14px 16px; color: inherit; text-decoration: none; font-weight: 600; }
+        .found .everywhere .icon { color: var(--bb-primary); }
+        .found .everywhere:hover { border-color: var(--bb-primary); }
+        .found .none { color: var(--bb-muted); margin: 0; }
         /* «Now»: the prayer of the hour, the moments on now, and the link to all of them, spaced as one block. */
         section.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
         section.now > h2 { margin: 0; }
@@ -181,6 +201,8 @@ export class HomeApp extends I18nElement {
         .sections .chip { flex: none; }
         .sections .chip .icon { color: color-mix(in srgb, var(--c) 70%, var(--bb-text)); }
         .sections .chip:hover { border-color: var(--c); }
+        /* The section in view: its chip is lit, and kept in sight in the bar. */
+        .sections .chip.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--bb-elevated)); font-weight: 700; }
 
         .continue {
             display: flex;
@@ -281,6 +303,20 @@ export class HomeApp extends I18nElement {
         :host([kids]) .group h2 { font-size: 1.3rem; }
         :host([kids]) .sections .chip { padding-block: 8px; }
 
+        /* Phones: each app a row (icon, name, two lines), about half the height of a card, so a section fits a screen. */
+        @media (max-width: 600px) {
+            main { gap: 28px; }
+            .hero { gap: 14px; }
+            .hero p { font-size: .98rem; }
+            :host(:not([kids])) .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            :host(:not([kids])) .app { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; }
+            :host(:not([kids])) .app .logo { grid-row: span 2; width: 42px; height: 42px; align-self: center; }
+            :host(:not([kids])) .app h3 { font-size: 1.02rem; }
+            :host(:not([kids])) .app p { font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+            :host(:not([kids])) .app:hover { transform: none; }
+            .fav { top: 8px; inset-inline-end: 8px; }
+        }
+
         footer {
             text-align: center;
             padding: 28px var(--bb-gutter) calc(28px + env(safe-area-inset-bottom));
@@ -300,6 +336,44 @@ export class HomeApp extends I18nElement {
         this.progress = getProgress().filter(p => isRemembered(appById(p.app))).slice(0, 6);
         this.favorites = store.get('favorites', []).filter(id => isRemembered(appById(id))).slice(0, MAX_FAVORITES);
         this.now = new Date();
+        this.find = '';
+        this.active = '';
+    }
+
+    /** The apps whose name (in any language) or description has the words typed, names first. */
+    foundApps(q) {
+        const fq = fold(q.trim());
+        return APPS.filter(isShown).map(a => {
+            const name = fold(`${a.name.ar} ${a.name.en} ${a.name.fr}`), desc = fold(pick(a.desc, this.lang) || '');
+            return { a, score: name.includes(fq) ? 2 : desc.includes(fq) ? 1 : 0 };
+        }).filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 24).map(x => x.a);
+    }
+
+    /** Enter: the whole site's search, with the words. */
+    searchAll(e) {
+        e.preventDefault();
+        const q = this.find.trim();
+        if (q) location.href = `/al-bahth-ash-shamil/?q=${encodeURIComponent(q)}`;
+    }
+
+    // The section in view lights its chip: watched as the sections come and go (they leave while searching).
+    updated(changed) {
+        if (!this._io) {
+            this._io = new IntersectionObserver(entries => {
+                for (const e of entries) if (e.isIntersecting) this.active = e.target.id;
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            this._watched = new WeakSet();
+        }
+        this.renderRoot.querySelectorAll('section.group').forEach(el => {
+            if (!this._watched.has(el)) { this._watched.add(el); this._io.observe(el); }
+        });
+        if (changed.has('active') && this.active) {
+            const nav = this.renderRoot.querySelector('.sections'), chip = nav?.querySelector('.chip.on');
+            if (chip) {
+                const n = nav.getBoundingClientRect(), c = chip.getBoundingClientRect();
+                nav.scrollBy({ left: c.left + c.width / 2 - (n.left + n.width / 2), behavior: 'smooth' });
+            }
+        }
     }
 
     connectedCallback() {
@@ -317,6 +391,7 @@ export class HomeApp extends I18nElement {
 
     disconnectedCallback() {
         clearTimeout(this._clock);
+        this._io?.disconnect();
         window.removeEventListener('hashchange', this._onHash);
         super.disconnectedCallback();
     }
@@ -444,7 +519,7 @@ export class HomeApp extends I18nElement {
     card(app, { path = app.path, label = null, delay = 0 } = {}) {
         const fav = this.favorites.includes(app.id);
         return html`
-            <a class="app card" href=${path} style="--c:${app.color}; animation-delay:${delay * 40}ms">
+            <a class="app card" href=${path} style="--c:${app.color}; animation-delay:${Math.min(delay, 12) * 40}ms">
                 ${app.locked ? '' : html`<button class="icon-btn fav ${fav ? 'on' : ''}" @click=${e => this.toggleFavorite(e, app.id)}
                         aria-pressed=${fav} title=${this.t(fav ? 'removeFav' : 'addFav')} aria-label=${this.t(fav ? 'removeFav' : 'addFav')}>${icon('star', fav ? 'fill' : '')}</button>`}
                 <span class="logo">${icon(app.icon)}</span>
@@ -473,7 +548,6 @@ export class HomeApp extends I18nElement {
         const inNow = new Set(nowItems.map(x => x.app.id));
         const { seasons } = this.featured();
         const items = this.featured().items.filter(x => !inNow.has(x.app.id));
-        let delay = 0;
 
         return html`
             <bb-app-bar></bb-app-bar>
@@ -488,7 +562,38 @@ export class HomeApp extends I18nElement {
                         ${hijri ? html`<a class="chip" href="/at-taqwim-al-hijri/">${icon('calendar_month')}${hijri}</a>` : ''}
                         ${prayer ? html`<a class="chip" href="/mawaqit-as-salat/">${icon('mosque')}${this.t('nextPrayer')} · ${prayer.label} ${this.digitsIn(prayer.time)}</a>` : ''}
                     </div>
+                    <form class="find" role="search" @submit=${e => this.searchAll(e)}>
+                        ${icon('search')}
+                        <input type="search" .value=${this.find} placeholder=${this.t('findPh')} aria-label=${this.t('findPh')} enterkeyhint="search"
+                            @input=${e => { this.find = e.target.value; }} @keydown=${e => { if (e.key === 'Escape') this.find = ''; }}>
+                        ${this.find ? html`<button type="button" @click=${() => { this.find = ''; this.renderRoot.querySelector('.find input').focus(); }} aria-label=${this.t('clear')} title=${this.t('clear')}>${icon('close')}</button>` : ''}
+                    </form>
                 </section>
+
+                ${this.find.trim() ? this.renderFound() : this.renderSections(nowItems, items, seasons)}
+            </main>
+            <bb-activity></bb-activity>
+            <footer>
+                <p>${this.t('footer')}</p>
+                <p><a class="credits" href="/credits/">${this.t('credits')}</a> · <a class="credits" href="/api/">API</a></p>
+                <p>© ${new Date().getFullYear()} ${this.t('brand')}</p>
+            </footer>
+        `;
+    }
+
+    /** While typing in the search box: the apps that match, and the way on to the whole site's search. */
+    renderFound() {
+        const q = this.find.trim(), apps = this.foundApps(q);
+        return html`<section class="found" aria-live="polite">
+            <a class="card everywhere" href="/al-bahth-ash-shamil/?q=${encodeURIComponent(q)}">${icon('travel_explore')}<span>${this.t('findAll', { q })}</span></a>
+            <h2>${icon('apps')}${this.t('findApps')}</h2>
+            ${apps.length ? html`<div class="grid">${apps.map((a, i) => this.card(a, { delay: i }))}</div>` : html`<p class="none">${this.t('findNone')}</p>`}
+        </section>`;
+    }
+
+    renderSections(nowItems, items, seasons) {
+        let delay = 0;
+        return html`
 
                 <section class="now">
                     <h2>${icon('schedule')}${this.t('nowTitle')}</h2>
@@ -534,7 +639,7 @@ export class HomeApp extends I18nElement {
                     </section>` : ''}
 
                 <nav class="sections" aria-label=${this.t('apps')}>
-                    ${this.shownGroups().map(g => html`<a class="chip" href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
+                    ${this.shownGroups().map(g => html`<a class="chip ${this.active === g.id ? 'on' : ''}" aria-current=${this.active === g.id ? 'true' : 'false'} href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
                 </nav>
 
                 ${this.shownGroups().map(group => html`
@@ -546,15 +651,7 @@ export class HomeApp extends I18nElement {
                     </section>
                 `)}
                 ${simpleMode() ? html`
-                    <p class="show-all"><button class="btn ghost" @click=${() => { setMode('adult'); location.reload(); }}>${icon('apps')}${this.t('showAll')}</button></p>` : ''}
-            </main>
-            <bb-activity></bb-activity>
-            <footer>
-                <p>${this.t('footer')}</p>
-                <p><a class="credits" href="/credits/">${this.t('credits')}</a> · <a class="credits" href="/api/">API</a></p>
-                <p>© ${new Date().getFullYear()} ${this.t('brand')}</p>
-            </footer>
-        `;
+                    <p class="show-all"><button class="btn ghost" @click=${() => { setMode('adult'); location.reload(); }}>${icon('apps')}${this.t('showAll')}</button></p>` : ''}`;
     }
 }
 

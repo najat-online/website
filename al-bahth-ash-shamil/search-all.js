@@ -5,32 +5,13 @@ import { kit } from '../lib/kit.js';
 import { getQuery, setQuery } from '../lib/store.js';
 import { fetchJson } from '../lib/net.js';
 import { APPS, isShown } from '../lib/apps.js';
+import { fold, folded } from '../lib/fold.js';
 
 // <search-all>: one search over the site — the pages (lib/apps.js), the names of Allah, the Quran (api/quran/search-*.json,
 // in the language of the query), Hisn al-Muslim, and the Forty (al-Nawawi, Qudsi, al-Dehlawi). The big hadith collections
-// are too large to load whole: a link opens their own search. Arabic is matched without harakat and with the forms of
-// alif, ya, ta marbuta folded; Latin without accents. The query is kept in the address (?q=).
+// are too large to load whole: a link opens their own search. Text is matched folded (lib/fold.js): Arabic without
+// harakat, Latin without accents. The query is kept in the address (?q=).
 const MAX = 8;
-
-// Fold one character for matching ('' drops it): harakat and Quranic marks, tatweel, alif/ya/ta marbuta forms, accents.
-const foldChar = c => {
-    if (/[ً-ٰٟۖ-ۭـ]/.test(c)) return '';
-    if (/[أإآٱ]/.test(c)) return 'ا';
-    if (c === 'ى' || c === 'ئ') return 'ي';
-    if (c === 'ة') return 'ه';
-    if (c === 'ؤ') return 'و';
-    return c.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-};
-/** The folded text, and for each of its characters the index in the original. */
-function folded(s) {
-    let f = '';
-    const at = [];
-    for (let i = 0; i < s.length; i++) { const x = foldChar(s[i]); for (const ch of x) { f += ch; at.push(i); } }
-    return { f, at };
-}
-// Folded texts are kept: the Quran's 6,236 verses are folded once, not at every search.
-const memo = new Map();
-const fold = s => { let f = memo.get(s); if (f === undefined) { f = folded(s).f; memo.set(s, f); } return f; };
 
 export class SearchAll extends I18nElement {
     static properties = { q: { state: true }, term: { state: true }, data: { state: true }, busy: { state: true } };
