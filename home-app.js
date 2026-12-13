@@ -479,7 +479,7 @@ export class HomeApp extends I18nElement {
     /** The sections that have an app to show; in kids mode the kids' own sections come first. */
     shownGroups() {
         const groups = GROUPS.filter(g => !(kidsMode() && KIDS_HIDDEN_GROUPS.has(g.id)) && groupApps(g.id).some(isShown));
-        const first = kidsMode() ? ['family', 'quizzes'] : [];
+        const first = kidsMode() ? ['family', 'arabic'] : [];
         return [...groups.filter(g => first.includes(g.id)), ...groups.filter(g => !first.includes(g.id))];
     }
 
