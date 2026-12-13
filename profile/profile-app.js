@@ -5,6 +5,7 @@ import { store, getProgress, getAllActivity, getActivityLog, getActivity, clearA
 import { appById, freshUrl, unlockedApps, unlockedUntil, unlockWith, lockApp, isRemembered, UNLOCK_MINUTES } from '../lib/apps.js';
 import { savedItems, removeSaved } from '../lib/saved.js';
 import { BRAND } from '../lib/brand.js';
+import '../lib/offline-card.js';
 
 // Local profile: everything done in the apps, read from the activity history kept on this
 // device (see logActivity in lib/store.js). Nothing is sent anywhere; the whole profile can be
@@ -410,7 +411,7 @@ export class ProfileApp extends I18nElement {
     // so it is kept in place until the page has been still for half a second (3 s at most), unless the reader moves.
     firstUpdated() {
         const id = location.hash.slice(1);
-        if (!['unlock', 'data'].includes(id)) return;
+        if (!['unlock', 'data', 'offline'].includes(id)) return;
         const events = ['wheel', 'touchstart', 'keydown'];
         let stop = false, still = 0, last = '';
         const cancel = () => (stop = true);
@@ -599,6 +600,8 @@ export class ProfileApp extends I18nElement {
                     </div>
                     <small>${this.t('viewHint')}</small>
                 </section>
+
+                <bb-offline-card id="offline"></bb-offline-card>
 
                 <h2 id="data">${this.t('data')}</h2>
                 <section class="data card">

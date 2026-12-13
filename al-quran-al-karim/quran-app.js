@@ -8,6 +8,7 @@ import { store, setQuery, getQuery, saveProgress } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import { shareImage } from '../lib/share-image.js';
 import { toggleSaved, isSaved } from '../lib/saved.js';
+import { getNote, setNote } from '../lib/notes.js';
 import { displayName, surahName, verseRef } from '../lib/verse-links.js';
 
 const API = '/api/quran';
@@ -68,11 +69,13 @@ export class QuranApp extends I18nElement {
         paused: { state: true },
         gapping: { state: true },
         listenOpen: { state: true },
-        range: { state: true }
+        range: { state: true },
+        noteFor: { state: true }
     };
 
     static strings = {
         en: {
+            note: 'My reflection', notePh: 'What does this verse say to you? What will you do with it?', noteSave: 'Save', noteDel: 'Delete', noteAll: 'All my reflections', noteCancel: 'Cancel',
             title: 'The Holy Quran', surahs: 'Surahs', juz: 'Juz', searchSurah: 'Search a surah by name or number',
             makkah: 'Meccan', madinah: 'Medinan', verses: '{n} verses', verse: 'Verse',
             translationMode: 'Translation', readingMode: 'Reading', reelMode: 'Reel',
@@ -89,6 +92,7 @@ export class QuranApp extends I18nElement {
             paused: 'Paused', yourTurn: 'Your turn…', resume: 'Resume'
         },
         ar: {
+            note: 'تدبّري', notePh: 'ماذا تقول لك هذه الآية؟ وماذا ستفعل بها؟', noteSave: 'احفظ', noteDel: 'احذف', noteAll: 'كل تدبّراتي', noteCancel: 'إلغاء',
             title: 'القرآن الكريم', surahs: 'السور', juz: 'الأجزاء', searchSurah: 'ابحث عن سورة بالاسم أو الرقم',
             makkah: 'مكية', madinah: 'مدنية', verses: { one: 'آية واحدة', two: 'آيتان', few: '{n} آيات', many: '{n} آية' }, verse: 'آية',
             translationMode: 'مع الترجمة', readingMode: 'قراءة', reelMode: 'متتابع',
@@ -105,6 +109,7 @@ export class QuranApp extends I18nElement {
             paused: 'متوقف', yourTurn: 'دورك…', resume: 'متابعة'
         },
         fr: {
+            note: 'Ma méditation', notePh: 'Que te dit ce verset ? Qu’en feras-tu ?', noteSave: 'Enregistrer', noteDel: 'Supprimer', noteAll: 'Toutes mes méditations', noteCancel: 'Annuler',
             title: 'Le Saint Coran', surahs: 'Sourates', juz: 'Juz', searchSurah: 'Chercher une sourate par nom ou numéro',
             makkah: 'Mecquoise', madinah: 'Médinoise', verses: '{n} versets', verse: 'Verset',
             translationMode: 'Traduction', readingMode: 'Lecture', reelMode: 'Défilement',
@@ -187,6 +192,15 @@ export class QuranApp extends I18nElement {
         .verse.active .key { background: var(--bb-primary); color: var(--bb-on-primary); }
         .verse.playing .ar { color: var(--bb-primary); }
         .side { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .note-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, .35); }
+        .note-box { position: fixed; z-index: 81; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto;
+            padding: 16px; display: grid; gap: 10px; }
+        .note-box textarea { width: 100%; font: inherit; line-height: 1.7; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--bb-border);
+            background: var(--bb-surface); color: var(--bb-text); resize: vertical; }
+        .note-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+        .note-row .all { margin-inline-start: auto; font-size: .85rem; color: var(--bb-primary); }
+        .note-text { margin: 8px 0 0; padding: 8px 12px; border-inline-start: 3px solid var(--bb-primary); background: var(--bb-surface-2);
+            border-radius: 8px; font-size: .9rem; line-height: 1.7; white-space: pre-wrap; cursor: pointer; }
         .key {
             font-size: .78rem;
             font-weight: 700;
@@ -763,7 +777,26 @@ export class QuranApp extends I18nElement {
             <button class="icon-btn ${on ? 'active' : ''}" @click=${() => this.save(v)} aria-label=${this.t('save')} title=${this.t('save')} aria-pressed=${on}>${icon(on ? 'bookmark_added' : 'bookmark', on ? 'fill' : '')}</button>
             <button class="icon-btn" @click=${() => this.copy(v)} aria-label=${this.t('copy')} title=${this.t('copy')}>${icon('content_copy')}</button>
             <button class="icon-btn" @click=${() => this.image(v)} aria-label=${this.t('shareImage')} title=${this.t('shareImage')}>${icon('image')}</button>
-            <button class="icon-btn" @click=${() => this.share(v)} aria-label=${this.t('share')} title=${this.t('share')}>${icon('share')}</button>`;
+            <button class="icon-btn" @click=${() => this.share(v)} aria-label=${this.t('share')} title=${this.t('share')}>${icon('share')}</button>
+            <button class="icon-btn ${getNote(this.chapter, v.n) ? 'active' : ''}" @click=${() => { this.noteFor = v.n; }} aria-label=${this.t('note')} title=${this.t('note')}>${icon('edit_note')}</button>`;
+    }
+
+    /** The reflection on a verse (lib/notes.js): written here, listed in /daftar-at-tadabbur/. */
+    renderNote() {
+        const n = this.noteFor, note = getNote(this.chapter, n);
+        const close = () => { this.noteFor = 0; };
+        const save = () => { setNote(this.chapter, n, this.renderRoot.querySelector('.note-box textarea').value); close(); };
+        return html`<div class="note-scrim" @click=${close}></div>
+            <section class="note-box card" role="dialog" aria-label=${this.t('note')}>
+                <b>${icon('edit_note')} ${this.t('note')} · ${this.verseRef({ n })}</b>
+                <textarea rows="6" placeholder=${this.t('notePh')} .value=${note?.text || ''}></textarea>
+                <div class="note-row">
+                    <button class="btn" @click=${save}>${icon('check')}${this.t('noteSave')}</button>
+                    ${note ? html`<button class="btn ghost" @click=${() => { setNote(this.chapter, n, ''); close(); }}>${icon('delete')}${this.t('noteDel')}</button>` : ''}
+                    <button class="btn ghost" @click=${close}>${this.t('noteCancel')}</button>
+                    <a class="all" href="/daftar-at-tadabbur/">${this.t('noteAll')}</a>
+                </div>
+            </section>`;
     }
 
     /* ---------- render ---------- */
@@ -778,6 +811,7 @@ export class QuranApp extends I18nElement {
             ${this.selected && !this.playing && this.prefs.mode === 'reading' && this.verses ? this.renderSelection() : ''}
             ${this.session ? this.renderPlayer() : ''}
             ${this.listenOpen && this.verses ? this.renderListen() : ''}
+            ${this.noteFor ? this.renderNote() : ''}
         `;
     }
 
@@ -1053,6 +1087,7 @@ export class QuranApp extends I18nElement {
                 </div>
                 <div class="body">
                     ${this.renderVerseBody(v)}
+                    ${getNote(this.chapter, v.n) ? html`<p class="note-text" dir="auto" @click=${() => { this.noteFor = v.n; }}>${getNote(this.chapter, v.n).text}</p>` : ''}
                 </div>
             </article>
         `);
