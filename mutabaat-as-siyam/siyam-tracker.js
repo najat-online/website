@@ -16,15 +16,15 @@ export class SiyamTracker extends I18nElement {
     static properties = { track: { state: true }, hYear: { state: true }, hMonth: { state: true }, tapMode: { state: true } };
 
     static strings = {
-        en: { owedT: 'Days of Ramadan to make up', owed: 'Owed', made: 'Made up', left: 'Left', allMade: 'All made up. May Allah accept it.',
+        en: { pace: { one: '{d} days until Ramadan: make up one day every day.', other: '{d} days until Ramadan: one make-up day every {n} days is enough.' }, paceTight: 'Ramadan is near: make up every day you can.', ready: 'Plan for Ramadan', owedT: 'Days of Ramadan to make up', owed: 'Owed', made: 'Made up', left: 'Left', allMade: 'All made up. May Allah accept it.',
             v: 'Voluntary fast', q: 'Make-up day', mk: 'Missed in Ramadan', tapAs: 'A tap marks:', bid: 'White days', mt: 'Monday / Thursday', sp: 'Special day',
             month: 'This month', fasted: { one: '1 day fasted', other: '{n} days fasted' }, bidN: 'White days {a}/3', shawwal: 'Six of Shawwal {a}/6', missedN: { one: '1 day missed', other: '{n} days missed' },
             prev: 'Previous month', next: 'Next month', today: 'Today', hint: 'Tap a day you fasted. Future days cannot be marked.', reset: 'Clear this month' },
-        ar: { owedT: 'أيام رمضان التي عليّ قضاؤها', owed: 'عليّ', made: 'قضيت', left: 'الباقي', allMade: 'قضيت ما عليك، تقبّل الله منك.',
+        ar: { pace: { one: 'بقي على رمضان {d} يومًا: اقضِ كل يوم.', two: 'بقي على رمضان {d} يومًا: يكفيك يوم قضاء كل يومين.', few: 'بقي على رمضان {d} يومًا: يكفيك يوم قضاء كل {n} أيام.', many: 'بقي على رمضان {d} يومًا: يكفيك يوم قضاء كل {n} يومًا.' }, paceTight: 'اقترب رمضان: اقضِ كل يوم تستطيعه.', ready: 'خطة الاستعداد لرمضان', owedT: 'أيام رمضان التي عليّ قضاؤها', owed: 'عليّ', made: 'قضيت', left: 'الباقي', allMade: 'قضيت ما عليك، تقبّل الله منك.',
             v: 'صيام تطوع', q: 'يوم قضاء', mk: 'أفطرته في رمضان', tapAs: 'اللمس يسجّل:', bid: 'الأيام البيض', mt: 'الاثنين والخميس', sp: 'يوم فاضل',
             month: 'هذا الشهر', fasted: { one: 'صمت يومًا', two: 'صمت يومين', few: 'صمت {n} أيام', many: 'صمت {n} يومًا' }, bidN: 'الأيام البيض {a}/٣', shawwal: 'ست من شوال {a}/٦', missedN: { one: 'أفطرت يومًا', two: 'أفطرت يومين', few: 'أفطرت {n} أيام', many: 'أفطرت {n} يومًا' },
             prev: 'الشهر السابق', next: 'الشهر التالي', today: 'اليوم', hint: 'المس اليوم الذي صمته. لا تُسجَّل الأيام القادمة.', reset: 'مسح هذا الشهر' },
-        fr: { owedT: 'Jours de Ramadan à rattraper', owed: 'Dus', made: 'Rattrapés', left: 'Restants', allMade: 'Tout est rattrapé. Qu’Allah l’accepte.',
+        fr: { pace: { one: 'Encore {d} jours avant le Ramadan : rattrape un jour chaque jour.', other: 'Encore {d} jours avant le Ramadan : un jour de rattrapage tous les {n} jours suffit.' }, paceTight: 'Le Ramadan approche : rattrape chaque jour possible.', ready: 'Se préparer au Ramadan', owedT: 'Jours de Ramadan à rattraper', owed: 'Dus', made: 'Rattrapés', left: 'Restants', allMade: 'Tout est rattrapé. Qu’Allah l’accepte.',
             v: 'Jeûne surérogatoire', q: 'Jour de rattrapage', mk: 'Manqué au Ramadan', tapAs: 'Un appui marque :', bid: 'Jours blancs', mt: 'Lundi / jeudi', sp: 'Jour particulier',
             month: 'Ce mois', fasted: { one: '1 jour jeûné', other: '{n} jours jeûnés' }, bidN: 'Jours blancs {a}/3', shawwal: 'Six de Chawwal {a}/6', missedN: { one: '1 jour manqué', other: '{n} jours manqués' },
             prev: 'Mois précédent', next: 'Mois suivant', today: 'Aujourd’hui', hint: 'Appuie sur un jour jeûné. Les jours à venir ne se marquent pas.', reset: 'Effacer ce mois' }
@@ -66,6 +66,15 @@ export class SiyamTracker extends I18nElement {
     }
 
     save(d) { this.track = d; store.set(KEY, d); }
+
+    /** Before Ramadan: how often to fast a make-up day so that every day owed is made up in time. */
+    paceLine(left) {
+        const today = utcDay(), h = hijri(today);
+        if (h.m === 9) return '';
+        const start = monthStart(h.m < 9 ? h.y : h.y + 1, 9), d = Math.round((start - today) / DAY), every = Math.floor(d / left);
+        return html`<p class="note">${every >= 1 ? this.tn('pace', every, { d: this.num(d), n: this.num(every) }) : this.t('paceTight')}
+            <a href="/al-istidad-li-ramadan/" style="color:var(--ct);font-weight:600">${this.t('ready')}</a></p>`;
+    }
 
     get counts() {
         const v = Object.values(this.track.days);
@@ -123,6 +132,7 @@ export class SiyamTracker extends I18nElement {
                 </div>
                 ${c.owed ? html`<div class="bar"><i style="width:${pct}%"></i></div>` : ''}
                 ${c.owed && !c.left ? html`<p class="note">${this.t('allMade')}</p>` : ''}
+                ${c.left ? this.paceLine(c.left) : ''}
             </div>
             <div class="card panel">
                 <div class="head">

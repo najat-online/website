@@ -2,6 +2,7 @@ import { html } from '../lib/lit.js';
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
 import './hifz-planner.js';
+import './hifz-review.js';
 
 // The memorisation planner (<hifz-planner>), then how to memorise and keep it: the merit, a method, the review,
 // and what helps. Hadith numbers checked in /api/hadith.
@@ -15,6 +16,15 @@ const DOC = {
         {
             id: 'plan', icon: 'event_available', title: t('My plan', 'خطتي', 'Mon plan'),
             blocks: [{ html: html`<hifz-planner></hifz-planner>` }]
+        },
+        {
+            id: 'review', icon: 'event_repeat', title: t('My review schedule', 'جدول مراجعتي', 'Mon calendrier de révision'),
+            blocks: [
+                { p: t('What you memorised comes back for review on spaced days: a surah you recite well returns later and later, a shaky one comes back tomorrow. “Keep refreshing the Quran: it escapes faster than camels from their hobbles” (Bukhari 5033, Muslim 791).',
+                    'تعود إليك السور التي حفظتها للمراجعة على أيام متباعدة: المتقنة تتأخر شيئًا فشيئًا، والمتعثّرة تعود غدًا. «تَعَاهَدُوا الْقُرْآنَ، فَوَالَّذِي نَفْسِي بِيَدِهِ لَهُوَ أَشَدُّ تَفَصِّيًا مِنَ الْإِبِلِ فِي عُقُلِهَا» (البخاري ٥٠٣٣، مسلم ٧٩١).',
+                    'Ce que tu as mémorisé revient à réviser à des jours espacés : une sourate bien récitée revient de plus en plus tard, une sourate hésitante revient demain. « Entretenez le Coran : il s’échappe plus vite que les chameaux de leurs entraves » (Boukhari 5033, Mouslim 791).') },
+                { html: html`<hifz-review></hifz-review>` }
+            ]
         },
         {
             id: 'merit', icon: 'star', title: t('Its merit', 'فضله', 'Son mérite'),
