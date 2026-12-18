@@ -16,7 +16,8 @@ const DOC = {
                 { verse: [42, 49, 50] },
                 { p: t('Thank Allah for the child, boy or girl, and congratulate the parents with a prayer for blessing.', 'احمد الله على المولود ذكراً كان أو أنثى، وهنّئ والديه بالدعاء له بالبركة.', 'Remerciez Allah pour l’enfant, garçon ou fille, et félicitez les parents en demandant pour lui la bénédiction.') },
                 { hadith: { text: t('“Every child is born upon the fitra; then his parents make him a Jew, a Christian or a Magian…”', '«كُلُّ مَوْلُودٍ يُولَدُ عَلَى الْفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ أَوْ يُمَجِّسَانِهِ…»', '« Tout enfant naît sur la fitra ; ce sont ses parents qui en font un juif, un chrétien ou un mazdéen… »'),
-                    ref: t('Bukhari 1385', 'البخاري ١٣٨٥', 'Boukhari 1385') } }
+                    ref: t('Bukhari 1385', 'البخاري ١٣٨٥', 'Boukhari 1385') } },
+                { links: [{ href: '/al-haml/', icon: 'pregnant_woman', label: t('Before the birth: pregnancy', 'قبل الولادة: الحمل', 'Avant la naissance : la grossesse') }] }
             ]
         },
         {

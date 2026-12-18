@@ -121,6 +121,7 @@ const DOC = {
                 { links: [
                     { href: '/at-talaq/', icon: 'heart_broken', label: t('Divorce', 'الطلاق', 'Le divorce') },
                     { href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') },
+                    { href: '/al-haml/', icon: 'pregnant_woman', label: t('Pregnancy', 'الحمل', 'La grossesse') },
                     { href: '/al-mawlud/', icon: 'child_friendly', label: t('The newborn', 'المولود', 'Le nouveau-né') }
                 ] }
             ]
