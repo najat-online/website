@@ -58,7 +58,7 @@ const DOC = {
                     { text: t('Give something, even small, to a relative in need', 'أعطي قريباً محتاجاً ولو شيئاً يسيراً', 'Donner quelque chose, même peu, à un proche dans le besoin') },
                     { text: t('Take the first step with one who cut me off', 'أبادر بالصلة من قطعني', 'Faire le premier pas vers celui qui a rompu avec moi'), note: t('Bukhari 5991', 'البخاري ٥٩٩١', 'Boukhari 5991') }
                 ] } },
-                { links: [{ href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }, { href: '/iyadat-al-marid/', icon: 'local_florist', label: t('Visiting the sick', 'عيادة المريض', 'Visiter le malade') }] }
+                { links: [{ href: '/islah-dhat-al-bayn/', icon: 'handshake', label: t('Making peace', 'إصلاح ذات البين', 'Faire la paix') }, { href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }, { href: '/iyadat-al-marid/', icon: 'local_florist', label: t('Visiting the sick', 'عيادة المريض', 'Visiter le malade') }] }
             ]
         }
     ]

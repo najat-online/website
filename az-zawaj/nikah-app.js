@@ -118,7 +118,7 @@ const DOC = {
                     t('Ask a trusted arbiter from each family, an imam or a counsellor before deciding anything.', 'استعينا بحكَم من أهله وحكَم من أهلها، أو بإمام أو مستشار، قبل أي قرار.', 'Faites appel à un arbitre de chaque famille, à un imam ou à un conseiller avant toute décision.'),
                     t('Divorce is allowed when life together has become harm, “then retain in kindness or release in kindness” (2:229). The hadith “the most hated of lawful things to Allah is divorce” is weak.', 'والطلاق مباح إذا صارت العشرة ضرراً، ﴿فَإِمْسَاكٌ بِمَعْرُوفٍ أَوْ تَسْرِيحٌ بِإِحْسَانٍ﴾ (البقرة: ٢٢٩). وحديث «أبغض الحلال إلى الله الطلاق» ضعيف.', 'Le divorce est permis quand la vie commune est devenue un mal : « soit on garde selon le bien, soit on libère avec bonté » (2:229). Le hadith « le licite le plus détesté d’Allah est le divorce » est faible.')
                 ] },
-                { links: [
+                { links: [{ href: '/al-walima/', icon: 'celebration', label: t('The wedding and walima', 'الوليمة والعرس', 'Les noces et la walima') }, 
                     { href: '/at-talaq/', icon: 'heart_broken', label: t('Divorce', 'الطلاق', 'Le divorce') },
                     { href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') },
                     { href: '/al-haml/', icon: 'pregnant_woman', label: t('Pregnancy', 'الحمل', 'La grossesse') },

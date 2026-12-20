@@ -72,7 +72,7 @@ const DOC = {
                     { text: t('Ask him to make duʿa for you', 'اطلب منه أن يدعو لك', 'Demandez-lui d’invoquer pour vous'), tag: 'sunnah' },
                     { text: t('Offer real help: a meal, a lift, the children', 'اعرض عونًا حقيقيًا: طعامًا أو توصيلًا أو رعاية الأولاد', 'Proposez une aide concrète : un repas, un trajet, les enfants'), tag: 'practical' }
                 ] } },
-                { links: [{ href: '/ar-ruqya-ash-shariyya/', icon: 'healing', label: t('Ruqya', 'الرقية', 'La roqya') }] }
+                { links: [{ href: '/al-ibada-maa-al-ajz/', icon: 'accessibility', label: t('Worship when unable', 'العبادة مع العجز', 'L’adoration quand on ne peut pas') }, { href: '/ar-ruqya-ash-shariyya/', icon: 'healing', label: t('Ruqya', 'الرقية', 'La roqya') }] }
             ]
         }
     ]

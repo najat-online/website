@@ -63,6 +63,7 @@ const DOC = {
                 { links: [
                     { href: '/saat-al-ijaba/', icon: 'schedule', label: t('Hours of answer', 'ساعات الإجابة', 'Les heures d’exaucement') },
                     { href: '/sayyid-al-istighfar/', icon: 'volunteer_activism', label: t('The master of istighfar', 'سيد الاستغفار', 'Le maître de l’istighfar') },
+                    { href: '/kafalat-al-yatim/', icon: 'volunteer_activism', label: t('Orphans and kafala', 'كفالة اليتيم', 'Les orphelins et la kafala') },
                     { href: '/ar-radaa/', icon: 'child_care', label: t('Nursing', 'الرضاعة', 'L’allaitement') }] }
             ]
         },

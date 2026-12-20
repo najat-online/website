@@ -79,7 +79,7 @@ const DOC = {
                     { text: t('I praised them more than I criticised', 'مدحتهم أكثر مما انتقدتهم', 'Je les ai félicités plus que critiqués'), tag: 'practical' },
                     { text: t('I prayed for each of them by name', 'دعوت لكل واحد باسمه', 'J’ai prié pour chacun par son nom'), tag: 'sunnah' }
                 ] } },
-                { links: [{ href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }] }
+                { links: [{ href: '/al-bulugh/', icon: 'emoji_people', label: t('Coming of age', 'البلوغ', 'La puberté') }, { href: '/kafalat-al-yatim/', icon: 'volunteer_activism', label: t('Orphans and kafala', 'كفالة اليتيم', 'Les orphelins et la kafala') }, { href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }] }
             ]
         }
     ]

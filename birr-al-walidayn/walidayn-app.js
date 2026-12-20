@@ -105,7 +105,7 @@ const DOC = {
                     { text: t('Pay their debts and fulfil their promises', 'أقضي ديونهما وأنفّذ وصيتهما', 'Je règle leurs dettes et tiens leurs promesses'), tag: 'practical' },
                     { text: t('Visit their friends: “The finest kindness is keeping ties with the people your father loved” (Muslim 2552)', 'أصل أصدقاءهما: «إِنَّ أَبَرَّ الْبِرِّ صِلَةُ الْوَلَدِ أَهْلَ وُدِّ أَبِيهِ» (مسلم ٢٥٥٢)', 'Je rends visite à leurs amis : « La plus belle bonté est de garder le lien avec ceux qu’aimait ton père » (Mouslim 2552)'), tag: 'sunnah' }
                 ] } },
-                { links: [
+                { links: [{ href: '/al-walidan-fil-kibar/', icon: 'elderly', label: t('Ageing parents', 'الوالدان في الكبر', 'Les parents âgés') }, 
                     { href: '/tarbiyat-al-abna/', icon: 'escalator_warning', label: t('Raising children', 'تربية الأبناء', 'Élever ses enfants') },
                     { href: '/as-sadaqa/', icon: 'paid', label: t('Charity', 'الصدقة', 'L’aumône') }
                 ] }
