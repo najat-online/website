@@ -1,10 +1,12 @@
+import { html } from '../lib/lit.js';
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
+import './haml-calc.js';
 
 // Pregnancy: hoping for a child (the duas of the prophets, istighfar, patience), the news, the months of
 // carrying (the couple's dua, the creation in the womb, prayer and fasting made easy), the birth, what to say to
 // those waiting or expecting, and comfort in a miscarriage. Only what the Quran and authentic Sunnah give:
-// no surah is set for each month and no dua is fixed for pregnancy. Hadith numbers checked in /api/hadith.
+// no surah is set for each month and no dua is fixed for pregnancy. <haml-calc> counts the weeks (haml-calc.js). Hadith numbers checked in /api/hadith.
 const H = (en, ar, fr, ref) => ({ hadith: { text: t(en, ar, fr), ref } });
 
 const DOC = {
@@ -64,6 +66,10 @@ const DOC = {
             ]
         },
         {
+            id: 'weeks', icon: 'calculate', kids: false, title: t('Your weeks', 'أسابيع حملك', 'Vos semaines'),
+            blocks: [{ html: html`<haml-calc></haml-calc>` }]
+        },
+        {
             id: 'carrying', icon: 'pregnant_woman', title: t('The months of carrying', 'أشهر الحمل', 'Les mois de grossesse'),
             blocks: [
                 { h: t('The couple’s dua', 'دعاء الزوجين', 'L’invocation du couple') },
@@ -106,6 +112,38 @@ const DOC = {
             ]
         },
         {
+            id: 'body', icon: 'psychology', title: t('Body and heart', 'الجسد والقلب', 'Le corps et le cœur'),
+            blocks: [
+                { h: t('Her body is a trust', 'جسدها أمانة', 'Son corps est un dépôt') },
+                H('“No harm and no harming.”', '«لَا ضَرَرَ وَلَا ضِرَارَ».', '« Ni dommage, ni nuisance. »',
+                    t('Ibn Majah 2341, hasan by its chains (al-Nawawi’s Forty, 32)', 'ابن ماجه ٢٣٤١، حسن بطرقه (الأربعون النووية ٣٢)', 'Ibn Maja 2341, hasan par ses voies (les Quarante d’an-Nawawi, 32)')),
+                { list: [
+                    t('Eat well and drink enough: dates and water fed Maryam at the birth (19:25–26).', 'أحسني الطعام واشربي ما يكفي: التمر والماء كانا طعام مريم عند الولادة (مريم ٢٥–٢٦).', 'Mangez bien et buvez assez : les dattes et l’eau nourrirent Maryam à l’accouchement (19:25–26).'),
+                    t('Follow the doctor’s visits and advice, and rest when tired: keeping the child safe is part of the trust.', 'تابعي مواعيد الطبيب وتوجيهاته، واستريحي عند التعب: فحفظ الجنين من الأمانة.', 'Suivez les visites et les conseils du médecin, et reposez-vous quand vous êtes fatiguée : protéger l’enfant fait partie du dépôt.'),
+                    t('Keep away from smoke and from medicines not prescribed: harming the child in the womb is forbidden.', 'ابتعدي عن الدخان والأدوية بلا وصفة، فالإضرار بالجنين محرّم.', 'Éloignez-vous de la fumée et des médicaments non prescrits : nuire à l’enfant dans le ventre est interdit.')
+                ] },
+                { h: t('A calm heart', 'قلب مطمئن', 'Un cœur apaisé') },
+                { verse: [28, 7] },
+                { p: t('Allah told the mother of Musa: “Do not fear and do not grieve.” She put her child in the river, and He returned him to her. The child you carry is in the same hands.',
+                    'قال الله لأم موسى: ﴿وَلَا تَخَافِي وَلَا تَحْزَنِي﴾، فألقت رضيعها في اليمّ فردّه إليها. والولد الذي تحملينه في اليد نفسها.',
+                    'Allah dit à la mère de Moussa : « Ne crains pas et ne t’attriste pas. » Elle mit son enfant dans le fleuve, et Il le lui rendit. L’enfant que vous portez est entre les mêmes mains.') },
+                { verse: [13, 28] },
+                H('Every night, when he went to bed, he ﷺ joined his palms, blew into them and read “Say: He is Allah, One”, “Say: I seek refuge in the Lord of daybreak” and “Say: I seek refuge in the Lord of mankind”, then wiped over his body as far as he could, three times.',
+                    'كان ﷺ إذا أوى إلى فراشه كل ليلة جمع كفّيه ثم نفث فيهما فقرأ: ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ و﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾ و﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ﴾، ثم يمسح بهما ما استطاع من جسده، ثلاث مرات.',
+                    'Chaque nuit, en se couchant, il ﷺ joignait ses paumes, soufflait dedans et lisait « Dis : Il est Allah, Unique », « Dis : Je cherche refuge auprès du Seigneur de l’aube » et « Dis : Je cherche refuge auprès du Seigneur des hommes », puis s’en essuyait le corps autant qu’il pouvait, trois fois.',
+                    t('Bukhari 5017 (ʿAʾisha)', 'البخاري ٥٠١٧ (عائشة)', 'Boukhari 5017 (ʿAïcha)')),
+                H('“Whoever stops at a place and says: I seek refuge in the perfect words of Allah from the evil of what He created, nothing will harm him until he leaves.”', '«مَنْ نَزَلَ مَنْزِلًا ثُمَّ قَالَ: أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ، لَمْ يَضُرَّهُ شَيْءٌ حَتَّى يَرْتَحِلَ مِنْ مَنْزِلِهِ ذَلِكَ».', '« Celui qui fait halte en un lieu et dit : Je cherche refuge dans les paroles parfaites d’Allah contre le mal de ce qu’Il a créé, rien ne lui nuira jusqu’à ce qu’il reparte. »',
+                    t('Muslim 2708 (Khawla bint Hakim)', 'مسلم ٢٧٠٨ (خولة بنت حكيم)', 'Mouslim 2708 (Khawla bint Hakim)')),
+                { tip: t('No amulet, thread or charm protects the child, and no one can tell boy or girl by the shape of the belly or the cravings. Protection is the dhikr and the duʿa; the rest is with Allah.',
+                    'لا تميمة ولا خيط ولا حرز يحفظ الجنين، ولا يُعرف الذكر من الأنثى بشكل البطن ولا بالوحم. الحفظ بالذكر والدعاء، والباقي عند الله.',
+                    'Aucune amulette, aucun fil ni talisman ne protège l’enfant, et nul ne devine garçon ou fille à la forme du ventre ou aux envies. La protection, ce sont le dhikr et l’invocation ; le reste est chez Allah.'), icon: 'shield' },
+                { links: [
+                    { href: '/adhkar-as-sabah-wal-masa/', icon: 'wb_twilight', label: t('Morning and evening adhkar', 'أذكار الصباح والمساء', 'Adhkar du matin et du soir') },
+                    { href: '/ar-ruqya-ash-shariyya/', icon: 'shield', label: t('Ruqya', 'الرقية الشرعية', 'La roqya') },
+                    { href: '/rafiq-an-nawm/', icon: 'bedtime', label: t('Before sleep', 'رفيق النوم', 'Avant de dormir') }] }
+            ]
+        },
+        {
             id: 'say', icon: 'record_voice_over', title: t('What to say', 'ماذا تقول', 'Que dire'),
             blocks: [
                 { h: t('To yourself', 'لنفسك', 'Pour soi') },
@@ -134,6 +172,55 @@ const DOC = {
             ]
         },
         {
+            id: 'husband', icon: 'family_restroom', title: t('The husband’s part', 'دور الزوج', 'Le rôle du mari'),
+            blocks: [
+                H('“The best of you is the best to his family, and I am the best of you to my family.”', '«خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِي».', '« Le meilleur d’entre vous est le meilleur envers sa famille, et je suis le meilleur d’entre vous envers ma famille. »',
+                    t('Tirmidhi 3895 (ʿAʾisha)', 'الترمذي ٣٨٩٥ (عائشة)', 'Tirmidhi 3895 (ʿAïcha)')),
+                H('ʿAʾisha was asked what the Prophet ﷺ did at home. She said: “He was in the service of his family, and when the time of prayer came he went out to the prayer.”', 'سُئلت عائشة: ما كان النبي ﷺ يصنع في بيته؟ قالت: «كَانَ يَكُونُ فِي مِهْنَةِ أَهْلِهِ، فَإِذَا حَضَرَتِ الصَّلَاةُ خَرَجَ إِلَى الصَّلَاةِ».', 'On demanda à ʿAïcha ce que faisait le Prophète ﷺ chez lui. Elle dit : « Il était au service de sa famille, et quand venait l’heure de la prière il sortait pour la prière. »',
+                    t('Bukhari 676', 'البخاري ٦٧٦', 'Boukhari 676')),
+                { list: [
+                    t('Take on the heavy work of the house, and let her rest without asking.', 'تولَّ الأعمال الثقيلة في البيت، ودعها تستريح دون أن تطلب.', 'Prenez en charge les gros travaux de la maison, et laissez-la se reposer sans qu’elle ait à demander.'),
+                    t('Provide for what the pregnancy needs: food, care and the doctor are part of the upkeep Allah placed on you (65:6–7).', 'أنفق على ما يحتاجه الحمل من طعام وعلاج وطبيب، فهو من النفقة التي أوجبها الله عليك (الطلاق ٦–٧).', 'Pourvoyez à ce dont la grossesse a besoin : nourriture, soins et médecin font partie de l’entretien qu’Allah vous a confié (65:6–7).'),
+                    t('Be patient with tiredness and changes of mood: they come with carrying a child, “weakness upon weakness” (31:14).', 'اصبر على التعب وتقلّب المزاج، فهما من الحمل ﴿وَهْنًا عَلَى وَهْنٍ﴾ (لقمان ١٤).', 'Soyez patient avec la fatigue et les sautes d’humeur : elles viennent avec la grossesse, « faiblesse sur faiblesse » (31:14).'),
+                    t('Go with her to the appointments when you can, and pray for her and the child together.', 'رافقها إلى مواعيد الطبيب إن استطعت، وادعُ لها وللولد معها.', 'Accompagnez-la aux rendez-vous quand vous le pouvez, et priez avec elle pour elle et pour l’enfant.'),
+                    t('Shield her from family pressure, comparisons and hurtful questions.', 'احمها من ضغط الأهل والمقارنات والأسئلة الجارحة.', 'Protégez-la de la pression familiale, des comparaisons et des questions blessantes.')
+                ] },
+                { links: [{ href: '/huquq-az-zawjayn/', icon: 'diversity_1', label: t('Rights of the spouses', 'حقوق الزوجين', 'Les droits des époux') }] }
+            ]
+        },
+        {
+            id: 'mothers', icon: 'auto_stories', title: t('Mothers in the Quran', 'أمهات في القرآن', 'Des mères dans le Coran'),
+            blocks: [
+                { cards: [
+                    { icon: 'favorite', title: t('The first couple', 'الزوجان الأولان', 'Le premier couple'), text: t('When the pregnancy grew heavy they called on their Lord together (7:189).', 'لمّا أثقل الحمل دعوا ربّهما معًا (الأعراف ١٨٩).', 'Quand la grossesse devint lourde, ils invoquèrent ensemble leur Seigneur (7:189).') },
+                    { icon: 'volunteer_activism', title: t('Sara', 'سارة', 'Sara'), text: t('Old and barren, she laughed at the good news of Ishaq, and of Yaʿqub after him (11:71–73).', 'عجوز عقيم، ضحكت لمّا بُشّرت بإسحاق ومن وراء إسحاق يعقوب (هود ٧١–٧٣).', 'Âgée et stérile, elle rit à l’annonce d’Ishaq, et de Yaʿqoub après lui (11:71–73).') },
+                    { icon: 'water_drop', title: t('Hajar', 'هاجر', 'Hajar'), text: t('Alone with her baby in a barren valley, she trusted Allah, ran between Safa and Marwa, and Zamzam sprang up (14:37, Bukhari 3364).', 'وحدها مع رضيعها في وادٍ غير ذي زرع، توكلت على الله وسعت بين الصفا والمروة فنبع زمزم (إبراهيم ٣٧، البخاري ٣٣٦٤).', 'Seule avec son bébé dans une vallée aride, elle s’en remit à Allah, courut entre Safa et Marwa, et Zamzam jaillit (14:37, Boukhari 3364).') },
+                    { icon: 'menu_book', title: t('The wife of ʿImran', 'امرأة عمران', 'La femme de ʿImran'), text: t('She gave her unborn child to Allah, and when a girl came she sought protection for her and her offspring (3:35–37).', 'نذرت ما في بطنها لله، فلمّا وضعتها أنثى أعاذتها وذريتها بالله (آل عمران ٣٥–٣٧).', 'Elle voua à Allah l’enfant qu’elle portait, et quand ce fut une fille, elle la plaça sous Sa protection, elle et sa descendance (3:35–37).') },
+                    { icon: 'spa', title: t('Maryam', 'مريم', 'Maryam'), text: t('In the pains of birth, alone by a palm tree, she was given water and dates and told: “Do not grieve” (19:22–26).', 'في المخاض وحدها عند جذع النخلة، رُزقت الماء والرطب وقيل لها: ﴿أَلَّا تَحْزَنِي﴾ (مريم ٢٢–٢٦).', 'Dans les douleurs, seule près d’un palmier, elle reçut l’eau et les dattes et entendit : « Ne t’attriste pas » (19:22–26).') },
+                    { icon: 'sailing', title: t('The mother of Musa', 'أم موسى', 'La mère de Moussa'), text: t('Told to cast her baby into the river, she obeyed, and Allah returned him to her so her eye would be cooled (28:7–13).', 'أُمرت أن تلقي رضيعها في اليمّ فأطاعت، فردّه الله إليها كي تقرّ عينها (القصص ٧–١٣).', 'Sommée de jeter son bébé dans le fleuve, elle obéit, et Allah le lui rendit pour que son œil se réjouisse (28:7–13).') }
+                ] },
+                { links: [{ href: '/an-nisa-fil-quran/', icon: 'woman', label: t('Women in the Quran', 'النساء في القرآن', 'Les femmes dans le Coran') }] }
+            ]
+        },
+        {
+            id: 'prepare', icon: 'checklist', kids: false, title: t('Getting ready', 'الاستعداد', 'Se préparer'),
+            blocks: [
+                { check: { id: 'haml.ready', items: [
+                    { text: t('Renew the intention: to raise this child for Allah', 'جدّد النية: أن تربّي هذا الولد لله', 'Renouvelez l’intention : élever cet enfant pour Allah') },
+                    { text: t('Make duʿa every day for the child and the birth', 'ادعُ كل يوم للولد وللولادة', 'Invoquez chaque jour pour l’enfant et l’accouchement') },
+                    { text: t('Learn the Sunnah of the newborn: tahnik, the name, the ʿaqiqa', 'تعلّم سنن المولود: التحنيك والاسم والعقيقة', 'Apprenez la Sunna du nouveau-né : tahnik, nom, ʿaqiqa'), opens: [{ href: '/al-mawlud/', icon: 'child_friendly', label: t('The newborn', 'المولود', 'Le nouveau-né') }] },
+                    { text: t('Choose a good name, with its meaning', 'اختر اسمًا حسنًا وتعرّف معناه', 'Choisissez un beau nom, et son sens'), opens: [{ href: '/asma-al-mawalid/', icon: 'badge', label: t('Baby names', 'أسماء المواليد', 'Prénoms') }] },
+                    { text: t('Set aside the ʿaqiqa for the seventh day', 'جهّز العقيقة لليوم السابع', 'Prévoyez la ʿaqiqa du septième jour'), tag: 'sunnah' },
+                    { text: t('Learn the rulings of nifas', 'تعلّمي أحكام النفاس', 'Apprenez les règles du nifas'), opens: [{ href: '/al-hayd-wan-nifas/', icon: 'water_drop', label: t('Menses and nifas', 'الحيض والنفاس', 'Règles et nifas') }] },
+                    { text: t('Plan how to make up the fasts missed', 'خطّطي لقضاء ما أفطرتِ', 'Prévoyez de rattraper les jeûnes manqués'), opens: [{ href: '/hasibat-al-fidya/', icon: 'calculate', label: t('Fidya calculator', 'حاسبة الفدية', 'Calculateur de fidya') }] },
+                    { text: t('Write or update your will', 'اكتب وصيتك أو جدّدها', 'Rédigez ou mettez à jour votre testament'), note: t('“It is not right for a Muslim who has something to bequeath to spend two nights without his will written down” (Bukhari 2738).', '«مَا حَقُّ امْرِئٍ مُسْلِمٍ لَهُ شَيْءٌ يُوصِي فِيهِ يَبِيتُ لَيْلَتَيْنِ إِلَّا وَوَصِيَّتُهُ مَكْتُوبَةٌ عِنْدَهُ» (البخاري ٢٧٣٨).', '« Il ne convient pas à un musulman qui a quelque chose à léguer de passer deux nuits sans que son testament soit écrit » (Boukhari 2738).'), opens: [{ href: '/al-wasiyya/', icon: 'description', label: t('The will', 'الوصية', 'Le testament') }] },
+                    { text: t('Pack modest clothes and dates for the hospital', 'جهّزي ثيابًا ساترة وتمرًا للمستشفى', 'Préparez des vêtements pudiques et des dattes pour la maternité'), tag: 'practical' },
+                    { text: t('Ask for a woman doctor or midwife where possible', 'اطلبي طبيبة أو قابلة ما أمكن', 'Demandez une femme médecin ou sage-femme si possible'), tag: 'practical' },
+                    { text: t('Arrange help for the first forty days', 'رتّبي من يعينك في الأربعين الأولى', 'Organisez de l’aide pour les quarante premiers jours'), tag: 'practical' }
+                ] } }
+            ]
+        },
+        {
             id: 'birth', icon: 'spa', title: t('The birth', 'الولادة', 'L’accouchement'),
             blocks: [
                 { verse: [19, 23, 26] },
@@ -155,6 +242,18 @@ const DOC = {
                     { href: '/al-mawlud/', icon: 'child_friendly', label: t('The newborn', 'المولود', 'Le nouveau-né') },
                     { href: '/asma-al-mawalid/', icon: 'badge', label: t('Baby names', 'أسماء المواليد', 'Prénoms') },
                     { href: '/al-hayd-wan-nifas/', icon: 'water_drop', label: t('Menses and nifas', 'الحيض والنفاس', 'Règles et nifas') }] }
+            ]
+        },
+        {
+            id: 'questions', icon: 'help', kids: false, title: t('Questions', 'أسئلة', 'Questions'),
+            blocks: [
+                { qa: [
+                    { q: t('May I know whether it is a boy or a girl?', 'هل يجوز معرفة جنس الجنين؟', 'Puis-je savoir si c’est un garçon ou une fille ?'), a: t('Yes. Knowing it from a scan once the child is formed is seeing what has become visible, not knowing the unseen. What 31:34 keeps for Allah is the full knowledge of the womb: before any sign, and whether the child will be happy or wretched, its provision and its term.', 'نعم. معرفته بالتصوير بعد تخلّقه اطّلاع على ما ظهر، لا علم بالغيب. والذي اختصّ الله به في (لقمان ٣٤) علم ما في الأرحام كله: قبل أي علامة، وشقيّ أو سعيد، ورزقه وأجله.', 'Oui. Le savoir par l’échographie une fois l’enfant formé, c’est voir ce qui est devenu visible, non connaître l’invisible. Ce que 31:34 réserve à Allah, c’est la science entière du ventre : avant tout signe, et s’il sera heureux ou malheureux, sa subsistance et son terme.') },
+                    { q: t('Is intimacy allowed during pregnancy?', 'هل يجوز الجماع في الحمل؟', 'Les rapports sont-ils permis pendant la grossesse ?'), a: t('Yes, by agreement of the scholars, unless the doctor advises against it for her health or the child’s.', 'نعم باتفاق العلماء، إلا إن نهى الطبيب عنه لصحتها أو صحة الجنين.', 'Oui, par accord des savants, sauf si le médecin le déconseille pour sa santé ou celle de l’enfant.') },
+                    { q: t('May a pregnant woman go on Hajj or ʿUmra?', 'هل تحج الحامل أو تعتمر؟', 'Une femme enceinte peut-elle faire le Hajj ou la ʿOumra ?'), a: t('Yes, if the doctor sees no danger. She may perform the rites sitting or in a wheelchair, and ask someone to throw the pebbles for her if the crowd is a danger.', 'نعم إن لم يرَ الطبيب خطرًا، ولها أن تؤدي المناسك محمولة أو على كرسي، وأن توكّل في رمي الجمار إن خافت الزحام.', 'Oui, si le médecin n’y voit pas de danger. Elle peut accomplir les rites assise ou en fauteuil, et charger quelqu’un de lapider pour elle si la foule est un danger.') },
+                    { q: t('When the waters break, must she do ghusl?', 'إذا نزل ماء الولادة هل يجب الغسل؟', 'Quand la poche des eaux se rompt, doit-elle faire le ghousl ?'), a: t('No. Ghusl is due when the nifas ends. Before the birth she keeps praying as she can, with wudu for each prayer if the fluid keeps flowing.', 'لا، يجب الغسل عند انقطاع النفاس. وقبل الولادة تصلي كما تستطيع، وتتوضأ لكل صلاة إن استمر نزول الماء.', 'Non. Le ghousl est dû à la fin du nifas. Avant l’accouchement elle continue de prier comme elle peut, avec des ablutions pour chaque prière si le liquide continue de couler.') },
+                    { q: t('Is abortion allowed?', 'هل يجوز الإجهاض؟', 'L’avortement est-il permis ?'), a: t('After the soul is breathed in (120 days), it is forbidden by agreement, unless continuing the pregnancy truly endangers the mother’s life. Before that, most scholars forbid it without a serious reason, and the fiqh councils allow it only in narrow cases certified by trusted doctors. Ask a scholar about your own case.', 'بعد نفخ الروح (١٢٠ يومًا) يحرم باتفاق، إلا إن كان بقاء الحمل خطرًا محققًا على حياة الأم. وقبل ذلك يمنعه أكثر العلماء بلا سبب معتبر، ولم تُجزه المجامع الفقهية إلا في حالات ضيقة يقرّرها أطباء ثقات. فاسألي عالمًا عن حالتك.', 'Après l’insufflation de l’âme (120 jours), il est interdit par accord, sauf si la grossesse met réellement la vie de la mère en danger. Avant, la plupart des savants l’interdisent sans raison grave, et les conseils de fiqh ne le permettent que dans des cas étroits attestés par des médecins fiables. Demandez à un savant pour votre cas.') }
+                ] }
             ]
         },
         {
