@@ -47,7 +47,7 @@ const DOC = {
                     t('Sleep, walk, move your body, go out in daylight.', 'النوم الكافي، والمشي، والحركة، والخروج إلى ضوء النهار.', 'Dormir, marcher, bouger, sortir à la lumière du jour.'),
                     t('If sadness lasts for weeks, takes your sleep or your appetite, or brings dark thoughts, see a doctor: depression is an illness, and seeking treatment is Sunnah.', 'إن طال الحزن أسابيع، أو ذهب بنومك أو شهيتك، أو جاءت أفكار مظلمة، فراجع طبيبًا: الاكتئاب مرض، والتداوي سنة.', 'Si la tristesse dure des semaines, prend ton sommeil ou ton appétit, ou amène des pensées sombres, vois un médecin : la dépression est une maladie, et se soigner est Sunna.')
                 ] },
-                { links: [
+                { links: [{ href: '/hina-yathqul-al-hamm/', icon: 'spa', label: t('When it is too heavy', 'حين يثقل الهم', 'Quand c’est trop lourd') }, 
                     { href: '/al-ibtila/', icon: 'support', label: t('When hardship comes', 'عند الابتلاء', 'Quand l’épreuve vient') },
                     { href: '/dua-yunus/', icon: 'water', label: t('The dua of Yunus', 'دعاء يونس', 'L’invocation de Younous') }
                 ] }

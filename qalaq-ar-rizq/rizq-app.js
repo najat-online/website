@@ -143,7 +143,7 @@ const DOC = {
                     '«تَابِعُوا بَيْنَ الْحَجِّ وَالْعُمْرَةِ فَإِنَّهُمَا يَنْفِيَانِ الْفَقْرَ وَالذُّنُوبَ كَمَا يَنْفِي الْكِيرُ خَبَثَ الْحَدِيدِ وَالذَّهَبِ وَالْفِضَّةِ».',
                     '« Enchaînez le hajj et la ʿumra, car ils chassent la pauvreté et les péchés comme le soufflet chasse les scories du fer, de l’or et de l’argent. »'),
                     ref: t('Tirmidhi 810; Nasa’i 2631', 'الترمذي ٨١٠؛ النسائي ٢٦٣١', 'Tirmidhi 810 ; Nasa’i 2631') } },
-                { links: [
+                { links: [{ href: '/hina-yathqul-al-hamm/', icon: 'spa', label: t('When it is too heavy', 'حين يثقل الهم', 'Quand c’est trop lourd') }, 
                     { href: '/mawaqit-as-salat/', icon: 'schedule', label: t('Prayer times', 'مواقيت الصلاة', 'Horaires de prière') },
                     { href: '/al-misbaha/', icon: 'adjust', label: t('Istighfar with the tasbih', 'الاستغفار بالمسبحة', 'L’istighfar avec le tasbih') },
                     { href: '/al-hajj/', icon: 'landscape', label: t('Hajj & Umrah', 'الحج والعمرة', 'Hajj et ʿUmra') }] }

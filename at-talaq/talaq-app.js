@@ -81,7 +81,7 @@ const DOC = {
                     t('The children keep both parents: never use them as messengers or weapons.', 'يبقى للأولاد أبواهما: لا تجعلهم رسلًا ولا سلاحًا.', 'Les enfants gardent leurs deux parents : ne les utilisez jamais comme messagers ni comme armes.')
                 ] },
                 { tip: t('This is an outline, not a fatwa: the details of each case (words used, intention, local law) go to a scholar or a judge.', 'هذا مخطّط لا فتوى: تفاصيل كل حالة (اللفظ والنية والقانون المحلي) تُعرض على عالم أو قاضٍ.', 'Ceci est un aperçu, pas une fatwa : les détails de chaque cas (mots, intention, loi locale) relèvent d’un savant ou d’un juge.') },
-                { links: [
+                { links: [{ href: '/al-hadana/', icon: 'family_restroom', label: t('Custody and child support', 'الحضانة والنفقة', 'Garde et pension') }, 
                     { href: '/az-zawaj/', icon: 'diversity_1', label: t('Marriage', 'الزواج', 'Le mariage') },
                     { href: '/tarbiyat-al-abna/', icon: 'escalator_warning', label: t('Raising children', 'تربية الأبناء', 'Élever ses enfants') }
                 ] }

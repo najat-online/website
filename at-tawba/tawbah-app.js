@@ -56,7 +56,7 @@ const DOC = {
                     t('Follow a bad deed with a good one: it erases it (al-Tirmidhi 1987).', 'أتبع السيئة الحسنة تمحها (الترمذي ١٩٨٧).', 'Fais suivre une mauvaise action d’une bonne : elle l’efface (at-Tirmidhi 1987).'),
                     t('Keep the five prayers and the adhkar: they protect.', 'حافظ على الصلوات والأذكار فإنها حصن.', 'Garde les cinq prières et les adhkar : ils protègent.')
                 ] },
-                { links: [{ href: '/as-saghair-wal-mukaffirat/', icon: 'cleaning_services', label: t('Small sins and their expiation', 'الصغائر ومكفّراتها', 'Les petits péchés et leur expiation') }] }
+                { links: [{ href: '/at-takhallus-min-al-idman/', icon: 'self_improvement', label: t('Breaking an addiction', 'التخلص من الإدمان', 'Se libérer d’une addiction') }, { href: '/as-saghair-wal-mukaffirat/', icon: 'cleaning_services', label: t('Small sins and their expiation', 'الصغائر ومكفّراتها', 'Les petits péchés et leur expiation') }] }
             ]
         }
     ]
