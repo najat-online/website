@@ -2,11 +2,15 @@ import { html } from '../lib/lit.js';
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
 import './haml-calc.js';
+import './haml-share.js';
+import './haml-after.js';
 
 // Pregnancy: hoping for a child (the duas of the prophets, istighfar, patience), the news, the months of
 // carrying (the couple's dua, the creation in the womb, prayer and fasting made easy), the birth, what to say to
 // those waiting or expecting, and comfort in a miscarriage. Only what the Quran and authentic Sunnah give:
-// no surah is set for each month and no dua is fixed for pregnancy. <haml-calc> counts the weeks (haml-calc.js). Hadith numbers checked in /api/hadith.
+// no surah is set for each month and no dua is fixed for pregnancy. <haml-calc> counts the weeks (haml-calc.js), <haml-duas> and <haml-news>
+// show the duas one at a time and share the news as an image (haml-share.js), <haml-after> counts the days after the birth
+// (haml-after.js, also on the newborn page). Hadith numbers checked in /api/hadith.
 const H = (en, ar, fr, ref) => ({ hadith: { text: t(en, ar, fr), ref } });
 
 const DOC = {
@@ -45,12 +49,21 @@ const DOC = {
                     t('Ask in the hours when duas are answered: the last third of the night, in prostration, between the adhan and the iqama.', 'تحرَّ أوقات الإجابة: الثلث الأخير من الليل، والسجود، وبين الأذان والإقامة.', 'Demandez aux heures où les invocations sont exaucées : le dernier tiers de la nuit, la prosternation, entre l’adhan et l’iqama.'),
                     t('Charity and kindness to parents are among the causes of good that Allah opens.', 'والصدقة وبرّ الوالدين من أسباب الخير التي يفتحها الله.', 'L’aumône et la bonté envers les parents font partie des causes de bien qu’Allah ouvre.')
                 ] },
+                { h: t('If the wait is long', 'إذا طال الانتظار', 'Si l’attente dure') },
+                { list: [
+                    t('Neither spouse is to blame: Allah “makes barren whom He wills” (42:50), and the wisdom is His. Keep the marriage gentle; children are not its only purpose (30:21).', 'لا لوم على أحد الزوجين: فالله ﴿يَجْعَلُ مَنْ يَشَاءُ عَقِيمًا﴾ (الشورى ٥٠) وله الحكمة. وأبقِ الزواج رحيمًا، فليس الولد غايته الوحيدة (الروم ٢١).', 'Aucun des époux n’est à blâmer : Allah « rend stérile qui Il veut » (42:50), et la sagesse est Sienne. Gardez le mariage doux ; les enfants ne sont pas son seul but (30:21).'),
+                    t('Adoption that changes the child’s name and lineage is forbidden: “Call them by their fathers” (33:4–5). Kafala, raising an orphan or a child without family under his own name, is among the best deeds.', 'التبنّي الذي يغيّر اسم الولد ونسبه محرّم: ﴿ادْعُوهُمْ لِآبَائِهِمْ﴾ (الأحزاب ٤–٥). أما الكفالة، أن تربّي يتيمًا أو طفلًا بلا أهل باسمه، فمن أفضل الأعمال.', 'L’adoption qui change le nom et la filiation de l’enfant est interdite : « Appelez-les du nom de leurs pères » (33:4–5). La kafala, élever un orphelin ou un enfant sans famille sous son propre nom, fait partie des meilleures œuvres.'),
+                    t('A child taken in under two years old who is nursed by the wife (or her sister) five times becomes her milk child, and the family are mahram to him.', 'والطفل المكفول دون الحولين إذا أرضعته الزوجة (أو أختها) خمس رضعات صار ابنها من الرضاعة، وصار أهلها محارم له.', 'Un enfant recueilli avant deux ans et allaité cinq fois par l’épouse (ou sa sœur) devient son enfant de lait, et la famille lui est mahram.')
+                ] },
+                H('“I and the one who looks after an orphan will be in Paradise like this,” and he pointed with his index and middle fingers, slightly apart.', '«أَنَا وَكَافِلُ الْيَتِيمِ فِي الْجَنَّةِ هَكَذَا» وأشار بالسبابة والوسطى، وفرّج بينهما شيئًا.', '« Moi et celui qui prend en charge un orphelin serons au Paradis comme ceci », et il montra l’index et le majeur, un peu écartés.',
+                    t('Bukhari 5304 (Sahl ibn Saʿd)', 'البخاري ٥٣٠٤ (سهل بن سعد)', 'Boukhari 5304 (Sahl ibn Saʿd)')),
                 { tip: t('Wait with the heart at rest: whatever Allah chooses is good for the believer, and the couple remain a family, with or without children.',
                     'انتظر وقلبك مطمئن: ما يختاره الله للمؤمن خير، والزوجان أسرة بولد أو بغير ولد.',
                     'Attendez le cœur apaisé : ce qu’Allah choisit est un bien pour le croyant, et le couple reste une famille, avec ou sans enfants.') },
                 { links: [
                     { href: '/saat-al-ijaba/', icon: 'schedule', label: t('Hours of answer', 'ساعات الإجابة', 'Les heures d’exaucement') },
-                    { href: '/sayyid-al-istighfar/', icon: 'volunteer_activism', label: t('The master of istighfar', 'سيد الاستغفار', 'Le maître de l’istighfar') }] }
+                    { href: '/sayyid-al-istighfar/', icon: 'volunteer_activism', label: t('The master of istighfar', 'سيد الاستغفار', 'Le maître de l’istighfar') },
+                    { href: '/ar-radaa/', icon: 'child_care', label: t('Nursing', 'الرضاعة', 'L’allaitement') }] }
             ]
         },
         {
@@ -62,7 +75,8 @@ const DOC = {
                     t('Say al-hamdu lillah, and you may make a prostration of thanks.', 'قل: الحمد لله، ولك أن تسجد سجدة الشكر.', 'Dites al-hamdou lillah, et vous pouvez faire une prosternation de remerciement.'),
                     t('Boy or girl, both are a gift: Allah blamed those whose faces darkened at the news of a girl (16:58–59).', 'ذكراً كان أو أنثى فكلاهما هبة، وقد ذمّ الله من اسودّ وجهه إذا بُشّر بالأنثى (النحل ٥٨–٥٩).', 'Garçon ou fille, les deux sont un don : Allah a blâmé ceux dont le visage s’assombrissait à l’annonce d’une fille (16:58–59).'),
                     t('Telling the news is up to the couple; some wait a few weeks, out of discretion and to spare the grief of a loss.', 'إعلان الخبر للزوجين، وبعضهم ينتظر أسابيع تحفّظاً، ورفقاً بالنفس إن وقع سقط.', 'Annoncer la nouvelle revient au couple ; certains attendent quelques semaines, par discrétion et pour s’épargner le chagrin d’une perte.')
-                ] }
+                ] },
+                { html: html`<haml-news></haml-news>` }
             ]
         },
         {
@@ -147,12 +161,7 @@ const DOC = {
             id: 'say', icon: 'record_voice_over', title: t('What to say', 'ماذا تقول', 'Que dire'),
             blocks: [
                 { h: t('To yourself', 'لنفسك', 'Pour soi') },
-                { cards: [
-                    { icon: 'favorite', title: t('For a righteous child', 'لولد صالح', 'Pour un enfant pieux'), text: t('﴿رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ﴾ (3:38)', '﴿رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ﴾ (آل عمران ٣٨)', '﴿رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ﴾ (3:38)') },
-                    { icon: 'shield', title: t('Protection for the child', 'تحصين الولد', 'Protection de l’enfant'), text: t('﴿وَإِنِّي أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ الشَّيْطَانِ الرَّجِيمِ﴾ (3:36)', '﴿وَإِنِّي أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ الشَّيْطَانِ الرَّجِيمِ﴾ (آل عمران ٣٦)', '﴿وَإِنِّي أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ الشَّيْطَانِ الرَّجِيمِ﴾ (3:36)') },
-                    { icon: 'self_improvement', title: t('Righteous in prayer', 'مقيم الصلاة', 'Assidu à la prière'), text: t('﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾ (14:40)', '﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾ (إبراهيم ٤٠)', '﴿رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ﴾ (14:40)') },
-                    { icon: 'spa', title: t('In worry or pain', 'في القلق والألم', 'Dans l’inquiétude ou la douleur'), text: t('“O Allah, Your mercy I hope for, so do not leave me to myself for the blink of an eye, and set right all my affairs; there is no god but You.” (Abu Dawud 5090)', '«اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ» (أبو داود ٥٠٩٠)', '« Ô Allah, c’est Ta miséricorde que j’espère ; ne me laisse pas à moi-même le temps d’un clin d’œil, et arrange toutes mes affaires ; il n’y a de dieu que Toi. » (Abou Daoud 5090)') }
-                ] },
+                { html: html`<haml-duas></haml-duas>` },
                 { h: t('To a couple who wait', 'لزوجين ينتظران', 'À un couple qui attend') },
                 { list: [
                     t('Pray for them, in their presence or their absence: “May Allah give you righteous offspring and make it easy for you.”', 'ادعُ لهما في حضورهما وغيبتهما: «رزقكما الله الذرية الصالحة ويسّر لكما».', 'Priez pour eux, en leur présence ou en leur absence : « Qu’Allah vous accorde une descendance pieuse et vous facilite. »'),
@@ -164,6 +173,14 @@ const DOC = {
                     t('“May Allah make it easy for you, complete it in goodness, and give you a sound and righteous child.”', '«يسّر الله لكِ، وأتمّ لكِ بخير، ورزقكِ ولداً سليماً صالحاً».', '« Qu’Allah vous facilite, mène cela à bien, et vous accorde un enfant sain et pieux. »'),
                     t('Help her with the house and the heavy things, and spare her what tires her.', 'أعِنها في البيت وحمل الثقيل، وجنّبها ما يتعبها.', 'Aidez-la dans la maison et pour les choses lourdes, et épargnez-lui ce qui la fatigue.'),
                     t('No remarks on her body, and no guessing boy or girl by signs: it is in the knowledge of Allah (31:34).', 'لا تعليق على جسدها، ولا تخمين للذكر والأنثى بالعلامات، فعلم ذلك عند الله (لقمان ٣٤).', 'Pas de remarques sur son corps, ni de prédiction du sexe par des signes : c’est dans la science d’Allah (31:34).')
+                ] },
+                { h: t('Better left unsaid', 'ما يحسن تركه', 'Ce qu’il vaut mieux taire') },
+                { list: [
+                    t('“Are you sure it isn’t twins?”, “You’ve got so big”: remarks on her body.', '«متأكدة أنهما ليسا توأمين؟»، «كبرتِ كثيرًا»: التعليق على جسدها.', '« Tu es sûre que ce ne sont pas des jumeaux ? », « Tu as tellement grossi » : les remarques sur son corps.'),
+                    t('“I hope it’s a boy this time”: every child is a gift (42:49).', '«إن شاء الله ولد هذه المرة»: كل ولد هبة (الشورى ٤٩).', '« J’espère que ce sera un garçon cette fois » : chaque enfant est un don (42:49).'),
+                    t('Stories of hard births and things that went wrong: they bring fear, not help.', 'قصص الولادات العسيرة وما ساء فيها: تجلب الخوف لا العون.', 'Les récits d’accouchements difficiles et de complications : ils apportent la peur, pas l’aide.'),
+                    t('“Is it planned?”, “Again?”, “Already?”: the number and timing of children is the couple’s affair.', '«هل كان مقصودًا؟»، «مرة أخرى؟»، «بهذه السرعة؟»: عدد الأولاد وتوقيتهم شأن الزوجين.', '« C’était prévu ? », « Encore ? », « Déjà ? » : le nombre et le moment des enfants regardent le couple.'),
+                    t('Old wives’ advice against the doctor’s, and superstitions about what she eats or sees.', 'نصائح شائعة تخالف الطبيب، وخرافات عمّا تأكله أو تراه.', 'Les conseils de grand-mère contre ceux du médecin, et les superstitions sur ce qu’elle mange ou voit.')
                 ] },
                 { h: t('When the child is born', 'عند الولادة', 'À la naissance') },
                 { p: t('To the parents one may say, as the salaf did: “May Allah bless you in what He has given you; may you thank the Giver, and may the child reach maturity and be dutiful to you.” And the reply: “May Allah bless you and give you the same.”',
@@ -212,12 +229,22 @@ const DOC = {
                     { text: t('Choose a good name, with its meaning', 'اختر اسمًا حسنًا وتعرّف معناه', 'Choisissez un beau nom, et son sens'), opens: [{ href: '/asma-al-mawalid/', icon: 'badge', label: t('Baby names', 'أسماء المواليد', 'Prénoms') }] },
                     { text: t('Set aside the ʿaqiqa for the seventh day', 'جهّز العقيقة لليوم السابع', 'Prévoyez la ʿaqiqa du septième jour'), tag: 'sunnah' },
                     { text: t('Learn the rulings of nifas', 'تعلّمي أحكام النفاس', 'Apprenez les règles du nifas'), opens: [{ href: '/al-hayd-wan-nifas/', icon: 'water_drop', label: t('Menses and nifas', 'الحيض والنفاس', 'Règles et nifas') }] },
-                    { text: t('Plan how to make up the fasts missed', 'خطّطي لقضاء ما أفطرتِ', 'Prévoyez de rattraper les jeûnes manqués'), opens: [{ href: '/hasibat-al-fidya/', icon: 'calculate', label: t('Fidya calculator', 'حاسبة الفدية', 'Calculateur de fidya') }] },
+                    { text: t('Plan how to make up the fasts missed', 'خطّطي لقضاء ما أفطرتِ', 'Prévoyez de rattraper les jeûnes manqués'), opens: [{ href: '/mutabaat-as-siyam/#qada', icon: 'restore', label: t('Fasting tracker', 'متابعة الصيام', 'Suivi du jeûne') }, { href: '/hasibat-al-fidya/', icon: 'calculate', label: t('Fidya calculator', 'حاسبة الفدية', 'Calculateur de fidya') }] },
                     { text: t('Write or update your will', 'اكتب وصيتك أو جدّدها', 'Rédigez ou mettez à jour votre testament'), note: t('“It is not right for a Muslim who has something to bequeath to spend two nights without his will written down” (Bukhari 2738).', '«مَا حَقُّ امْرِئٍ مُسْلِمٍ لَهُ شَيْءٌ يُوصِي فِيهِ يَبِيتُ لَيْلَتَيْنِ إِلَّا وَوَصِيَّتُهُ مَكْتُوبَةٌ عِنْدَهُ» (البخاري ٢٧٣٨).', '« Il ne convient pas à un musulman qui a quelque chose à léguer de passer deux nuits sans que son testament soit écrit » (Boukhari 2738).'), opens: [{ href: '/al-wasiyya/', icon: 'description', label: t('The will', 'الوصية', 'Le testament') }] },
                     { text: t('Pack modest clothes and dates for the hospital', 'جهّزي ثيابًا ساترة وتمرًا للمستشفى', 'Préparez des vêtements pudiques et des dattes pour la maternité'), tag: 'practical' },
                     { text: t('Ask for a woman doctor or midwife where possible', 'اطلبي طبيبة أو قابلة ما أمكن', 'Demandez une femme médecin ou sage-femme si possible'), tag: 'practical' },
                     { text: t('Arrange help for the first forty days', 'رتّبي من يعينك في الأربعين الأولى', 'Organisez de l’aide pour les quarante premiers jours'), tag: 'practical' }
-                ] } }
+                ] } },
+                { h: t('For the older children', 'للأولاد الأكبر', 'Pour les aînés') },
+                { list: [
+                    t('Tell them early and simply: Allah is sending them a brother or a sister, and they can make duʿa for the baby.', 'أخبرهم مبكرًا وببساطة: الله سيرزقهم أخًا أو أختًا، ويستطيعون الدعاء له.', 'Dites-le-leur tôt et simplement : Allah va leur donner un frère ou une sœur, et ils peuvent faire des invocations pour le bébé.'),
+                    t('Give them a part: choosing between two names, preparing the baby’s things, saying the adhkar with you.', 'أشركهم: الاختيار بين اسمين، وتجهيز أغراض المولود، وقول الأذكار معك.', 'Donnez-leur un rôle : choisir entre deux prénoms, préparer les affaires du bébé, dire les adhkar avec vous.'),
+                    t('Keep their time with each parent after the birth, and be fair between them: “Fear Allah and be just between your children” (Bukhari 2587).', 'احفظ وقتهم مع كل من الوالدين بعد الولادة، واعدل بينهم: «اتَّقُوا اللَّهَ وَاعْدِلُوا بَيْنَ أَوْلَادِكُمْ» (البخاري ٢٥٨٧).', 'Gardez leur temps avec chaque parent après la naissance, et soyez justes entre eux : « Craignez Allah et soyez justes entre vos enfants » (Boukhari 2587).'),
+                    t('Jealousy is natural: name it gently, never shame it, and give them a hug the baby cannot take away.', 'الغيرة طبيعية: سمّها برفق ولا تعيّرهم بها، وامنحهم حضنًا لا يأخذه المولود.', 'La jalousie est naturelle : nommez-la doucement, ne la moquez jamais, et donnez-leur un câlin que le bébé ne leur enlève pas.')
+                ] },
+                { links: [
+                    { href: '/tarbiyat-al-abna/', icon: 'family_restroom', label: t('Raising children', 'تربية الأبناء', 'Élever ses enfants') },
+                    { href: '/adiya-lil-atfal/', icon: 'child_care', label: t('Duas for kids', 'أدعية للأطفال', 'Invocations pour enfants') }] }
             ]
         },
         {
@@ -245,6 +272,29 @@ const DOC = {
             ]
         },
         {
+            id: 'after', icon: 'bedtime', kids: false, title: t('The forty days after', 'الأربعون بعد الولادة', 'Les quarante jours après'),
+            blocks: [
+                { html: html`<haml-after></haml-after>` },
+                { list: [
+                    t('Nifas lasts until the bleeding stops, at most forty days for most scholars (Abu Dawud 311). When it stops, even before forty, she does ghusl, prays and fasts.', 'يمتدّ النفاس حتى ينقطع الدم، وأكثره أربعون يومًا عند أكثر العلماء (أبو داود ٣١١). فإذا انقطع ولو قبل الأربعين اغتسلت وصلّت وصامت.', 'Le nifas dure jusqu’à l’arrêt du sang, au plus quarante jours pour la plupart des savants (Abou Daoud 311). S’il cesse, même avant quarante, elle fait le ghousl, prie et jeûne.'),
+                    t('During nifas intimacy is forbidden, as in menses (2:222); everything else between the spouses remains.', 'ويحرم الجماع في النفاس كالحيض (البقرة ٢٢٢)، ويبقى ما سواه بين الزوجين.', 'Pendant le nifas les rapports sont interdits, comme pendant les règles (2:222) ; tout le reste entre époux demeure.'),
+                    t('Dhikr, duʿa and listening to the Quran are always open to her; she does not miss Allah’s company in these days.', 'والذكر والدعاء وسماع القرآن مفتوحة لها دائمًا، فلا تفقد الصلة بالله في هذه الأيام.', 'Le dhikr, l’invocation et l’écoute du Coran lui restent toujours ouverts ; elle ne perd pas la compagnie d’Allah ces jours-là.')
+                ] },
+                { h: t('Sadness after the birth', 'الحزن بعد الولادة', 'La tristesse après la naissance') },
+                { p: t('Many mothers feel tearful, anxious or empty in the first weeks. It is not weak faith or ingratitude: the body and the nights have changed. If it lasts beyond two weeks, or she cannot sleep, eat or care for herself or the baby, see a doctor: seeking a cure is from the Sunnah (Bukhari 5678).', 'تشعر كثير من الأمهات بالبكاء أو القلق أو الفراغ في الأسابيع الأولى. وليس ذلك ضعف إيمان ولا جحودًا، بل تغيّر الجسد والليالي. فإن دام أكثر من أسبوعين، أو عجزت عن النوم أو الأكل أو رعاية نفسها والمولود، فلتراجع طبيبًا، فالتداوي من السنة (البخاري ٥٦٧٨).', 'Beaucoup de mères se sentent en larmes, anxieuses ou vides les premières semaines. Ce n’est ni une foi faible ni de l’ingratitude : le corps et les nuits ont changé. Si cela dure plus de deux semaines, ou si elle ne peut plus dormir, manger ou prendre soin d’elle et du bébé, qu’elle voie un médecin : se soigner fait partie de la Sunna (Boukhari 5678).') },
+                { h: t('Visiting a new mother', 'زيارة النفساء', 'Rendre visite à une jeune maman') },
+                { list: [
+                    t('Ask before coming, keep it short, and come when she is ready.', 'استأذن قبل الزيارة، وأوجز، وتعال حين تكون مستعدة.', 'Demandez avant de venir, restez peu, et venez quand elle est prête.'),
+                    t('Bring a meal or take a task: the visit should lighten her, not tire her.', 'احمل طعامًا أو تولَّ عملًا، فالزيارة تخفّف عنها ولا تتعبها.', 'Apportez un repas ou prenez une tâche : la visite doit l’alléger, pas la fatiguer.'),
+                    t('Say the duʿa for the child and keep your opinions on feeding, sleep and weight to yourself unless asked.', 'قل الدعاء للمولود، واحتفظ برأيك في الرضاعة والنوم والوزن ما لم تُسأل.', 'Dites l’invocation pour l’enfant et gardez vos avis sur l’alimentation, le sommeil et le poids, sauf si on vous les demande.')
+                ] },
+                { links: [
+                    { href: '/ar-radaa/', icon: 'child_care', label: t('Nursing', 'الرضاعة', 'L’allaitement') },
+                    { href: '/al-mawlud/', icon: 'child_friendly', label: t('The newborn', 'المولود', 'Le nouveau-né') },
+                    { href: '/iyadat-al-marid/', icon: 'healing', label: t('Visiting the sick', 'عيادة المريض', 'Visiter le malade') }] }
+            ]
+        },
+        {
             id: 'questions', icon: 'help', kids: false, title: t('Questions', 'أسئلة', 'Questions'),
             blocks: [
                 { qa: [
@@ -252,6 +302,9 @@ const DOC = {
                     { q: t('Is intimacy allowed during pregnancy?', 'هل يجوز الجماع في الحمل؟', 'Les rapports sont-ils permis pendant la grossesse ?'), a: t('Yes, by agreement of the scholars, unless the doctor advises against it for her health or the child’s.', 'نعم باتفاق العلماء، إلا إن نهى الطبيب عنه لصحتها أو صحة الجنين.', 'Oui, par accord des savants, sauf si le médecin le déconseille pour sa santé ou celle de l’enfant.') },
                     { q: t('May a pregnant woman go on Hajj or ʿUmra?', 'هل تحج الحامل أو تعتمر؟', 'Une femme enceinte peut-elle faire le Hajj ou la ʿOumra ?'), a: t('Yes, if the doctor sees no danger. She may perform the rites sitting or in a wheelchair, and ask someone to throw the pebbles for her if the crowd is a danger.', 'نعم إن لم يرَ الطبيب خطرًا، ولها أن تؤدي المناسك محمولة أو على كرسي، وأن توكّل في رمي الجمار إن خافت الزحام.', 'Oui, si le médecin n’y voit pas de danger. Elle peut accomplir les rites assise ou en fauteuil, et charger quelqu’un de lapider pour elle si la foule est un danger.') },
                     { q: t('When the waters break, must she do ghusl?', 'إذا نزل ماء الولادة هل يجب الغسل؟', 'Quand la poche des eaux se rompt, doit-elle faire le ghousl ?'), a: t('No. Ghusl is due when the nifas ends. Before the birth she keeps praying as she can, with wudu for each prayer if the fluid keeps flowing.', 'لا، يجب الغسل عند انقطاع النفاس. وقبل الولادة تصلي كما تستطيع، وتتوضأ لكل صلاة إن استمر نزول الماء.', 'Non. Le ghousl est dû à la fin du nifas. Avant l’accouchement elle continue de prier comme elle peut, avec des ablutions pour chaque prière si le liquide continue de couler.') },
+                    { q: t('Twins: when does the nifas begin?', 'التوأم: متى يبدأ النفاس؟', 'Des jumeaux : quand commence le nifas ?'), a: t('Most scholars count it from the first child; the forty days are counted from there.', 'يحسبه أكثر العلماء من الولد الأول، ومنه تُعدّ الأربعون.', 'La plupart des savants le comptent à partir du premier enfant ; les quarante jours se comptent de là.') },
+                    { q: t('After a caesarean, is there nifas?', 'بعد القيصرية هل يكون نفاس؟', 'Après une césarienne, y a-t-il un nifas ?'), a: t('The ruling follows the bleeding: if blood comes from the womb, it is nifas, however the child was born; if none comes, there is no nifas and she prays, with tayammum if water would harm the wound.', 'الحكم للدم: إن نزل دم من الرحم فهو نفاس أيًّا كانت الولادة، وإن لم ينزل فلا نفاس وتصلي، وتتيمم إن ضرّها الماء على الجرح.', 'Le statut suit le sang : s’il vient de l’utérus, c’est le nifas, quelle que soit la naissance ; s’il n’en vient pas, il n’y a pas de nifas et elle prie, avec le tayammoum si l’eau nuit à la plaie.') },
+                    { q: t('Labour began in a prayer’s time: what about that prayer?', 'بدأ الطلق في وقت صلاة: ما حكمها؟', 'Le travail commence pendant le temps d’une prière : et cette prière ?'), a: t('Before the birth she prays as she can, even in pain, sitting or lying. If the time had come and she could have prayed before the nifas began, most scholars say she makes up that prayer once she is pure.', 'تصلي قبل الولادة كما تستطيع ولو مع الألم، جالسة أو مضطجعة. وإن دخل الوقت وأمكنها أن تصلي قبل نزول دم النفاس، فأكثر العلماء على أنها تقضي تلك الصلاة إذا طهرت.', 'Avant la naissance elle prie comme elle peut, même dans la douleur, assise ou allongée. Si le temps était venu et qu’elle pouvait prier avant le début du nifas, la plupart des savants disent qu’elle rattrape cette prière une fois pure.') },
                     { q: t('Is abortion allowed?', 'هل يجوز الإجهاض؟', 'L’avortement est-il permis ?'), a: t('After the soul is breathed in (120 days), it is forbidden by agreement, unless continuing the pregnancy truly endangers the mother’s life. Before that, most scholars forbid it without a serious reason, and the fiqh councils allow it only in narrow cases certified by trusted doctors. Ask a scholar about your own case.', 'بعد نفخ الروح (١٢٠ يومًا) يحرم باتفاق، إلا إن كان بقاء الحمل خطرًا محققًا على حياة الأم. وقبل ذلك يمنعه أكثر العلماء بلا سبب معتبر، ولم تُجزه المجامع الفقهية إلا في حالات ضيقة يقرّرها أطباء ثقات. فاسألي عالمًا عن حالتك.', 'Après l’insufflation de l’âme (120 jours), il est interdit par accord, sauf si la grossesse met réellement la vie de la mère en danger. Avant, la plupart des savants l’interdisent sans raison grave, et les conseils de fiqh ne le permettent que dans des cas étroits attestés par des médecins fiables. Demandez à un savant pour votre cas.') }
                 ] }
             ]
@@ -270,6 +323,9 @@ const DOC = {
                 { qa: [
                     { q: t('Is the bleeding nifas?', 'هل الدم نفاس؟', 'Le sang est-il du nifas ?'), a: t('If the fetus had begun to show human form (usually from about the 81st day), the bleeding is nifas; before that, most scholars count it as ordinary bleeding, and she prays and fasts.', 'إن كان قد تبيّن فيه خلق الإنسان (غالباً من نحو اليوم الحادي والثمانين) فالدم نفاس، وقبل ذلك يعدّه أكثر العلماء دم فساد فتصلي وتصوم.', 'Si le fœtus avait commencé à prendre forme humaine (généralement vers le 81ᵉ jour), le sang est du nifas ; avant, la plupart des savants le comptent comme un saignement ordinaire, et elle prie et jeûne.') },
                     { q: t('Is the child washed, prayed over and named?', 'هل يُغسّل ويُصلّى عليه ويُسمّى؟', 'L’enfant est-il lavé, prié et nommé ?'), a: t('After four months, when the soul has been breathed in, the child is washed, shrouded, prayed over, buried and named (the view of Ahmad and others). Before that, it is buried without the prayer.', 'إذا تمّ له أربعة أشهر ونُفخت فيه الروح غُسّل وكُفّن وصُلّي عليه ودُفن وسُمّي (قول أحمد وغيره). وقبل ذلك يُدفن بلا صلاة.', 'Après quatre mois, quand l’âme a été insufflée, l’enfant est lavé, enveloppé d’un linceul, prié, enterré et nommé (avis d’Ahmad et d’autres). Avant, il est enterré sans prière.') },
+                    { q: t('If the baby was born alive and then died?', 'إن وُلد حيًّا ثم مات؟', 'Si le bébé est né vivant puis est mort ?'), a: t('If the baby cried or showed life, it is named, washed, prayed over, and it inherits and is inherited: “When the newborn cries out, he inherits” (Abu Dawud 2920).', 'إن استهلّ أو ظهرت حياته سُمّي وغُسّل وصُلّي عليه، ووَرِث ووُرِث: «إِذَا اسْتَهَلَّ الْمَوْلُودُ وَرِثَ» (أبو داود ٢٩٢٠).', 'Si le bébé a crié ou montré la vie, il est nommé, lavé, prié, et il hérite et l’on hérite de lui : « Quand le nouveau-né crie, il hérite » (Abou Daoud 2920).') },
+                    { q: t('Where is the child now?', 'أين الطفل الآن؟', 'Où est l’enfant maintenant ?'), a: t('The children of the Muslims who die young are in Paradise. When the Prophet’s son Ibrahim died, he said: “He has a wet nurse in Paradise” (Bukhari 1382).', 'أطفال المسلمين الذين يموتون صغارًا في الجنة، ولمّا مات إبراهيم ابن النبي ﷺ قال: «إِنَّ لَهُ مُرْضِعًا فِي الْجَنَّةِ» (البخاري ١٣٨٢).', 'Les enfants des musulmans morts petits sont au Paradis. Quand Ibrahim, le fils du Prophète ﷺ, mourut, il dit : « Il a une nourrice au Paradis » (Boukhari 1382).') },
+                    { q: t('Is the ʿaqiqa done for a stillborn child?', 'هل يُعقّ عن السقط؟', 'Fait-on la ʿaqiqa pour un enfant mort-né ?'), a: t('Scholars differ. Some recommend it for a child who died after the soul was breathed in (four months); others say it is only for a child born alive. It is not an obligation either way.', 'اختلف العلماء: فاستحبّها بعضهم لمن مات بعد نفخ الروح (أربعة أشهر)، وقال آخرون إنها لمن وُلد حيًّا. وليست واجبة على القولين.', 'Les savants divergent. Certains la recommandent pour un enfant mort après l’insufflation de l’âme (quatre mois) ; d’autres la réservent à l’enfant né vivant. Elle n’est obligatoire dans aucun cas.') },
                     { q: t('What do I say to a mother who lost her baby?', 'ماذا أقول لأمّ فقدت جنينها؟', 'Que dire à une mère qui a perdu son bébé ?'), a: t('“To Allah belongs what He took and what He gave, and everything has its term with Him; be patient and hope for the reward” (Bukhari 1284). Then be present: a meal, help at home, and few words.', '«إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلٌّ عِنْدَهُ بِأَجَلٍ مُسَمًّى، فَلْتَصْبِرْ وَلْتَحْتَسِبْ» (البخاري ١٢٨٤). ثم كن قريباً: طعام، وعون في البيت، وكلام قليل.', '« À Allah appartient ce qu’Il a pris et ce qu’Il a donné, et toute chose a auprès de Lui un terme fixé ; sois patiente et espère la récompense » (Boukhari 1284). Puis soyez présent : un repas, de l’aide à la maison, et peu de mots.') }
                 ] },
                 { links: [

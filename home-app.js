@@ -341,11 +341,11 @@ export class HomeApp extends I18nElement {
         this.spy = new SectionSpy(this, 'section.group', 0.4);
     }
 
-    /** The apps whose name (in any language) or description has the words typed, names first. */
+    /** The apps whose name (in any language), keywords or description has the words typed, names first. */
     foundApps(q) {
         const fq = fold(q.trim());
         return APPS.filter(isShown).map(a => {
-            const name = fold(`${a.name.ar} ${a.name.en} ${a.name.fr}`), desc = fold(pick(a.desc, this.lang) || '');
+            const name = fold(`${a.name.ar} ${a.name.en} ${a.name.fr} ${a.keywords || ''}`), desc = fold(pick(a.desc, this.lang) || '');
             return { a, score: name.includes(fq) ? 2 : desc.includes(fq) ? 1 : 0 };
         }).filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 24).map(x => x.a);
     }

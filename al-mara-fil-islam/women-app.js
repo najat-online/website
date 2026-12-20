@@ -73,7 +73,8 @@ const DOC = {
                 { hadith: { text: t('“Who most deserves my good company?” — “Your mother.” — “Then who?” — “Your mother.” — “Then who?” — “Your mother.” — “Then who?” — “Your father.”', 'قال رجل: من أحق الناس بحسن صحابتي؟ قال: «أمك»، قال: ثم من؟ قال: «أمك»، قال: ثم من؟ قال: «أمك»، قال: ثم من؟ قال: «أبوك».', '« Qui mérite le plus ma bonne compagnie ? » — « Ta mère. » — « Puis qui ? » — « Ta mère. » — « Puis qui ? » — « Ta mère. » — « Puis qui ? » — « Ton père. »'), ref: t('Bukhari 5971', 'البخاري ٥٩٧١', 'Boukhari 5971') } },
                 { p: t('Islam overturned the custom of treating daughters as a burden. The Prophet ﷺ said that whoever brings up two girls until they come of age will be with him on the Day of Resurrection, like two joined fingers (Muslim 2631).',
                     'وقد أبطل الإسلام عادة اعتبار البنات عبئاً، وقال النبي ﷺ: «من عال جاريتين حتى تبلغا جاء يوم القيامة أنا وهو» وضمّ أصابعه (مسلم ٢٦٣١).',
-                    'L’islam a renversé l’usage de voir les filles comme un fardeau. Le Prophète ﷺ a dit que celui qui élève deux filles jusqu’à leur maturité sera avec lui au Jour de la Résurrection, comme deux doigts joints (Mouslim 2631).') }
+                    'L’islam a renversé l’usage de voir les filles comme un fardeau. Le Prophète ﷺ a dit que celui qui élève deux filles jusqu’à leur maturité sera avec lui au Jour de la Résurrection, comme deux doigts joints (Mouslim 2631).') },
+                { links: [{ href: '/al-haml/', icon: 'pregnant_woman', label: t('Pregnancy', 'الحمل', 'La grossesse') }, { href: '/ar-radaa/', icon: 'child_care', label: t('Nursing', 'الرضاعة', 'L’allaitement') }] }
             ]
         },
         {

@@ -1,5 +1,7 @@
+import { html } from '../lib/lit.js';
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
+import '../al-haml/haml-after.js';
 
 // A child is born: the Sunnah of the first days (tahnik, the name, the ʿaqiqa on the seventh day,
 // shaving the head, circumcision), protection, breastfeeding, questions and rulings (from «٤٣ فائدة في أحكام المولود»,
@@ -17,8 +19,12 @@ const DOC = {
                 { p: t('Thank Allah for the child, boy or girl, and congratulate the parents with a prayer for blessing.', 'احمد الله على المولود ذكراً كان أو أنثى، وهنّئ والديه بالدعاء له بالبركة.', 'Remerciez Allah pour l’enfant, garçon ou fille, et félicitez les parents en demandant pour lui la bénédiction.') },
                 { hadith: { text: t('“Every child is born upon the fitra; then his parents make him a Jew, a Christian or a Magian…”', '«كُلُّ مَوْلُودٍ يُولَدُ عَلَى الْفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ أَوْ يُمَجِّسَانِهِ…»', '« Tout enfant naît sur la fitra ; ce sont ses parents qui en font un juif, un chrétien ou un mazdéen… »'),
                     ref: t('Bukhari 1385', 'البخاري ١٣٨٥', 'Boukhari 1385') } },
-                { links: [{ href: '/al-haml/', icon: 'pregnant_woman', label: t('Before the birth: pregnancy', 'قبل الولادة: الحمل', 'Avant la naissance : la grossesse') }] }
+                { links: [{ href: '/al-haml/', icon: 'pregnant_woman', label: t('Before the birth: pregnancy', 'قبل الولادة: الحمل', 'Avant la naissance : la grossesse') }, { href: '/ar-radaa/', icon: 'child_care', label: t('Nursing', 'الرضاعة', 'L’allaitement') }] }
             ]
+        },
+        {
+            id: 'days', icon: 'event', title: t('The days ahead', 'الأيام القادمة', 'Les jours à venir'),
+            blocks: [{ html: html`<haml-after></haml-after>` }]
         },
         {
             id: 'first', icon: 'wb_sunny', title: t('The first day', 'اليوم الأول', 'Le premier jour'),

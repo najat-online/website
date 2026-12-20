@@ -90,7 +90,7 @@ export class SearchAll extends I18nElement {
     pages(fq) {
         return APPS.filter(isShown).map(a => {
             const name = pick(a.name, this.lang), desc = pick(a.desc, this.lang);
-            const hay = fold(`${name} ${a.name.ar} ${a.name.en} ${a.name.fr}`);
+            const hay = fold(`${name} ${a.name.ar} ${a.name.en} ${a.name.fr} ${a.keywords || ''}`);
             const score = hay.includes(fq) ? 2 : fold(desc).includes(fq) ? 1 : 0;
             return { a, name, desc, score };
         }).filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, MAX);
