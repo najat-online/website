@@ -34,7 +34,7 @@ const DOC = {
                     'La liste suit le tamattouʿ, le plus courant aujourd’hui : une ʿOumra dans les mois du Hajj, la sortie d’ihram, puis l’ihram du Hajj le 8, avec un hady. En qiran (ʿOumra et Hajj en un seul ihram, avec hady) et en ifrad (le Hajj seul), on reste en ihram du miqat au jour du sacrifice. Suis le savant de ton groupe pour les détails de ton cas.') },
                 { links: [
                     { href: '/al-hajj/', icon: 'mosque', label: t('Hajj', 'الحج', 'Le Hajj') },
-                    { href: '/al-umra/', icon: 'mosque', label: t('ʿUmra', 'العمرة', 'La ʿOumra') },
+                    { href: '/al-umra/', icon: 'mosque', label: t('Umrah', 'العمرة', 'La ʿOmra') },
                     { href: '/adad-al-ashwat/', icon: 'cached', label: t('Tawaf and saʿi counter', 'عدّاد الأشواط', 'Compteur de tawaf et de saʿy') },
                     { href: '/ashr-dhil-hijja/', icon: 'event', label: t('The ten days of Dhu al-Hijja', 'عشر ذي الحجة', 'Les dix jours de Dhou al-Hijja') }
                 ] }

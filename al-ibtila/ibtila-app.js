@@ -82,7 +82,7 @@ const DOC = {
                     { href: '/as-sabr-war-rida/', icon: 'hourglass_top', label: t('Patience', 'الصبر والرضا', 'La patience') },
                     { href: '/tibb-al-qulub/', icon: 'health_and_safety', label: t('Medicine of the hearts', 'طب القلوب', 'La médecine des cœurs') },
                     { href: '/dua-yunus/', icon: 'water', label: t('The duʿa of Yunus', 'دعاء يونس', 'La doua de Younous') },
-                    { href: '/adiya-hasab-al-hal/', icon: 'collections_bookmark', label: t('Du’as by need', 'أدعية حسب الحاجة', 'Douas par besoin') },
+                    { href: '/adiya-hasab-al-hal/', icon: 'collections_bookmark', label: t('Duʿas by need', 'أدعية حسب الحاجة', 'Douas par besoin') },
                     { href: '/al-janaza/', icon: 'deceased', label: t('The funeral', 'الجنازة', 'Les funérailles') }] }
             ]
         }

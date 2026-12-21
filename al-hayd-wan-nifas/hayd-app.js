@@ -69,7 +69,7 @@ const DOC = {
                     { title: t('The ghusl', 'الغسل', 'Le ghusl'), text: t('Intention, then water over the whole body, as in the ghusl of janaba.', 'النية، ثم تعميم الجسد بالماء، كغسل الجنابة.', 'L’intention, puis l’eau sur tout le corps, comme le ghusl de janaba.') },
                     { title: t('The prayer of that time', 'صلاة الوقت', 'La prière du moment'), text: t('If she becomes pure before a prayer’s time ends, she prays it.', 'إن طهرت قبل خروج وقت صلاة صلّتها.', 'Si elle devient pure avant la fin du temps d’une prière, elle la prie.') }
                 ] },
-                { links: [{ href: '/hajj-al-mara/', icon: 'mosque', label: t('Hajj and ʿUmra for women', 'حج المرأة وعمرتها', 'Hajj et ʿOmra pour les femmes') }, { href: '/daftar-al-hayd/', icon: 'event_note', label: t('Period log', 'دفتر الحيض', 'Carnet des règles') }, 
+                { links: [{ href: '/hajj-al-mara/', icon: 'mosque', label: t('Hajj and Umrah for women', 'حج المرأة وعمرتها', 'Hajj et ʿOmra pour les femmes') }, { href: '/daftar-al-hayd/', icon: 'event_note', label: t('Period log', 'دفتر الحيض', 'Carnet des règles') }, 
                     { href: '/at-tahara/', icon: 'clean_hands', label: t('Purity', 'الطهارة', 'La purification') },
                     { href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') }
                 ] }

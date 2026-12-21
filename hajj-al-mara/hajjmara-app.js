@@ -69,7 +69,7 @@ const DOC = {
                 ] },
                 { links: [
                     { href: '/al-hajj/', icon: 'mosque', label: t('Hajj', 'الحج', 'Le Hajj') },
-                    { href: '/al-umra/', icon: 'mosque', label: t('ʿUmra', 'العمرة', 'La ʿOumra') },
+                    { href: '/al-umra/', icon: 'mosque', label: t('Umrah', 'العمرة', 'La ʿOmra') },
                     { href: '/qaimat-al-hajj/', icon: 'checklist', label: t('Hajj checklist', 'قائمة الحج', 'Liste du Hajj') },
                     { href: '/daftar-al-hayd/', icon: 'event_note', label: t('Period log', 'دفتر الحيض', 'Carnet des règles') }] }
             ]
