@@ -4,8 +4,8 @@ import { base, icon } from '../lib/ui.js';
 import { kit } from '../lib/kit.js';
 import { getQuery, setQuery } from '../lib/store.js';
 import { fetchJson } from '../lib/net.js';
-import { APPS, isShown } from '../lib/apps.js';
 import { fold, folded } from '../lib/fold.js';
+import { findApps } from '../lib/find-apps.js';
 
 // <search-all>: one search over the site — the pages (lib/apps.js), the names of Allah, the Quran (api/quran/search-*.json,
 // in the language of the query), Hisn al-Muslim, and the Forty (al-Nawawi, Qudsi, al-Dehlawi). The big hadith collections
@@ -87,13 +87,8 @@ export class SearchAll extends I18nElement {
         return html`${from > 0 ? '…' : ''}${text.slice(from, s)}<mark>${text.slice(s, e)}</mark>${text.slice(e, to)}${to < text.length ? '…' : ''}`;
     }
 
-    pages(fq) {
-        return APPS.filter(isShown).map(a => {
-            const name = pick(a.name, this.lang), desc = pick(a.desc, this.lang);
-            const hay = fold(`${name} ${a.name.ar} ${a.name.en} ${a.name.fr} ${a.keywords || ''}`);
-            const score = hay.includes(fq) ? 2 : fold(desc).includes(fq) ? 1 : 0;
-            return { a, name, desc, score };
-        }).filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, MAX);
+    pages(q) {
+        return findApps(q, this.lang, MAX).map(({ a, score }) => ({ a, name: pick(a.name, this.lang), desc: pick(a.desc, this.lang), score }));
     }
 
     quran(fq, l) {
@@ -110,7 +105,7 @@ export class SearchAll extends I18nElement {
     render() {
         const q = this.term.trim(), fq = folded(q).f, l = this.qlang(q), ed = l === 'ar' ? 'ara' : l === 'fr' ? 'fra' : 'eng';
         const ready = q.length > 1;
-        const pages = ready ? this.pages(fq) : [];
+        const pages = ready ? this.pages(q) : [];
         const names = ready && this.data.names ? this.data.names.filter(n => fold(`${n.ar} ${n.tr} ${n.en} ${n.fr} ${n.meaning_ar || ''}`).includes(fq)).slice(0, MAX) : [];
         const quran = ready ? this.quran(fq, l) : null;
         let hisn = [];

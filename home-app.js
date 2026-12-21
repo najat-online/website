@@ -1,5 +1,6 @@
 import { html, css } from './lib/lit.js';
 import { salatNow, onWake } from './lib/salat-now.js';
+import { findApps } from './lib/find-apps.js';
 import { moments } from './lib/now.js';
 import { currentWeather } from './lib/weather.js';
 import './lib/salat-now-card.js';
@@ -343,11 +344,7 @@ export class HomeApp extends I18nElement {
 
     /** The apps whose name (in any language), keywords or description has the words typed, names first. */
     foundApps(q) {
-        const fq = fold(q.trim());
-        return APPS.filter(isShown).map(a => {
-            const name = fold(`${a.name.ar} ${a.name.en} ${a.name.fr} ${a.keywords || ''}`), desc = fold(pick(a.desc, this.lang) || '');
-            return { a, score: name.includes(fq) ? 2 : desc.includes(fq) ? 1 : 0 };
-        }).filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 24).map(x => x.a);
+        return findApps(q, this.lang).map(x => x.a);
     }
 
     /** Enter: the whole site's search, with the words. */
