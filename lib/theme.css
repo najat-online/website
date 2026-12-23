@@ -160,6 +160,10 @@ body {
   transition: background-color .25s var(--bb-ease), color .25s var(--bb-ease);
 }
 
+/* A page followed by the «More in this section» card: the room for the floating buttons moves under that card. */
+:root:has(body > bb-related) { --bb-page-end: 16px; }
+:root:has(body > bb-related) body { padding-bottom: 56px; }
+
 ::selection { background: var(--bb-primary-soft); }
 
 /* ---------- Scrollbar: slim pill that matches the palette ---------- */

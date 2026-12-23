@@ -197,7 +197,11 @@ export class HomeApp extends I18nElement {
             background: color-mix(in srgb, var(--bb-bg) 90%, transparent);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+            --fade: linear-gradient(var(--fade-dir, to right), transparent, #000 var(--bb-gutter), #000 calc(100% - 48px), transparent);
+            mask-image: var(--fade);
+            -webkit-mask-image: var(--fade);
         }
+        .sections:dir(rtl) { --fade-dir: to left; }
         .sections::-webkit-scrollbar { display: none; }
         .sections .chip { flex: none; }
         .sections .chip .icon { color: color-mix(in srgb, var(--c) 70%, var(--bb-text)); }
@@ -504,7 +508,7 @@ export class HomeApp extends I18nElement {
                         aria-pressed=${fav} title=${this.t(fav ? 'removeFav' : 'addFav')} aria-label=${this.t(fav ? 'removeFav' : 'addFav')}>${icon('star', fav ? 'fill' : '')}</button>`}
                 <span class="logo">${icon(app.icon)}</span>
                 <h3>${label ? pick(label, this.lang) : pick(app.name, this.lang)}</h3>
-                <p>${label ? pick(app.name, this.lang) : pick(app.desc, this.lang)}</p>
+                <p>${label && pick(label, this.lang) !== pick(app.name, this.lang) ? pick(app.name, this.lang) : pick(app.desc, this.lang)}</p>
             </a>`;
     }
 
@@ -606,12 +610,13 @@ export class HomeApp extends I18nElement {
                         <div class="continue">
                             ${this.progress.map(p => {
                                 const app = appById(p.app);
+                                const name = pick(app.name, this.lang), label = pick(p.label, this.lang) || name;
                                 return html`
                                     <a class="card" href=${freshUrl(app.id, p.url)} style="--c:${app.color}">
                                         <span class="logo">${icon(app.icon)}</span>
                                         <span class="txt">
-                                            <strong>${pick(p.label, this.lang) || pick(app.name, this.lang)}</strong>
-                                            <small>${pick(app.name, this.lang)} · ${this.ago(p.at)}</small>
+                                            <strong>${label}</strong>
+                                            <small>${label === name ? '' : `${name} · `}${this.ago(p.at)}</small>
                                         </span>
                                     </a>`;
                             })}
