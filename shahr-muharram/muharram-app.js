@@ -1,5 +1,6 @@
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
+import { everyMonth } from '../lib/month-common.js';
 
 // The month of Muharram: a sacred month, «the month of Allah», the best fasting after Ramadan, the day of Ashura
 // and the ninth with it, the new Hijri year, and what is not established. Hadith numbers checked in /api/hadith.
@@ -74,7 +75,8 @@ const DOC = {
                     t('Making it a day of mourning and self-harm: patience at a calamity is what the Sunnah asks.', 'جعله يوم مأتم ولطم: والسنة الصبر عند المصيبة.', 'En faire un jour de deuil et de coups : la Sunna demande la patience dans l’épreuve.')
                 ] }
             ]
-        }
+        },
+        everyMonth(1)
     ]
 };
 

@@ -1,5 +1,6 @@
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
+import { everyMonth } from '../lib/month-common.js';
 
 // The month of Shaʿban: why it, its fasting, a daily and a weekly programme, the night of mid-Shaʿban and clean
 // hearts, supplications with their sources, and getting ready for Ramadan. Hadith numbers checked in /api/hadith.
@@ -130,7 +131,8 @@ const DOC = {
                     { href: '/ramadan-was-siyam/#day', icon: 'schedule', label: t('A day in Ramadan', 'يومك في رمضان', 'Une journée de Ramadan') }
                 ] }
             ]
-        }
+        },
+        everyMonth(8)
     ]
 };
 

@@ -1,5 +1,6 @@
 import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
+import { everyMonth } from '../lib/month-common.js';
 
 // The month of Rajab: a sacred month, a daily and a weekly programme of legislated deeds, the road to Ramadan,
 // and what is not established about Rajab. Hadith numbers checked in /api/hadith.
@@ -203,7 +204,8 @@ const DOC = {
                 ] },
                 { tip: t('Leaving what is not established is not leaving Rajab: the sacred month is honoured by keeping away from wrong and doing more of what is legislated.', 'ترك ما لم يثبت ليس تركًا لرجب: فالشهر الحرام يُعظَّم باجتناب الظلم والإكثار من المشروع.', 'Laisser ce qui n’est pas établi, ce n’est pas délaisser Rajab : le mois sacré s’honore en évitant le tort et en faisant davantage ce qui est légiféré.') }
             ]
-        }
+        },
+        everyMonth(7)
     ]
 };
 
