@@ -71,7 +71,7 @@ const DOC = {
                     t('Questions about how he died, blame for what was or was not done.', 'السؤال عن تفاصيل الوفاة، واللوم على ما فُعل أو لم يُفعل.', 'Les questions sur la façon dont il est mort, les reproches sur ce qui a été fait ou non.'),
                     t('Gatherings that burden the family with expense, or practices with no basis in the Sunnah.', 'المجالس التي تحمّل أهل الميت النفقات، والعادات التي لا أصل لها في السنة.', 'Les rassemblements qui chargent la famille de dépenses, ou les pratiques sans fondement dans la Sunna.')
                 ] },
-                { links: [
+                { links: [{ href: '/as-siqt/', icon: 'favorite_border', label: t('Miscarriage and stillbirth', 'الإسقاط وفقد الجنين', 'Fausse couche et enfant mort-né') }, 
                     { href: '/al-janaza/', icon: 'local_florist', label: t('The funeral', 'الجنازة', 'Les funérailles') },
                     { href: '/al-hamm-wal-huzn/', icon: 'healing', label: t('Worry and grief', 'الهم والحزن', 'Le souci et la tristesse') },
                     { href: '/al-wasiyya/', icon: 'description', label: t('The will', 'الوصية', 'Le testament') }] }

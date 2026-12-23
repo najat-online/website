@@ -46,7 +46,7 @@ const DOC = {
                     C('hotel', 'Sleeping', 'نومه', 'Son sommeil', 'He lay on his right side, saying «اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ…» (Bukhari 6315), and asked for light in his heart, sight and hearing (Bukhari 6316).', 'كان ينام على شقّه الأيمن ويقول: «اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ…» (البخاري ٦٣١٥)، ويسأل الله نورًا في قلبه وبصره وسمعه (البخاري ٦٣١٦).', 'Il se couchait sur le côté droit en disant «اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ…» (Boukhari 6315), et demandait une lumière dans son cœur, sa vue et son ouïe (Boukhari 6316).'),
                     C('mood', 'Smiling', 'تبسّمه', 'Son sourire', '“I never saw anyone smile more than the Messenger of Allah ﷺ” (al-Tirmidhi 3641).', '«مَا رَأَيْتُ أَحَدًا أَكْثَرَ تَبَسُّمًا مِنْ رَسُولِ اللَّهِ ﷺ» (الترمذي ٣٦٤١).', '« Je n’ai vu personne sourire plus que le Messager d’Allah ﷺ » (at-Tirmidhi 3641).')
                 ] },
-                { links: [
+                { links: [{ href: '/mahabbat-an-nabi/', icon: 'favorite_border', label: t('Love of the Prophet ﷺ', 'محبة النبي ﷺ', 'L’amour du Prophète ﷺ') }, 
                     { href: '/as-sira-an-nabawiyya/', icon: 'auto_stories', label: t('The Sira', 'السيرة النبوية', 'La Sira') },
                     { href: '/mujizat-an-nabi/', icon: 'auto_awesome', label: t('His miracles ﷺ', 'معجزاته ﷺ', 'Ses miracles ﷺ') }
                 ] }

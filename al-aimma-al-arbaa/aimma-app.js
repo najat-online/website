@@ -56,7 +56,7 @@ const DOC = {
                     t('al-Nawawi (d. 676 AH): Riyad al-Salihin and the Forty Hadiths.', 'النووي (ت ٦٧٦ هـ): رياض الصالحين والأربعون النووية.', 'an-Nawawi (m. 676 H) : Riyad as-Salihin et les Quarante hadiths.'),
                     t('Ibn Hajar al-ʿAsqalani (d. 852 AH): Fath al-Bari, the great commentary on al-Bukhari.', 'ابن حجر العسقلاني (ت ٨٥٢ هـ): فتح الباري شرح صحيح البخاري.', 'Ibn Hajar al-ʿAsqalani (m. 852 H) : Fath al-Bari, le grand commentaire d’al-Boukhari.'),
                     t('Ibn al-Qayyim (d. 751 AH): Zad al-Maʿad on the guidance of the Prophet ﷺ.', 'ابن القيم (ت ٧٥١ هـ): زاد المعاد في هدي خير العباد.', 'Ibn al-Qayyim (m. 751 H) : Zad al-Maʿad sur la guidance du Prophète ﷺ.')] },
-                { links: [{ href: '/al-hadith-an-nabawi/', icon: 'history_edu', label: t('Read the hadith', 'اقرأ الحديث', 'Lire le hadith') }, { href: '/at-tafsir/', icon: 'auto_stories', label: t('Read a tafsir', 'اقرأ التفسير', 'Lire un tafsir') }] }
+                { links: [{ href: '/adab-al-ikhtilaf/', icon: 'balance', label: t('When scholars differ', 'أدب الاختلاف', 'Quand les savants divergent') }, { href: '/al-hadith-an-nabawi/', icon: 'history_edu', label: t('Read the hadith', 'اقرأ الحديث', 'Lire le hadith') }, { href: '/at-tafsir/', icon: 'auto_stories', label: t('Read a tafsir', 'اقرأ التفسير', 'Lire un tafsir') }] }
             ]
         }
     ]

@@ -72,7 +72,7 @@ const DOC = {
                     '«إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ».',
                     '« Quand l’homme meurt, ses œuvres cessent sauf trois : une aumône continue, une science utile, ou un enfant vertueux qui invoque pour lui. »',
                     t('Muslim 1631', 'مسلم ١٦٣١', 'Mouslim 1631')),
-                { links: [
+                { links: [{ href: '/ziyarat-al-qubur/', icon: 'grass', label: t('Visiting graves', 'زيارة القبور', 'Visiter les tombes') }, 
                     { href: '/al-janaza/', icon: 'deceased', label: t('The funeral', 'الجنازة', 'Les funérailles') },
                     { href: '/dhikr-al-mawt/', icon: 'hourglass_bottom', label: t('Remembering death', 'ذكر الموت', 'Se souvenir de la mort') },
                     { href: '/yawm-al-qiyama/', icon: 'gavel', label: t('The Day of Resurrection', 'يوم القيامة', 'Le Jour de la Résurrection') }

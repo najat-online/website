@@ -63,7 +63,7 @@ const DOC = {
                     t('Do not call a person an innovator for a matter of ijtihad; correct gently, with evidence, in private.', 'لا تبدّع أحدًا في مسألة اجتهادية، وانصح برفق وبالدليل وفي السر.', 'N’appelez pas quelqu’un innovateur pour une question d’ijtihad ; corrigez avec douceur, preuve à l’appui, en privé.'),
                     t('Pray behind any Muslim imam whose prayer is valid; unity is itself a Sunnah: “hold fast to the rope of Allah together and do not be divided” (3:103).', 'صلِّ خلف كل إمام مسلم صحت صلاته، فالاجتماع سنة: ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾ (آل عمران ١٠٣).', 'Priez derrière tout imam musulman dont la prière est valide ; l’unité est elle-même une Sunna : « Cramponnez-vous tous ensemble au câble d’Allah et ne vous divisez pas » (3:103).')
                 ] },
-                { links: [
+                { links: [{ href: '/ahadith-la-tasihh/', icon: 'gpp_bad', label: t('Hadiths that are not authentic', 'أحاديث لا تصح', 'Hadiths non authentiques') }, { href: '/adab-al-ikhtilaf/', icon: 'balance', label: t('When scholars differ', 'أدب الاختلاف', 'Quand les savants divergent') }, 
                     { href: '/al-akhlaq-wal-adat-al-hasana/', icon: 'volunteer_activism', label: t('Character', 'الأخلاق', 'Le caractère') },
                     { href: '/islah-dhat-al-bayn/', icon: 'handshake', label: t('Making peace', 'إصلاح ذات البين', 'Faire la paix') }] }
             ]

@@ -65,7 +65,7 @@ const DOC = {
                     t('Behind an imam, follow him: prostrate when he does.', 'وخلف الإمام تتابعه: تسجد إذا سجد.', 'Derrière un imam, suis-le : prosterne-toi quand il le fait.'),
                     t('Whether it requires wudu and facing the qibla: the majority say yes, as for prayer; others, like Ibn ʿUmar and Ibn Taymiyya, did not require it. Being in wudu is better.', 'واشتراط الطهارة واستقبال القبلة: الجمهور على اشتراطهما كالصلاة، ولم يشترطهما آخرون كابن عمر وابن تيمية، والأكمل أن تكون على طهارة.', 'Faut-il les ablutions et la qibla ? La majorité dit oui, comme pour la prière ; d’autres, comme Ibn ʿOmar et Ibn Taymiyya, ne l’exigeaient pas. Être en état d’ablution est préférable.')
                 ] },
-                { links: [{ href: '/as-sujud/', icon: 'self_improvement', label: t('Prostration', 'السجود', 'La prosternation') }] }
+                { links: [{ href: '/adab-al-mushaf/', icon: 'bookmark', label: t('Etiquette of the mushaf', 'آداب المصحف', 'Les égards dus au mushaf') }, { href: '/as-sujud/', icon: 'self_improvement', label: t('Prostration', 'السجود', 'La prosternation') }] }
             ]
         }
     ]

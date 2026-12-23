@@ -107,7 +107,7 @@ const DOC = {
                     'On la récite aussi après chaque prière prescrite : « Quiconque récite Ayat al-Kursi après chaque prière prescrite, rien ne l’empêche d’entrer au Paradis sinon la mort. »') },
                 { hadith: { text: t('“…nothing prevents him from entering Paradise but death.”', '«…لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ»', '« …rien ne l’empêche d’entrer au Paradis sinon la mort. »'),
                     ref: t('al-Nasaʾi, al-Sunan al-Kubra; sahih according to al-Albani (Sahih al-Jamiʿ 6464)', 'النسائي في السنن الكبرى، وصححه الألباني (صحيح الجامع ٦٤٦٤)', 'an-Nasaï, as-Sunan al-Kubra ; authentique selon al-Albani (Sahih al-Jamiʿ 6464)') } },
-                { links: [{ href: '/adhkar-as-sabah-wal-masa/', icon: 'wb_twilight', label: t('Morning & evening adhkar', 'أذكار الصباح والمساء', 'Adhkar du matin et du soir') },
+                { links: [{ href: '/fadail-as-suwar/', icon: 'verified', label: t('Virtues of surahs and verses', 'فضائل السور والآيات', 'Les mérites des sourates et versets') }, { href: '/adhkar-as-sabah-wal-masa/', icon: 'wb_twilight', label: t('Morning & evening adhkar', 'أذكار الصباح والمساء', 'Adhkar du matin et du soir') },
                     { href: '/hisn-al-muslim/', icon: 'shield_moon', label: t('Hisn al-Muslim', 'حصن المسلم', 'La Citadelle du musulman') },
                     { href: '/ar-ruqya-ash-shariyya/', icon: 'healing', label: t('Ruqya', 'الرقية الشرعية', 'La roqya') }] }
             ]

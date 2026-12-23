@@ -101,7 +101,7 @@ const HOW = {
                 { p: t('No. Saying it sincerely, even alone, makes you Muslim: Allah knows your faith. Saying it before Muslims helps — they can welcome you, support you and teach you. No certificate is needed either; some mosques give one for paperwork.',
                     'لا، تكفي الشهادة الصادقة ولو كنت وحدك، فالله يعلم إيمانك. لكن قولها أمام المسلمين نافع: يرحّبون بك ويعينونك ويعلّمونك. ولا تلزمك شهادة مكتوبة، وبعض المساجد تعطيها للأوراق الإدارية.',
                     'Non. La dire sincèrement, même seul, fait de vous un musulman : Allah connaît votre foi. La dire devant des musulmans aide — ils peuvent vous accueillir, vous soutenir et vous enseigner. Aucun certificat n’est requis ; certaines mosquées en donnent un pour les démarches.') },
-                { links: [{ href: 'https://www.google.com/maps/search/mosque', icon: 'mosque', label: t('Find a mosque near you', 'ابحث عن مسجد قريب', 'Trouver une mosquée près de chez vous') },
+                { links: [{ href: '/ahl-al-muslim-al-jadid/', icon: 'family_restroom', label: t('Telling your family', 'إخبار الأهل بإسلامك', 'Annoncer sa conversion à sa famille') }, { href: 'https://www.google.com/maps/search/mosque', icon: 'mosque', label: t('Find a mosque near you', 'ابحث عن مسجد قريب', 'Trouver une mosquée près de chez vous') },
                     { href: '/taarraf-ala-al-islam/', icon: 'public', label: t('Discover Islam', 'تعرّف على الإسلام', 'Découvrir l’islam') }] }
             ]
         }

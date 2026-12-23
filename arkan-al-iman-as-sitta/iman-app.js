@@ -57,7 +57,7 @@ const DOC = {
                 { p: t('It grows with obedience and lessens with sin: “that they may increase in faith along with their faith” (48:4). “Faith has seventy-odd branches; the highest is saying la ilaha illa Allah, the lowest is removing harm from the road, and modesty is a branch of faith” (Muslim 35).',
                     'يزيد بالطاعة وينقص بالمعصية: ﴿لِيَزْدَادُوا إِيمَانًا مَعَ إِيمَانِهِمْ﴾ (الفتح: ٤). «الإيمان بضع وسبعون شعبة، فأفضلها قول لا إله إلا الله، وأدناها إماطة الأذى عن الطريق، والحياء شعبة من الإيمان» (مسلم ٣٥).',
                     'Elle augmente par l’obéissance et diminue par le péché : « afin qu’ils ajoutent une foi à leur foi » (48:4). « La foi a soixante-dix et quelques branches ; la plus haute est de dire la ilaha illa Allah, la plus basse d’ôter un obstacle du chemin, et la pudeur est une branche de la foi » (Mouslim 35).') },
-                { links: [
+                { links: [{ href: '/at-tawhid/', icon: 'looks_one', label: t('Tawhid and its opposite', 'التوحيد', 'Le tawhid et son contraire') }, 
                     { href: '/taarraf-ala-al-islam/', icon: 'public', label: t('Discover Islam', 'تعرّف على الإسلام', 'Découvrir l’islam') },
                     { href: '/arkan-al-islam-wal-iman/', icon: 'foundation', label: t('Pillars for children', 'الأركان للأطفال', 'Les piliers pour les enfants') }
                 ] }
