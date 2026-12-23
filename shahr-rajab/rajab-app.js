@@ -209,4 +209,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('rajab', DOC, { ar: 'شهر رجب', en: 'The month of Rajab', fr: 'Le mois de Rajab' }, { saveProgress });
+makeGuideApp('rajab', DOC, { ar: '٠٧ · شهر رجب', en: '07 · The month of Rajab', fr: '07 · Le mois de Rajab' }, { saveProgress });

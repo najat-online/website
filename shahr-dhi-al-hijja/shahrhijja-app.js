@@ -49,4 +49,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('shahrhijja', DOC, { ar: 'شهر ذي الحجة', en: 'The month of Dhu al-Hijja', fr: 'Le mois de Dhou al-Hijja' }, { saveProgress });
+makeGuideApp('shahrhijja', DOC, { ar: '١٢ · شهر ذي الحجة', en: '12 · The month of Dhu al-Hijja', fr: '12 · Le mois de Dhou al-Hijja' }, { saveProgress });

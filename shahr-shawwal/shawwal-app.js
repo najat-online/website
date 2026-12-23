@@ -49,4 +49,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('shawwal', DOC, { ar: 'شهر شوال', en: 'The month of Shawwal', fr: 'Le mois de Chawwal' }, { saveProgress });
+makeGuideApp('shawwal', DOC, { ar: '١٠ · شهر شوال', en: '10 · The month of Shawwal', fr: '10 · Le mois de Chawwal' }, { saveProgress });

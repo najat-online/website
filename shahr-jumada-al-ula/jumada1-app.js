@@ -32,4 +32,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('jumada1', DOC, { ar: 'شهر جمادى الأولى', en: 'The month of Jumada al-Ula', fr: 'Le mois de Joumada al-Oula' }, { saveProgress });
+makeGuideApp('jumada1', DOC, { ar: '٠٥ · شهر جمادى الأولى', en: '05 · The month of Jumada al-Ula', fr: '05 · Le mois de Joumada al-Oula' }, { saveProgress });

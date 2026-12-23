@@ -65,7 +65,7 @@ const DOC = {
                     S('The mosque and the brotherhood', 'المسجد والمؤاخاة', 'La mosquée et la fraternité', 'He built his mosque there with his own hands, then made each emigrant a brother of one of the Ansar, who shared homes and wealth with them (59:9).', 'فبنى مسجده هناك بيده، ثم آخى بين المهاجرين والأنصار، فقاسموهم الديار والأموال (الحشر ٩).', 'Il y bâtit sa mosquée de ses propres mains, puis fit de chaque émigré le frère d’un des Ansar, qui partagèrent avec eux maisons et biens (59:9).')
                 ] },
                 { tip: t('ʿUmar chose the Hijra as the start of the calendar: not the birth nor the revelation, but the move that founded a community.', 'اختار عمر الهجرة بداية للتاريخ: لا المولد ولا البعثة، بل النقلة التي أسست الأمة.', 'ʿOmar choisit l’Hégire comme début du calendrier : ni la naissance ni la révélation, mais le départ qui fonda la communauté.') },
-                { links: [{ href: '/al-masajid-ath-thalatha/', icon: 'mosque', label: t('The three mosques', 'المساجد الثلاثة', 'Les trois mosquées') }, { href: '/tartib-ahdath-as-sira/', icon: 'date_range', label: t('The Seerah year by year', 'السيرة سنة بسنة', 'La Sira année par année') }, { href: '/shahr-muharram/', icon: 'event', label: t('Muharram and Ashura', 'محرم وعاشوراء', 'Mouharram et Achoura') }] }
+                { links: [{ href: '/al-masajid-ath-thalatha/', icon: 'mosque', label: t('The three mosques', 'المساجد الثلاثة', 'Les trois mosquées') }, { href: '/tartib-ahdath-as-sira/', icon: 'date_range', label: t('The Seerah year by year', 'السيرة سنة بسنة', 'La Sira année par année') }, { href: '/shahr-muharram/', icon: 'shield_moon', label: t('The month of Muharram', 'شهر محرم', 'Le mois de Mouharram') }] }
             ]
         }
     ]

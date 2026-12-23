@@ -42,4 +42,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('jumada2', DOC, { ar: 'شهر جمادى الآخرة', en: 'The month of Jumada al-Akhira', fr: 'Le mois de Joumada al-Akhira' }, { saveProgress });
+makeGuideApp('jumada2', DOC, { ar: '٠٦ · شهر جمادى الآخرة', en: '06 · The month of Jumada al-Akhira', fr: '06 · Le mois de Joumada al-Akhira' }, { saveProgress });

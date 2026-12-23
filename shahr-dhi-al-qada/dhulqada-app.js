@@ -45,4 +45,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('dhulqada', DOC, { ar: 'شهر ذي القعدة', en: 'The month of Dhu al-Qaʿda', fr: 'Le mois de Dhou al-Qaʿda' }, { saveProgress });
+makeGuideApp('dhulqada', DOC, { ar: '١١ · شهر ذي القعدة', en: '11 · The month of Dhu al-Qaʿda', fr: '11 · Le mois de Dhou al-Qaʿda' }, { saveProgress });

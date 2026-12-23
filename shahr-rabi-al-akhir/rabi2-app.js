@@ -42,4 +42,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('rabi2', DOC, { ar: 'شهر ربيع الآخر', en: 'The month of Rabiʿ al-Akhir', fr: 'Le mois de Rabiʿ al-Akhir' }, { saveProgress });
+makeGuideApp('rabi2', DOC, { ar: '٠٤ · شهر ربيع الآخر', en: '04 · The month of Rabiʿ al-Akhir', fr: '04 · Le mois de Rabiʿ al-Akhir' }, { saveProgress });

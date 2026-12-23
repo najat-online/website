@@ -54,4 +54,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('rabi1', DOC, { ar: 'شهر ربيع الأول', en: 'The month of Rabiʿ al-Awwal', fr: 'Le mois de Rabiʿ al-Awwal' }, { saveProgress });
+makeGuideApp('rabi1', DOC, { ar: '٠٣ · شهر ربيع الأول', en: '03 · The month of Rabiʿ al-Awwal', fr: '03 · Le mois de Rabiʿ al-Awwal' }, { saveProgress });

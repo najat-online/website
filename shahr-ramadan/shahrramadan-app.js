@@ -44,4 +44,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('shahrramadan', DOC, { ar: 'شهر رمضان', en: 'The month of Ramadan', fr: 'Le mois de Ramadan' }, { saveProgress });
+makeGuideApp('shahrramadan', DOC, { ar: '٠٩ · شهر رمضان', en: '09 · The month of Ramadan', fr: '09 · Le mois de Ramadan' }, { saveProgress });

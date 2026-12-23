@@ -136,4 +136,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('shaban', DOC, { ar: 'شهر شعبان', en: 'The month of Shaʿban', fr: 'Le mois de Chaʿban' }, { saveProgress });
+makeGuideApp('shaban', DOC, { ar: '٠٨ · شهر شعبان', en: '08 · The month of Shaʿban', fr: '08 · Le mois de Chaʿban' }, { saveProgress });

@@ -2,8 +2,8 @@ import { makeGuideApp, t } from '../lib/guide.js';
 import { saveProgress } from '../lib/store.js';
 import { everyMonth } from '../lib/month-common.js';
 
-// The month of Muharram: a sacred month, «the month of Allah», the best fasting after Ramadan, the day of Ashura
-// and the ninth with it, the new Hijri year, and what is not established. Hadith numbers checked in /api/hadith.
+// The month of Muharram: a sacred month, «the month of Allah», the best fasting after Ramadan, a pointer to the
+// day of Ashura (its own page), the new Hijri year, and what is not established. Hadith numbers checked in /api/hadith.
 const H = (en, ar, fr, ref) => ({ hadith: { text: t(en, ar, fr), ref } });
 
 const DOC = {
@@ -36,24 +36,8 @@ const DOC = {
         {
             id: 'ashura', icon: 'sailing', title: t('The day of Ashura (10th)', 'يوم عاشوراء (١٠ محرم)', 'Le jour de ʿAchoura (10)'),
             blocks: [
-                H('He ﷺ came to Medina and found the Jews fasting the day of Ashura. They said: “It is a good day, on which Allah saved the Children of Israel from their enemy, and Musa fasted it.” He said: “I am closer to Musa than you,” and he fasted it and told others to fast it.',
-                    'قدم ﷺ المدينة فرأى اليهود تصوم يوم عاشوراء، فقالوا: هذا يوم صالح، نجّى الله فيه بني إسرائيل من عدوهم، فصامه موسى. قال: «فَأَنَا أَحَقُّ بِمُوسَى مِنْكُمْ»، فصامه وأمر بصيامه.',
-                    'Il ﷺ arriva à Médine et trouva les juifs jeûnant le jour de ʿAchoura. Ils dirent : « C’est un jour bon, où Allah a sauvé les fils d’Israël de leur ennemi, et Moussa l’a jeûné. » Il dit : « J’ai plus de droit sur Moussa que vous », et il le jeûna et ordonna de le jeûner.',
-                    t('Bukhari 2004', 'البخاري ٢٠٠٤', 'Boukhari 2004')),
-                H('“Fasting the day of Ashura, I hope from Allah, expiates the year before it.”',
-                    '«وَصِيَامُ يَوْمِ عَاشُورَاءَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ».',
-                    '« Le jeûne du jour de ʿAchoura, j’espère d’Allah qu’il expie l’année d’avant. »',
-                    t('Muslim 1162', 'مسلم ١١٦٢', 'Mouslim 1162')),
-                H('“If I live until next year, I will surely fast the ninth.”',
-                    '«لَئِنْ بَقِيتُ إِلَى قَابِلٍ لَأَصُومَنَّ التَّاسِعَ».',
-                    '« Si je vis jusqu’à l’an prochain, je jeûnerai certes le neuvième. »',
-                    t('Muslim 1134', 'مسلم ١١٣٤', 'Mouslim 1134')),
-                { p: t('Ibn ʿAbbas never saw him keener to fast a day for its merit than this day, Ashura, and this month, Ramadan (Bukhari 2006).', 'وقال ابن عباس: ما رأيت النبي ﷺ يتحرّى صيام يوم فضّله على غيره إلا هذا اليوم يوم عاشوراء، وهذا الشهر يعني رمضان (البخاري ٢٠٠٦).', 'Ibn ʿAbbas ne l’a jamais vu plus soucieux de jeûner un jour pour son mérite que ce jour, ʿAchoura, et ce mois, le Ramadan (Boukhari 2006).') },
-                { steps: [
-                    { title: t('The best', 'الأكمل', 'Le mieux'), text: t('The 9th and the 10th.', 'التاسع والعاشر.', 'Le 9 et le 10.') },
-                    { title: t('Also good', 'وحسن أيضًا', 'Bien aussi'), text: t('The 10th and the 11th, if the 9th was missed.', 'العاشر والحادي عشر، لمن فاته التاسع.', 'Le 10 et le 11, si le 9 a été manqué.') },
-                    { title: t('At the least', 'وأقلّه', 'Au moins'), text: t('The 10th alone: its reward is not lost.', 'العاشر وحده، ولا يضيع أجره.', 'Le 10 seul : sa récompense n’est pas perdue.') }
-                ] }
+                { p: t('Its jewel is the day of Ashura, the 10th, whose fast expiates the year before it (Muslim 1162), with the 9th alongside it.', 'وجوهرته يوم عاشوراء، العاشر منه، وصيامه يكفّر السنة التي قبله (مسلم ١١٦٢)، ويُصام التاسع معه.', 'Son joyau est le jour de ʿAchoura, le 10, dont le jeûne expie l’année d’avant (Mouslim 1162), avec le 9 à ses côtés.') },
+                { links: [{ href: '/yawm-ashura/', icon: 'sailing', label: t('The day of Ashura', 'يوم عاشوراء', 'Le jour de ʿAchoura') }] }
             ]
         },
         {
@@ -69,15 +53,11 @@ const DOC = {
         {
             id: 'not', icon: 'block', title: t('What is not established', 'ما لم يثبت', 'Ce qui n’est pas établi'),
             blocks: [
-                { list: [
-                    t('Special prayers or a special duʿa for Ashura night.', 'صلاة مخصوصة أو دعاء مخصوص ليلة عاشوراء.', 'Des prières ou une invocation particulières la nuit de ʿAchoura.'),
-                    t('Kohl, bathing, dyeing or cooking special food on Ashura for its reward: the reports about them are not authentic.', 'الاكتحال والاغتسال والخضاب وطبخ أطعمة مخصوصة يوم عاشوراء طلبًا للأجر: أحاديثها لا تصح.', 'Le khôl, le bain, la teinture ou des plats particuliers le jour de ʿAchoura pour la récompense : les récits à leur sujet ne sont pas authentiques.'),
-                    t('Making it a day of mourning and self-harm: patience at a calamity is what the Sunnah asks.', 'جعله يوم مأتم ولطم: والسنة الصبر عند المصيبة.', 'En faire un jour de deuil et de coups : la Sunna demande la patience dans l’épreuve.')
-                ] }
+                { p: t('No special prayer, duʿa or fast is established for the first night or day of Muharram; the reports about a “duʿa of the start of the year” are not authentic.', 'لم تثبت صلاة ولا دعاء ولا صيام مخصوص لأول ليلة أو أول يوم من محرم، وما يُروى من «دعاء أول السنة» لا يصح.', 'Aucune prière, invocation ou jeûne particulier n’est établi pour la première nuit ou le premier jour de Mouharram ; les récits d’une « invocation du début de l’année » ne sont pas authentiques.') }
             ]
         },
         everyMonth(1)
     ]
 };
 
-makeGuideApp('muharram', DOC, { ar: 'شهر محرم وعاشوراء', en: 'Muharram and Ashura', fr: 'Mouharram et ʿAchoura' }, { saveProgress });
+makeGuideApp('muharram', DOC, { ar: '٠١ · شهر محرم', en: '01 · The month of Muharram', fr: '01 · Le mois de Mouharram' }, { saveProgress });

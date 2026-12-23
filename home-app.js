@@ -29,7 +29,7 @@ const SEASONS = [
       apps: [{ id: 'dhulhijja' }, { id: 'dhulhijja', path: '/ashr-dhil-hijja/#arafah', label: t3('The day of Arafah', 'يوم عرفة', 'Le jour de ʿArafa') }, { id: 'hajj' }, { id: 'eid' },
              { id: 'zakat', path: '/az-zakat/?view=guide&sec=adha', label: t3('The Eid sacrifice', 'الأضحية', 'Le sacrifice de l’Aïd') }] },
     { when: h => h.m === 1 && h.d <= 10, name: t3('Muharram', 'محرّم', 'Mouharram'),
-      apps: [{ id: 'muharram' }, { id: 'muharram', path: '/shahr-muharram/#ashura', label: t3('Fasting Ashura', 'صيام عاشوراء', 'Le jeûne d’Achoura') }, { id: 'siyam' }] },
+      apps: [{ id: 'muharram' }, { id: 'ashura' }, { id: 'siyam' }] },
     { when: h => h.m === 7, name: t3('Rajab, a sacred month', 'رجب، شهر حرام', 'Rajab, un mois sacré'),
       apps: [{ id: 'rajab' }, { id: 'siyam' }, { id: 'khatma' }] },
     { when: h => h.m === 8 && h.d < 15, name: t3('Shaʿban, the month people neglect', 'شعبان، شهر يغفل عنه الناس', 'Chaʿban, le mois que l’on néglige'),

@@ -53,4 +53,4 @@ const DOC = {
     ]
 };
 
-makeGuideApp('shahrsafar', DOC, { ar: 'شهر صفر', en: 'The month of Safar', fr: 'Le mois de Safar' }, { saveProgress });
+makeGuideApp('shahrsafar', DOC, { ar: '٠٢ · شهر صفر', en: '02 · The month of Safar', fr: '02 · Le mois de Safar' }, { saveProgress });
