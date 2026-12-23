@@ -1,4 +1,5 @@
 import { makeGuideApp, t } from '../lib/guide.js';
+import { meaningsSection } from '../lib/dhikr-meanings.js';
 import { saveProgress } from '../lib/store.js';
 
 // Seven treasures of the Sunnah: short words with great reward
@@ -106,5 +107,8 @@ const DOC = {
         }
     ]
 };
+
+// Last, what the words of the treasures mean.
+DOC.sections.push(meaningsSection(['hawqala', 'subhanallahwabihamdihi', 'subhanallahaladhim', 'istighfar']));
 
 makeGuideApp('kunuz', DOC, { ar: 'الكنوز السبعة', en: 'Seven treasures', fr: 'Les sept trésors' }, { saveProgress });

@@ -10,6 +10,7 @@ import { store, setQuery, getQuery, saveProgress, logActivity, countOwnActivity 
 countOwnActivity('tasbih');
 import { copyText, shareContent } from '../lib/share.js';
 import { t } from '../lib/guide.js';
+import { meaningsSection } from '../lib/dhikr-meanings.js';
 
 const DHIKR = [
     { id: 'subhanallah', ar: 'سُبْحَانَ اللَّهِ', tr: 'SubhanAllah', en: 'Glory be to Allah', fr: 'Gloire à Allah', virtue: t('Its reward: with al-hamdu lillah and Allahu akbar after each prayer, 33 times each, then the tahlil to make 100, sins are forgiven even if like the foam of the sea (Muslim 597).', 'فضله: مع الحمد لله والله أكبر دبر كل صلاة، ثلاثًا وثلاثين، ثم التهليل تمام المئة، غُفرت الخطايا وإن كانت مثل زبد البحر (مسلم ٥٩٧).', 'Sa récompense : avec al-hamdou lillah et Allahou akbar après chaque prière, 33 fois chacun, puis le tahlil pour faire 100, les péchés sont pardonnés même comme l’écume de la mer (Mouslim 597).') },
@@ -69,6 +70,9 @@ const INFO = { sections: [
         ]
     }
 ] };
+
+// Last, what each phrase of the counter means.
+INFO.sections.push(meaningsSection(DHIKR.map(d => d.id)));
 
 export class TasbihApp extends I18nElement {
     static properties = {

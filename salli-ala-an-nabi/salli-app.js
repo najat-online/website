@@ -6,6 +6,7 @@ import { appById } from '../lib/apps.js';
 import { store, setQuery, getQuery, saveProgress, logActivity, countOwnActivity } from '../lib/store.js';
 import { copyText, shareContent } from '../lib/share.js';
 import { t } from '../lib/guide.js';
+import { meaningsSection } from '../lib/dhikr-meanings.js';
 
 // Activity history counts each tap.
 countOwnActivity('salli');
@@ -63,6 +64,9 @@ const INFO = { sections: [
         ]
     }
 ] };
+
+// Last, what the words of the salawat mean.
+INFO.sections.push(meaningsSection(['salawat', 'salat-nabi', 'ibrahimiyya']));
 
 export class SalliApp extends I18nElement {
     static properties = {
