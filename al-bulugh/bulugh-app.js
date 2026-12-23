@@ -74,7 +74,7 @@ const DOC = {
                     t('Explain the body’s changes as Allah’s design, and the feelings that come with them as natural, with halal ways ahead: patience, fasting, and marriage in time.', 'اشرح تغيّرات الجسد على أنها خلق الله، وما يصحبها من مشاعر على أنها فطرة، ولها طرق حلال: الصبر والصوم والزواج في وقته.', 'Expliquez les changements du corps comme l’œuvre d’Allah, et les sentiments qui les accompagnent comme naturels, avec des voies halal : la patience, le jeûne, et le mariage en son temps.'),
                     t('Celebrate it: a gift, a first full fast, a prayer mat of their own. Now their deeds count.', 'احتفِ به: هدية، وأول صيام كامل، وسجادة خاصة. الآن صارت أعماله تُكتب.', 'Célébrez-le : un cadeau, un premier jeûne complet, un tapis de prière à soi. Désormais leurs actes comptent.')
                 ] },
-                { links: [{ href: '/al-umr-bil-hijri/', icon: 'event_note', label: t('Hijri age', 'العمر بالهجري', 'Âge hégirien') }, 
+                { links: [{ href: '/al-hijab/', icon: 'checkroom', label: t('Wearing the hijab', 'الحجاب: ستر الرأس والبدن', 'Porter le hijab') }, { href: '/al-umr-bil-hijri/', icon: 'event_note', label: t('Hijri age', 'العمر بالهجري', 'Âge hégirien') }, 
                     { href: '/tarbiyat-al-abna/', icon: 'family_restroom', label: t('Raising children', 'تربية الأبناء', 'Élever ses enfants') },
                     { href: '/taallum-as-salat/', icon: 'self_improvement', label: t('Learn the prayer', 'تعلّم الصلاة', 'Apprendre la prière') }] }
             ]

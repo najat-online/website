@@ -41,6 +41,28 @@ const DOC = {
             ]
         },
         {
+            id: 'parent', icon: 'person_pin', title: t('A parent, not a friend', 'أبٌ لا صديق', 'Un parent, pas un copain'),
+            blocks: [
+                { p: t('Be close to your child, but do not make yourself his friend in the sense of an equal. He has many friends his age; he has only one father and one mother. Closeness is a means; your role stays.',
+                    'كن قريبًا من ابنك، لكن لا تجعل نفسك صديقه بمعنى النِّدّ. فله أصدقاء كثيرون من سنّه، وليس له إلا أب واحد وأم واحدة. القرب وسيلة، ودورك باقٍ.',
+                    'Sois proche de ton enfant, mais ne te fais pas son copain au sens d’un égal. Il a beaucoup d’amis de son âge ; il n’a qu’un père et une mère. La proximité est un moyen ; ton rôle demeure.') },
+                { cards: [
+                    { icon: 'block', title: t('You must be able to say no', 'لا بد أن تقول «لا»', 'Tu dois pouvoir dire non'), text: t('A friend agrees and goes along; a parent commands the prayer, refuses what harms and sets limits. The Prophet ﷺ made you a shepherd (above), not a companion of the flock.', 'الصديق يوافق ويجاري، والأب يأمر بالصلاة ويمنع الضار ويضع الحدود. وقد جعلك النبي ﷺ راعيًا (أعلاه) لا رفيقًا للرعية.', 'Un ami acquiesce et suit ; un parent ordonne la prière, refuse ce qui nuit et pose des limites. Le Prophète ﷺ a fait de toi un berger (ci-dessus), non un compagnon du troupeau.') },
+                    { icon: 'workspace_premium', title: t('Respect, not fear', 'هيبة بلا خوف', 'Le respect, pas la peur'), text: t('Children need a calm authority they can lean on. Luqman spoke to his son with tenderness — “O my son” — and with the voice of one who guides (31:13–19).', 'يحتاج الأبناء سلطة هادئة يستندون إليها. وقد خاطب لقمان ابنه بحنان «يَا بُنَيَّ» وبصوت الموجِّه (لقمان ١٣–١٩).', 'Les enfants ont besoin d’une autorité calme sur laquelle s’appuyer. Louqman parlait à son fils avec tendresse — « Ô mon fils » — et avec la voix de celui qui guide (31:13–19).') },
+                    { icon: 'lock', title: t('He is not your confidant', 'ليس موضع أسرارك', 'Il n’est pas ton confident'), text: t('Do not load a child with your marital problems, debts or complaints about the other parent: that is adult weight on small shoulders.', 'لا تحمّل الصغير مشاكلك الزوجية ولا ديونك ولا شكواك من الطرف الآخر، فهذا حِمل الكبار على أكتاف الصغار.', 'Ne charge pas un enfant de tes problèmes de couple, de tes dettes ou de tes plaintes contre l’autre parent : c’est un poids d’adulte sur de petites épaules.') },
+                    { icon: 'groups', title: t('Not one of the gang', 'لستَ واحدًا من الشلّة', 'Pas l’un de la bande'), text: t('Joking about everything, sharing their slang and their screens to be liked costs you your word in the big matters, when he most needs it.', 'المزاح في كل شيء ومجاراتهم في ألفاظهم وشاشاتهم لتُحَبّ يُفقدك كلمتك في الأمور الكبيرة حين يحتاجها أكثر.', 'Plaisanter de tout, partager leur argot et leurs écrans pour être aimé te fait perdre ta parole dans les grandes questions, quand il en a le plus besoin.') }
+                ] },
+                { list: [
+                    t('Close, yes: play, listen, carry them as he ﷺ carried his grandchildren — and the decisions stay yours.', 'القرب نعم: العب واستمع واحملهم كما كان ﷺ يحمل أحفاده، والقرار يبقى لك.', 'La proximité, oui : joue, écoute, porte-les comme il ﷺ portait ses petits-enfants — et les décisions restent les tiennes.'),
+                    t('Consult them as Ibrahim consulted Ismaʿil — “so see what you think” (37:102) — without handing them the role.', 'شاورهم كما شاور إبراهيم إسماعيل ﴿فَانظُرْ مَاذَا تَرَىٰ﴾ (الصافات ١٠٢)، دون أن تسلّمهم الدور.', 'Consulte-les comme Ibrahim consulta Ismaʿil — « vois ce que tu en penses » (37:102) — sans leur remettre le rôle.'),
+                    t('Explain your reasons, keep your word, and be the same every day: authority comes from consistency, not shouting.', 'اشرح أسبابك، وأوفِ بكلمتك، وكن ثابتًا كل يوم: فالهيبة من الثبات لا من الصراخ.', 'Explique tes raisons, tiens parole, et sois le même chaque jour : l’autorité vient de la constance, pas des cris.'),
+                    t('The friendship of equals can come later, when they are grown — and even then you remain their parent.', 'وصداقة الأنداد قد تأتي بعد أن يكبروا، وتبقى مع ذلك أباهم.', 'L’amitié entre égaux peut venir plus tard, quand ils sont grands — et même alors tu restes leur parent.')
+                ] },
+                { tip: t('“Play with him seven years, teach him seven, befriend him seven” is a well-known saying, not a hadith. Even its “befriend” means a guide who walks beside him, not a peer.', '«لاعبه سبعًا، وأدّبه سبعًا، وصاحبه سبعًا» قول مشهور وليس حديثًا. وحتى «صاحبه» فيه معناها: موجّه يمشي بجانبه، لا ندّ له.', '« Joue avec lui sept ans, éduque-le sept ans, accompagne-le sept ans » est une parole connue, pas un hadith. Même son « accompagne-le » signifie un guide qui marche à ses côtés, non un égal.') },
+                { links: [{ href: '/at-tarbiya-ala-al-khushuna/', icon: 'hiking', label: t('No soft living', 'اخشوشنوا', 'Pas de vie molle') }] }
+            ]
+        },
+        {
             id: 'justice', icon: 'balance', title: t('Fairness between them', 'العدل بينهم', 'L’équité entre eux'),
             blocks: [
                 H('A father wanted the Prophet ﷺ to witness a gift he had made to one of his sons. He asked: “Did you give the same to all your children?” — “No.” — “Fear Allah and be fair between your children.”',

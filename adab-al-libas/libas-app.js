@@ -41,7 +41,7 @@ const DOC = {
                     t('Clothes that do not cover what must be covered, or that are tight or see-through.', 'ما لا يستر العورة، أو يصفها لضيقه أو شفافيته.', 'Ce qui ne couvre pas ce qui doit l’être, ou le moule ou le laisse voir.'),
                     t('Clothes of fame worn to be pointed at, and images or words that go against faith.', 'ثوب الشهرة يُلبس ليُشار إليه، والصور والعبارات المخالفة للدين.', 'Le vêtement de célébrité porté pour être montré du doigt, et les images ou mots contraires à la foi.')
                 ] },
-                { links: [{ href: '/ahkam-az-zina/', icon: 'spa', label: t('Adornment rulings', 'أحكام الزينة', 'Règles de la parure') }, { href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') }] }
+                { links: [{ href: '/al-hijab/', icon: 'checkroom', label: t('Wearing the hijab', 'الحجاب: ستر الرأس والبدن', 'Porter le hijab') }, { href: '/ahkam-az-zina/', icon: 'spa', label: t('Adornment rulings', 'أحكام الزينة', 'Règles de la parure') }, { href: '/al-mara-fil-islam/', icon: 'woman', label: t('Women in Islam', 'المرأة في الإسلام', 'La femme en islam') }] }
             ]
         },
         {
