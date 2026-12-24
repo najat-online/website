@@ -91,7 +91,7 @@ const DOC = {
                     { text: t('Forgive a mistake without reproach', 'التغاضي عن خطأ بلا عتاب', 'Pardonner une erreur sans reproche') },
                     { text: t('A duʿa for my spouse', 'دعاء لزوجي', 'Une invocation pour mon conjoint') }
                 ] } },
-                { links: [
+                { links: [{ href: '/ahl-az-zawjayn/', icon: 'diversity_3', label: t('In-laws', 'الأصهار وأهل الزوجين', 'La belle-famille') }, { href: '/amal-al-mara/', icon: 'work_outline', label: t('A woman working', 'عمل المرأة', 'Le travail de la femme') }, 
                     { href: '/az-zawaj/', icon: 'favorite', label: t('Marriage', 'الزواج', 'Le mariage') },
                     { href: '/tarbiyat-al-abna/', icon: 'family_restroom', label: t('Raising children', 'تربية الأبناء', 'Éduquer les enfants') },
                     { href: '/al-haml/', icon: 'pregnant_woman', label: t('Pregnancy', 'الحمل', 'La grossesse') }

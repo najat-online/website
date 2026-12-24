@@ -88,7 +88,7 @@ const DOC = {
                     t('Keep professional limits with the other sex: no seclusion, a respectful tone, and modest dress.', 'والتزم حدود المهنة مع الجنس الآخر: لا خلوة، وكلام محترم، ولباس ساتر.', 'Gardez des limites professionnelles avec l’autre sexe : pas d’isolement, un ton respectueux, une tenue pudique.'),
                     t('Avoid gossip about the boss and colleagues: backbiting at work is still backbiting.', 'اجتنب الحديث عن المدير والزملاء في غيبتهم، فالغيبة في العمل غيبة.', 'Évitez les commérages sur le chef et les collègues : la médisance au travail reste de la médisance.')
                 ] },
-                { links: [
+                { links: [{ href: '/al-amana-wal-ahd/', icon: 'verified_user', label: t('Trust and promises', 'الأمانة والوفاء', 'Confiance et promesses') }, { href: '/amal-al-mara/', icon: 'work_outline', label: t('A woman working', 'عمل المرأة', 'Le travail de la femme') }, 
                     { href: '/muamalat-ghayr-al-muslimin/', icon: 'diversity_3', label: t('Dealing with non-Muslims', 'معاملة غير المسلمين', 'Relations avec les non-musulmans') },
                     { href: '/al-amal-was-say/', icon: 'work', label: t('Work and striving', 'العمل والسعي', 'Le travail et l’effort') },
                     { href: '/adiyat-al-amal-wad-dirasa/', icon: 'school', label: t('Duas for work and study', 'أدعية العمل والدراسة', 'Invocations pour le travail et les études') }] }

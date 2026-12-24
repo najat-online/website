@@ -61,6 +61,17 @@ const DOC = {
                     { href: '/adhkar-as-sabah-wal-masa/', icon: 'contrast', label: t('Morning and evening adhkar', 'أذكار الصباح والمساء', 'Invocations du matin et du soir') }
                 ] }
             ]
+        },
+        {
+            id: 'balance', icon: 'balance', title: t('Without obsession', 'بلا وسواس', 'Sans obsession'),
+            blocks: [
+                { list: [
+                    t('Not every illness, quarrel or failed exam is the eye: look first at the ordinary causes.', 'ليس كل مرض أو خلاف أو رسوب عينًا، فانظر أولًا في الأسباب المعتادة.', 'Toute maladie, dispute ou examen raté n’est pas le mauvais œil : regarde d’abord les causes ordinaires.'),
+                    t('Do not accuse people without proof: suspicion breaks family ties.', 'لا تتّهم الناس بلا بيّنة، فالظن يقطع الأرحام.', 'N’accuse personne sans preuve : le soupçon brise les liens de famille.'),
+                    t('Beware of those who “diagnose” the eye for money with strange rituals: that is the door of sorcery.', 'احذر من يشخّص العين بالمال وبطقوس غريبة، فذلك باب السحر.', 'Méfie-toi de ceux qui « diagnostiquent » le mauvais œil contre de l’argent avec des rituels étranges : c’est la porte de la sorcellerie.')
+                ] },
+                { links: [{ href: '/as-sihr-wal-kahana/', icon: 'block', label: t('Sorcery and fortune-telling', 'السحر والكهانة', 'Sorcellerie et divination') }] }
+            ]
         }
     ]
 };

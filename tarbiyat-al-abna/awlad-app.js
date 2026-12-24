@@ -112,7 +112,7 @@ const DOC = {
                     { text: t('I praised them more than I criticised', 'مدحتهم أكثر مما انتقدتهم', 'Je les ai félicités plus que critiqués'), tag: 'practical' },
                     { text: t('I prayed for each of them by name', 'دعوت لكل واحد باسمه', 'J’ai prié pour chacun par son nom'), tag: 'sunnah' }
                 ] } },
-                { links: [{ href: '/al-bulugh/', icon: 'emoji_people', label: t('Coming of age', 'البلوغ', 'La puberté') }, { href: '/kafalat-al-yatim/', icon: 'volunteer_activism', label: t('Orphans and kafala', 'كفالة اليتيم', 'Les orphelins et la kafala') }, { href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }] }
+                { links: [{ href: '/ibni-la-yusalli/', icon: 'mosque', label: t('My child doesn’t pray', 'ابني لا يصلي', 'Mon enfant ne prie pas') }, { href: '/al-atfal-wal-mal/', icon: 'payments', label: t('Children and money', 'الأطفال والمال', 'Les enfants et l’argent') }, { href: '/at-tanammur/', icon: 'mood_bad', label: t('Bullying', 'التنمّر', 'Le harcèlement') }, { href: '/al-bulugh/', icon: 'emoji_people', label: t('Coming of age', 'البلوغ', 'La puberté') }, { href: '/kafalat-al-yatim/', icon: 'volunteer_activism', label: t('Orphans and kafala', 'كفالة اليتيم', 'Les orphelins et la kafala') }, { href: '/birr-al-walidayn/', icon: 'elderly', label: t('Kindness to parents', 'بر الوالدين', 'La bonté envers les parents') }] }
             ]
         }
     ]

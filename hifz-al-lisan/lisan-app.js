@@ -71,7 +71,7 @@ const DOC = {
                     { text: t('I checked before forwarding a message', 'تثبّتُّ قبل أن أنشر رسالة', 'J’ai vérifié avant de transférer un message'), tag: 'practical' },
                     { text: t('I closed my gatherings with the expiation', 'ختمت مجالسي بالكفارة', 'J’ai clos mes assemblées par l’expiation'), tag: 'sunnah' }
                 ] } },
-                { links: [
+                { links: [{ href: '/adab-al-majmuat/', icon: 'chat', label: t('Group chats', 'آداب المجموعات', 'Les groupes de discussion') }, { href: '/al-amana-wal-ahd/', icon: 'verified_user', label: t('Trust and promises', 'الأمانة والوفاء', 'Confiance et promesses') }, 
                     { href: '/al-akhlaq-wal-adat-al-hasana/', icon: 'self_improvement', label: t('Good character', 'حسن الخلق', 'Le bon caractère') },
                     { href: '/tahdiat-al-ghadab/', icon: 'air', label: t('Calm your anger', 'الغضب', 'Calmer sa colère') }
                 ] }

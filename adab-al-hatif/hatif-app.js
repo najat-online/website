@@ -31,7 +31,7 @@ const DOC = {
                 { verse: [24, 30, 31] },
                 { verse: [17, 36, 36] },
                 { p: t('The Prophet ﷺ said the eyes have their share of zina, and it is looking (Bukhari 6243). A screen is no exception: what you scroll past and what you stop on are written.', 'وأخبر ﷺ أن للعين حظّها من الزنا وهو النظر (البخاري ٦٢٤٣). والشاشة ليست استثناءً: ما تمرّ عليه وما تقف عنده مكتوب.', 'Le Prophète ﷺ a dit que les yeux ont leur part de zina, et c’est le regard (Boukhari 6243). L’écran n’y fait pas exception : ce que tu fais défiler et ce sur quoi tu t’arrêtes est écrit.') },
-                { links: [{ href: '/ash-shashat/', icon: 'smartphone', label: t('Screens and social media', 'الشاشات ووسائل التواصل', 'Écrans et réseaux sociaux') }, { href: '/ghadd-al-basar/', icon: 'visibility_off', label: t('Lowering the gaze', 'غض البصر', 'Baisser le regard') }] }
+                { links: [{ href: '/adab-al-majmuat/', icon: 'chat', label: t('Group chats', 'آداب المجموعات', 'Les groupes de discussion') }, { href: '/ash-shashat/', icon: 'smartphone', label: t('Screens and social media', 'الشاشات ووسائل التواصل', 'Écrans et réseaux sociaux') }, { href: '/ghadd-al-basar/', icon: 'visibility_off', label: t('Lowering the gaze', 'غض البصر', 'Baisser le regard') }] }
             ]
         },
         {
