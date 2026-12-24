@@ -64,7 +64,8 @@ const DOC = {
                     t('Not those who earned anger, who knew the truth and left it, nor those astray, who worshipped without knowledge: knowledge and action must go together.', 'غير المغضوب عليهم الذين عرفوا الحق وتركوه، ولا الضالين الذين عبدوا بغير علم: فلا بد من العلم والعمل معًا.', 'Non pas ceux qui ont encouru la colère, qui ont connu la vérité et l’ont laissée, ni les égarés, qui ont adoré sans savoir : le savoir et l’action doivent aller ensemble.'),
                     t('Then āmīn: “O Allah, answer.” Whoever’s āmīn matches the āmīn of the angels is forgiven his past sins (Bukhari 780).', 'ثم «آمين»: اللهم استجب. ومن وافق تأمينه تأمين الملائكة غُفر له ما تقدم من ذنبه (البخاري ٧٨٠).', 'Puis âmîn : « Ô Allah, exauce. » Celui dont l’âmîn coïncide avec celui des anges voit ses péchés passés pardonnés (Boukhari 780).')
                 ] },
-                { links: [{ href: '/at-tafsir/', icon: 'import_contacts', label: t('Tafsir', 'التفسير', 'Tafsir') }, { href: '/al-khushu-fis-salat/', icon: 'self_improvement', label: t('Khushu in prayer', 'الخشوع في الصلاة', 'Le khouchouʿ dans la prière') }, { href: '/ar-ruqya-ash-shariyya/', icon: 'shield', label: t('Ruqya', 'الرقية الشرعية', 'La ruqya') }] }
+                { links: [
+                    { href: '/maratib-al-hidaya/', icon: 'stairs', label: t('The ten levels of guidance', 'مراتب الهداية العشر', 'Les dix degrés de la guidée') },{ href: '/at-tafsir/', icon: 'import_contacts', label: t('Tafsir', 'التفسير', 'Tafsir') }, { href: '/al-khushu-fis-salat/', icon: 'self_improvement', label: t('Khushu in prayer', 'الخشوع في الصلاة', 'Le khouchouʿ dans la prière') }, { href: '/ar-ruqya-ash-shariyya/', icon: 'shield', label: t('Ruqya', 'الرقية الشرعية', 'La ruqya') }] }
             ]
         }
     ]

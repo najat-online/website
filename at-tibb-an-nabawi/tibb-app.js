@@ -34,6 +34,32 @@ const DOC = {
             ]
         },
         {
+            id: 'talbina', icon: 'soup_kitchen', title: t('Talbina: for the sick and the grieving', 'التلبينة: للمريض والمحزون', 'La talbina : pour le malade et l’affligé'),
+            blocks: [
+                { hadith: { text: t('ʿAʾisha used to prescribe talbina for the sick and for whoever grieves over someone who died, and said: I heard the Messenger of Allah ﷺ say: “Talbina gives rest to the heart of the sick and takes away some sadness.”',
+                    'كانت عائشة تأمر بالتلبين للمريض وللمحزون على الهالك، وتقول: إني سمعت رسول الله ﷺ يقول: «إِنَّ التَّلْبِينَةَ تُجِمُّ فُؤَادَ الْمَرِيضِ، وَتَذْهَبُ بِبَعْضِ الْحُزْنِ».',
+                    'ʿAïcha prescrivait la talbina au malade et à celui qui pleure un défunt, et disait : j’ai entendu le Messager d’Allah ﷺ dire : « La talbina repose le cœur du malade et emporte une part de la tristesse. »'),
+                    ref: t('Bukhari 5689; Muslim 2216', 'البخاري ٥٦٨٩، مسلم ٢٢١٦', 'Boukhari 5689 ; Mouslim 2216') } },
+                { p: t('When someone in her family died and the women had gone home, ʿAʾisha had a pot of talbina cooked, poured it over tharid and told those close to her to eat (Bukhari 5417). It is named after laban, milk, for its white colour and soft texture.',
+                    'وكانت إذا مات ميت من أهلها وتفرّق النساء إلا أهلها وخاصتها أمرت ببرمة من تلبينة فطُبخت، ثم صُبّت على ثريد وقالت: كُلْنَ منها (البخاري ٥٤١٧). وسُمّيت تلبينة تشبيهاً باللبن في بياضها ورقّتها.',
+                    'Quand quelqu’un de sa famille mourait et que les femmes étaient reparties, ʿAïcha faisait cuire une marmite de talbina, la versait sur du tharid et disait à ses proches d’en manger (Boukhari 5417). Elle tient son nom du laban, le lait, pour sa blancheur et sa douceur.') },
+                { steps: [
+                    { title: t('Two spoons of barley flour', 'ملعقتان من دقيق الشعير', 'Deux cuillères de farine d’orge'), text: t('Whole barley, finely ground, with its bran.', 'شعير كامل مطحون ناعماً بنخالته.', 'De l’orge complète, finement moulue, avec son son.') },
+                    { title: t('A cup of milk or water', 'كوب من الحليب أو الماء', 'Une tasse de lait ou d’eau'), text: t('Mix cold first so it does not form lumps.', 'يُخلط بارداً أولاً حتى لا يتكتّل.', 'Mélanger à froid d’abord pour éviter les grumeaux.') },
+                    { title: t('Cook gently, stirring', 'يُطهى على نار هادئة مع التحريك', 'Cuire doucement en remuant'), text: t('About ten to fifteen minutes, until it thickens like a soft porridge.', 'نحو عشر إلى خمس عشرة دقيقة حتى يتماسك كالحساء الليّن.', 'Environ dix à quinze minutes, jusqu’à épaissir comme une bouillie légère.') },
+                    { title: t('Sweeten with honey', 'يُحلّى بالعسل', 'Sucrer au miel'), text: t('Add honey once it is warm, not boiling, with dates, nuts or a little black seed if you like.', 'يُضاف العسل بعد أن يفتر لا وهو يغلي، ومعه تمر أو مكسرات أو قليل من حبة البركة إن شئت.', 'Ajouter le miel une fois tiède, pas bouillant, avec des dattes, des noix ou un peu de nigelle si vous voulez.') }
+                ] },
+                { tip: t('Talbina comforts; it does not replace treatment. Deep or lasting sadness, or depression, deserves a doctor as well as duʿa: the Prophet ﷺ himself told people to seek treatment.',
+                    'التلبينة تُعين ولا تُغني عن العلاج؛ فالحزن الشديد أو الطويل والاكتئاب يستحقان طبيباً مع الدعاء، وقد أمر النبي ﷺ بالتداوي.',
+                    'La talbina réconforte ; elle ne remplace pas un traitement. Une tristesse profonde ou durable, ou une dépression, mérite un médecin en plus de l’invocation : le Prophète ﷺ lui-même a ordonné de se soigner.'), icon: 'info' },
+                { links: [
+                    { href: '/al-hamm-wal-huzn/', icon: 'sentiment_dissatisfied', label: t('Anxiety and sadness', 'الهم والحزن', 'L’angoisse et la tristesse') },
+                    { href: '/hina-yathqul-al-hamm/', icon: 'support', label: t('When it is too heavy', 'حين يثقل الهم', 'Quand c’est trop lourd') },
+                    { href: '/at-taziya/', icon: 'volunteer_activism', label: t('Condolences', 'التعزية', 'Les condoléances') }
+                ] }
+            ]
+        },
+        {
             id: 'prevent', icon: 'shield', title: t('Prevention', 'الوقاية', 'La prévention'),
             blocks: [
                 { list: [
