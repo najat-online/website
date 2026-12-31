@@ -8,7 +8,7 @@ import { I18nElement, pick, pluralForm } from './lib/i18n.js';
 import { base, icon, toast, SectionSpy } from './lib/ui.js';
 import { APPS, GROUPS, appById, isShown, isRemembered, groupApps, freshUrl, kidsMode, simpleMode, setMode, KIDS_HIDDEN_GROUPS } from './lib/apps.js';
 import { getProgress, store } from './lib/store.js';
-import './lib/events.js';
+import { nearestOccasion } from './lib/events.js';
 import { hijri, utcDay, formatHijri, CAL } from './lib/hijri.js';
 import { BRAND } from './lib/brand.js';
 import { fold } from './lib/fold.js';
@@ -16,6 +16,7 @@ import { fold } from './lib/fold.js';
 // Featured apps, by the Hijri date (Umm al-Qura) and the weekday. A season lists apps (with an optional
 // deep link and label); the section is hidden when no season applies.
 const t3 = (en, ar, fr) => ({ en, ar, fr });
+const FOLD = 5; // how many apps a long section shows on a phone before «Show all»
 const SEASONS = [
     { when: h => h.m === 9 && h.d < 20, name: t3('Ramadan', 'رمضان', 'Ramadan'),
       apps: [{ id: 'ramadan' }, { id: 'sawm', path: '/ramadan-was-siyam/#day', label: t3('A day in Ramadan', 'يومك في رمضان', 'Une journée de Ramadan') }, { id: 'quran' }, { id: 'khatma' }, { id: 'tracker' }, { id: 'duas' }] },
@@ -62,7 +63,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'The essentials of every day: the prayer, the Quran and remembrance.',
             showAll: 'Show every app',
             tagline: 'Islamic apps to read, remember and practise — in Arabic, English and French.',
-            nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
+            today: 'Today', tomorrow: 'Tomorrow', more: 'Show all {n}', less: 'Show fewer', nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
             featured: 'Featured', favorites: 'My favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites', favFull: 'Up to 3 favourites: remove one first.',
             continue: 'Continue where you left off',
             findPh: 'Find an app, or search the Quran and adhkar…', findAll: 'Search the Quran, adhkar and hadith for “{q}”', findApps: 'Apps', findNone: 'No app by that name.', clear: 'Clear',
@@ -77,7 +78,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'أساسيات كل يوم: الصلاة والقرآن والذكر.',
             showAll: 'عرض كل التطبيقات',
             tagline: 'تطبيقات إسلامية للقراءة والذكر والعبادة — بالعربية والإنجليزية والفرنسية.',
-            nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
+            today: 'اليوم', tomorrow: 'غدًا', more: 'عرض الكل ({n})', less: 'عرض أقل', nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
             featured: 'مقترحات اليوم', favorites: 'مفضّلتي', addFav: 'أضف إلى المفضلة', removeFav: 'أزل من المفضلة', favFull: 'ثلاثة تطبيقات مفضّلة على الأكثر: أزل واحدًا أولًا.',
             continue: 'تابع من حيث توقفت',
             findPh: 'ابحث عن تطبيق، أو في القرآن والأذكار…', findAll: 'ابحث عن «{q}» في القرآن والأذكار والأحاديث', findApps: 'التطبيقات', findNone: 'لا تطبيق بهذا الاسم.', clear: 'امسح',
@@ -165,6 +166,17 @@ export class HomeApp extends I18nElement {
         .found .everywhere .icon { color: var(--bb-primary); }
         .found .everywhere:hover { border-color: var(--bb-primary); }
         .found .none { color: var(--bb-muted); margin: 0; }
+        /* The occasion of today or tomorrow, right under the welcome. */
+        .occasion { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 16px; margin-top: -8px;
+            color: inherit; text-decoration: none; border-inline-start: 4px solid var(--k); }
+        .occasion .badge { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--k);
+            background: color-mix(in srgb, var(--k) 14%, transparent); }
+        .occasion .txt { display: grid; gap: 1px; min-width: 0; }
+        .occasion small { color: var(--bb-muted); font-weight: 600; font-size: .8rem; }
+        .occasion strong { font-size: 1rem; line-height: 1.5; }
+        .occasion > .icon { color: var(--bb-muted); }
+        .occasion:hover { border-color: var(--k); }
+        .more { margin-top: 10px; min-height: 44px; width: 100%; justify-content: center; }
         /* «Now»: the prayer of the hour, the moments on now, and the link to all of them, spaced as one block. */
         section.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
         section.now > h2 { margin: 0; }
@@ -327,6 +339,7 @@ export class HomeApp extends I18nElement {
             :host(:not([kids])) .app p { font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
             :host(:not([kids])) .app:hover { transform: none; }
             .fav { top: 8px; inset-inline-end: 8px; }
+            footer .credits { display: inline-block; padding: 8px 6px; }
         }
 
         footer {
@@ -349,8 +362,36 @@ export class HomeApp extends I18nElement {
         this.favorites = store.get('favorites', []).filter(id => isRemembered(appById(id))).slice(0, MAX_FAVORITES);
         this.now = new Date();
         this.find = '';
+        // On a phone a long section shows its first apps, and the rest on request.
+        this.phone = window.matchMedia('(max-width: 600px)');
+        this.unfolded = new Set();
         // The section in view lights its chip in the bar of sections (lib/ui.js).
         this.spy = new SectionSpy(this, 'section.group', 0.4);
+    }
+
+    unfold(id) {
+        const open = this.unfolded.has(id);
+        open ? this.unfolded.delete(id) : this.unfolded.add(id);
+        this.requestUpdate();
+        // Folding a long section again would leave the reader far below it.
+        if (open) this.updateComplete.then(() => this.scrollToGroup(id, 'auto'));
+    }
+
+    renderGroupApps(group) {
+        const apps = groupApps(group.id).filter(isShown), long = this.phone.matches && !kidsMode() && apps.length > FOLD + 2;
+        const open = this.unfolded.has(group.id);
+        return html`<div class="grid">${(long && !open ? apps.slice(0, FOLD) : apps).map((app, i) => this.card(app, { delay: i }))}</div>
+            ${long ? html`<button class="chip more" aria-expanded=${open} @click=${() => this.unfold(group.id)}>${this.t(open ? 'less' : 'more', { n: this.num(apps.length) })}</button>` : ''}`;
+    }
+
+    renderOccasion() {
+        const r = nearestOccasion();
+        if (!r) return '';
+        return html`<a class="card occasion" href="/at-taqwim-al-hijri/#events" style="--k:${r.e.color}">
+            <span class="badge">${icon(r.e.icon)}</span>
+            <span class="txt"><small>${this.t(r.from ? 'tomorrow' : 'today')}</small><strong>${pick(r.e.name, this.lang)}</strong></span>
+            ${icon('chevron_right', 'flip')}
+        </a>`;
     }
 
     /** The apps whose name (in any language), keywords or description has the words typed, names first. */
@@ -585,6 +626,7 @@ export class HomeApp extends I18nElement {
     renderSections(nowItems, items, seasons) {
         let delay = 0;
         return html`
+                ${this.renderOccasion()}
 
                 <section class="now">
                     <h2>${icon('schedule')}${this.t('nowTitle')}</h2>
@@ -637,9 +679,7 @@ export class HomeApp extends I18nElement {
                 ${this.shownGroups().map(group => html`
                     <section id=${group.id} class="group" style="--c:${this.groupColor(group)}">
                         <h2>${icon(group.icon)}${pick(group.name, this.lang)}</h2>
-                        <div class="grid">
-                            ${groupApps(group.id).filter(isShown).map(app => this.card(app, { delay: delay++ }))}
-                        </div>
+                        ${this.renderGroupApps(group)}
                     </section>
                 `)}
                 ${simpleMode() ? html`

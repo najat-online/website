@@ -4,27 +4,12 @@ import { base, icon } from '../lib/ui.js';
 import { setQuery, getQuery, saveProgress } from '../lib/store.js';
 import { DAY, CAL, hijri, utcDay as utcToday, monthStart, monthLength, fromHijri, formatHijri, loadAround, hijriStamp } from '../lib/hijri.js';
 import { shareContent, copyText } from '../lib/share.js';
-import '../lib/events.js';
+import { EVENTS, WEEKLY, eventPage } from '../lib/events.js';
 import { ayahsIn, verseStyles } from '../lib/verse-links.js';
 import { linkHadith } from '../lib/hadith-links.js';
 import '../siyam-at-tatawwu/siyam-app.js';
 import { BRAND } from '../lib/brand.js';
 
-
-// Key days by Hijri month/day. Only days agreed upon by the scholars are listed.
-const EVENTS = [
-    { m: 1, d: 1, icon: 'celebration', name: { en: 'Islamic New Year', ar: 'رأس السنة الهجرية', fr: 'Nouvel an hégirien' } },
-    { m: 1, d: 9, icon: 'restaurant', name: { en: "Tasu'a (fast)", ar: 'تاسوعاء (صيام)', fr: "Tasou'a (jeûne)" } },
-    { m: 1, d: 10, icon: 'restaurant', name: { en: 'Ashura (fast)', ar: 'عاشوراء (صيام)', fr: 'Achoura (jeûne)' } },
-    { m: 9, d: 1, icon: 'nightlight', name: { en: 'Ramadan begins', ar: 'بداية رمضان', fr: 'Début du Ramadan' } },
-    { m: 9, d: 21, icon: 'auto_awesome', name: { en: 'Last ten nights begin', ar: 'بداية العشر الأواخر', fr: 'Début des dix dernières nuits' } },
-    { m: 10, d: 1, icon: 'celebration', name: { en: 'Eid al-Fitr', ar: 'عيد الفطر', fr: 'Aïd al-Fitr' } },
-    { m: 12, d: 1, icon: 'auto_awesome', name: { en: 'First ten days of Dhul-Hijjah', ar: 'العشر الأوائل من ذي الحجة', fr: 'Dix premiers jours de Dhoul-Hijja' } },
-    { m: 12, d: 8, icon: 'hiking', name: { en: 'Day of Tarwiyah', ar: 'يوم التروية', fr: 'Jour de Tarwiya' } },
-    { m: 12, d: 9, icon: 'landscape', name: { en: 'Day of Arafah (fast)', ar: 'يوم عرفة (صيام)', fr: "Jour de 'Arafat (jeûne)" } },
-    { m: 12, d: 10, icon: 'celebration', name: { en: 'Eid al-Adha', ar: 'عيد الأضحى', fr: 'Aïd al-Adha' } },
-    { m: 12, d: 11, icon: 'event', name: { en: 'Days of Tashriq', ar: 'أيام التشريق', fr: 'Jours de Tachriq' } }
-];
 
 // Events in history by Hijri month. y is the Hijri year (negative: years before
 // the Hijra; 0: the time of earlier prophets). d is omitted when only the month is
@@ -93,21 +78,21 @@ export class CalendarApp extends I18nElement {
 
     static strings = {
         en: {
-            today: 'Today', times: 'Prayer times today', nyDesc: 'Muharram is “the month of Allah”: the best fasting after Ramadan is in it (Muslim 1163), and the fast of ʿAshura falls on the 10th.', nyShow: 'Show Muharram', nyRemind: 'Remind me', nyHint: 'Adds the day to your phone’s calendar, with an alert the evening before.', upcoming: 'Coming up', inDays: 'in {n} days', tomorrow: 'tomorrow', white: 'White days (13–15): sunnah fast', newYear: '1 Muharram: the Hijri year {y} begins',
+            today: 'Today', times: 'Prayer times today', nyDesc: 'Muharram is “the month of Allah”: the best fasting after Ramadan is in it (Muslim 1163), and the fast of ʿAshura falls on the 10th.', nyShow: 'Show Muharram', nyRemind: 'Remind me', nyHint: 'Adds the day to your phone’s calendar, with an alert the evening before.', yearAll: 'The whole year’s occasions', occasion: 'An occasion begins', noOccasion: 'No special occasion on this day.', learn: 'Learn more', inDays: 'in {n} days', tomorrow: 'tomorrow', white: 'White days (13–15): sunnah fast', newYear: '1 Muharram: the Hijri year {y} begins',
             monThu: 'Monday & Thursday: sunnah fast', converter: 'Date converter', toHijri: 'Gregorian → Hijri', toGreg: 'Hijri → Gregorian', day: 'Day', monthLabel: 'Month', year: 'Year', swap: 'Swap', showInCal: 'Show in the calendar', outOfRange: 'Choose a date between {from} and {to}.', note: 'Months as announced by the Hijri Calendar Committee of Saudi Arabia (AlAdhan), otherwise the Umm al-Qura calculation. Local moon sighting may differ by a day.',
             weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], prevMonth: 'Previous month', nextMonth: 'Next month',
             history: 'In history: {month}', ah: '{y} AH', bh: '{y} years before the Hijra', prophets: 'Time of the prophets',
             ce: '{y} CE', inMonth: 'During the month', approx: 'day differs among historians', noHistory: 'No recorded event this month.'
         },
         ar: {
-            today: 'اليوم', times: 'مواقيت الصلاة اليوم', nyDesc: 'المحرّم «شهر الله»: أفضل الصيام بعد رمضان صيامه (مسلم ١١٦٣)، وفي العاشر منه صيام عاشوراء.', nyShow: 'عرض شهر المحرّم', nyRemind: 'ذكّرني', nyHint: 'يضيف اليوم إلى تقويم هاتفك، مع تنبيه في المساء السابق.', upcoming: 'المواسم القادمة', inDays: { one: 'بعد يوم', two: 'بعد يومين', few: 'بعد {n} أيام', many: 'بعد {n} يوماً' }, tomorrow: 'غداً', white: 'الأيام البيض (١٣–١٥): صيام مسنون', newYear: '١ محرم: بداية السنة الهجرية {y}',
+            today: 'اليوم', times: 'مواقيت الصلاة اليوم', nyDesc: 'المحرّم «شهر الله»: أفضل الصيام بعد رمضان صيامه (مسلم ١١٦٣)، وفي العاشر منه صيام عاشوراء.', nyShow: 'عرض شهر المحرّم', nyRemind: 'ذكّرني', nyHint: 'يضيف اليوم إلى تقويم هاتفك، مع تنبيه في المساء السابق.', yearAll: 'مناسبات السنة كلها', occasion: 'بداية مناسبة', noOccasion: 'لا مناسبة مخصوصة في هذا اليوم.', learn: 'اقرأ المزيد', inDays: { one: 'بعد يوم', two: 'بعد يومين', few: 'بعد {n} أيام', many: 'بعد {n} يوماً' }, tomorrow: 'غداً', white: 'الأيام البيض (١٣–١٥): صيام مسنون', newYear: '١ محرم: بداية السنة الهجرية {y}',
             monThu: 'الاثنين والخميس: صيام مسنون', converter: 'محوّل التاريخ', toHijri: 'ميلادي ← هجري', toGreg: 'هجري ← ميلادي', day: 'اليوم', monthLabel: 'الشهر', year: 'السنة', swap: 'عكس التحويل', showInCal: 'عرضه في التقويم', outOfRange: 'اختر تاريخاً بين {from} و{to}.', note: 'بداية الشهور كما أعلنتها لجنة التقويم الهجري في السعودية (AlAdhan)، وإلا فحسب حساب أم القرى. وقد تختلف رؤية الهلال المحلية بيوم.',
             weekdays: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'], prevMonth: 'الشهر السابق', nextMonth: 'الشهر التالي',
             history: 'أحداث في شهر {month}', ah: '{y} هـ', bh: { one: 'قبل الهجرة بسنة', two: 'قبل الهجرة بسنتين', few: 'قبل الهجرة بـ{y} سنوات', many: 'قبل الهجرة بـ{y} سنة' }, prophets: 'زمن الأنبياء',
             ce: '{y} م', inMonth: 'خلال الشهر', approx: 'اختلف المؤرخون في اليوم', noHistory: 'لا أحداث مسجلة في هذا الشهر.'
         },
         fr: {
-            today: "Aujourd'hui", times: 'Horaires de prière du jour', nyDesc: 'Mouharram est « le mois d’Allah » : le meilleur jeûne après le Ramadan s’y trouve (Mouslim 1163), et le jeûne de ʿAchoura tombe le 10.', nyShow: 'Voir Mouharram', nyRemind: 'Me le rappeler', nyHint: 'Ajoute le jour au calendrier de votre téléphone, avec une alerte la veille au soir.', upcoming: 'Prochaines dates', inDays: 'dans {n} jours', tomorrow: 'demain', white: 'Jours blancs (13–15) : jeûne recommandé', newYear: '1 Mouharram : début de l’année hégirienne {y}',
+            today: "Aujourd'hui", times: 'Horaires de prière du jour', nyDesc: 'Mouharram est « le mois d’Allah » : le meilleur jeûne après le Ramadan s’y trouve (Mouslim 1163), et le jeûne de ʿAchoura tombe le 10.', nyShow: 'Voir Mouharram', nyRemind: 'Me le rappeler', nyHint: 'Ajoute le jour au calendrier de votre téléphone, avec une alerte la veille au soir.', yearAll: 'Les occasions de toute l’année', occasion: 'Une occasion commence', noOccasion: 'Aucune occasion particulière ce jour-là.', learn: 'En savoir plus', inDays: 'dans {n} jours', tomorrow: 'demain', white: 'Jours blancs (13–15) : jeûne recommandé', newYear: '1 Mouharram : début de l’année hégirienne {y}',
             monThu: 'Lundi et jeudi : jeûne recommandé', converter: 'Convertisseur de dates', toHijri: 'Grégorien → hégirien', toGreg: 'Hégirien → grégorien', day: 'Jour', monthLabel: 'Mois', year: 'Année', swap: 'Inverser', showInCal: 'Voir dans le calendrier', outOfRange: 'Choisissez une date entre le {from} et le {to}.', note: "Mois tels qu'annoncés par le comité du calendrier hégirien d'Arabie saoudite (AlAdhan), sinon le calcul Umm al-Qura. L'observation locale peut différer d'un jour.",
             weekdays: ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'], prevMonth: 'Mois précédent', nextMonth: 'Mois suivant',
             history: 'Dans l’histoire : {month}', ah: 'an {y} H', bh: '{y} ans avant l’Hégire', prophets: 'Époque des prophètes',
@@ -166,9 +151,15 @@ export class CalendarApp extends I18nElement {
         .legend { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; font-size: .8rem; color: var(--bb-muted); }
         .legend span { display: inline-flex; align-items: center; gap: 6px; }
         .legend i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-        .detail { padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
-        .detail .txt { flex: 1; display: flex; flex-direction: column; }
-        .detail small { color: var(--bb-muted); }
+        .detail { padding: 14px 16px; display: grid; gap: 10px; }
+        .detail small, .detail p { color: var(--bb-muted); margin: 0; }
+        .detail header { display: grid; gap: 2px; }
+        .detail ul { list-style: none; display: grid; gap: 4px; }
+        .detail li > * { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-decoration: none; }
+        .detail li .icon:first-child { color: var(--k); }
+        .detail a:hover b { text-decoration: underline; }
+        .detail b { font-weight: 600; line-height: 1.5; }
+        .year { display: flex; justify-content: center; }
         h3 { font-size: 1.05rem; margin-bottom: 8px; }
         .events { list-style: none; display: grid; gap: 8px; }
         .events li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
@@ -323,7 +314,7 @@ export class CalendarApp extends I18nElement {
                     <div class="result">
                         <small>${source}</small>
                         <strong>${result}</strong>
-                        <small>${this.relative(date)}${this.eventsOn(h).map(e => html` · ${pick(e.name, this.lang)}`)}</small>
+                        <small>${this.relative(date)}${this.eventsOn(date).filter(e => !WEEKLY.has(e.id)).map(e => html` · ${pick(e.name, this.lang)}`)}</small>
                     </div>
                     <div class="actions">
                         <button class="btn ghost" @click=${() => this.setConvert(date, toHijri ? 'h' : 'g')}>${icon('swap_horiz')} ${this.t('swap')}</button>
@@ -434,19 +425,21 @@ export class CalendarApp extends I18nElement {
         this.followToday = false;
     }
 
-    eventsOn(h) {
-        return EVENTS.filter(e => e.m === h.m && (e.d === h.d || (e.d === 11 && e.m === 12 && h.d >= 11 && h.d <= 13)));
+    /** The occasions of a day (a UTC midnight), as everywhere on the site (lib/events.js), the weekly days last. */
+    eventsOn(date) {
+        const h = hijri(date);
+        return EVENTS.filter(e => e.on(h, date.getUTCDay(), date)).sort((a, b) => WEEKLY.has(a.id) - WEEKLY.has(b.id));
     }
 
-    upcoming() {
-        const today = utcToday();
-        const out = [];
-        for (let i = 0; i < 400 && out.length < 8; i++) {
-            const d = new Date(today.getTime() + i * DAY);
-            const h = hijri(d);
-            for (const e of EVENTS) if (e.m === h.m && e.d === h.d) out.push({ e, d, days: i });
-        }
-        return out;
+    renderDay(date) {
+        const list = this.eventsOn(date);
+        return html`<section class="card detail" aria-live="polite">
+            <header><strong>${this.hijriLabel(date)}</strong><small>${this.gregLabel(date)}</small></header>
+            ${list.length ? html`<ul>${list.map(e => {
+                const page = eventPage(e), body = html`${icon(e.icon)}<b>${pick(e.name, this.lang)}</b>`;
+                return html`<li style="--k:${e.color}">${page ? html`<a href=${page} title=${this.t('learn')}>${body}${icon('chevron_right', 'flip')}</a>` : html`<span>${body}</span>`}</li>`;
+            })}</ul>` : html`<p>${this.t('noOccasion')}</p>`}
+        </section>`;
     }
 
     /** Events in history for the shown month: earlier prophets first, then by year. */
@@ -477,6 +470,8 @@ export class CalendarApp extends I18nElement {
         const wd = this.t('weekdays');
         const todayMs = utcToday().getTime();
         const history = this.history();
+        // The day whose occasions are shown under the month: the one tapped, else today.
+        const shown = this.picked || days.find(d => d.getTime() === todayMs) || null;
         const gregRange = `${this.gregLabel(days[0], { month: 'short', day: 'numeric' })} – ${this.gregLabel(days[days.length - 1], { month: 'short', day: 'numeric', year: 'numeric' })}`;
 
         return html`
@@ -503,7 +498,9 @@ export class CalendarApp extends I18nElement {
                         ${Array.from({ length: lead }, () => html`<span></span>`)}
                         ${days.map(d => {
                             const h = hijri(d);
-                            const ev = this.eventsOn(h);
+                            // Marked on the day it begins: a season of weeks would colour the whole month.
+                            const before = this.eventsOn(new Date(d.getTime() - DAY));
+                            const ev = this.eventsOn(d).filter(e => e.id !== 'white' && !WEEKLY.has(e.id) && !before.includes(e));
                             const dow = d.getUTCDay();
                             const cls = [
                                 d.getTime() === todayMs ? 'today' : '',
@@ -513,7 +510,8 @@ export class CalendarApp extends I18nElement {
                                 this.picked?.getTime() === d.getTime() ? 'picked' : ''
                             ].join(' ');
                             return html`
-                                <button class="cell ${cls}" @click=${() => (this.picked = d)}
+                                <button class="cell ${cls}" @click=${() => (this.picked = d)} aria-pressed=${shown?.getTime() === d.getTime()}
+                                        aria-label=${[this.hijriLabel(d, { day: 'numeric', month: 'long' }), this.gregLabel(d, { day: 'numeric', month: 'long' }), ...ev.map(e => pick(e.name, this.lang))].join(' · ')}
                                         title=${h.m === 1 && h.d === 1 ? this.t('newYear', { y: this.digitsIn(String(h.y)) }) : ''}>
                                     ${h.m === 1 && h.d === 1 ? html`<span class="icon ny" aria-hidden="true">celebration</span>` : ''}
                                     <b>${this.num(h.d)}</b>
@@ -524,22 +522,15 @@ export class CalendarApp extends I18nElement {
                     </div>
                     <div class="legend">
                         <span><i style="background:color-mix(in srgb, var(--bb-accent) 30%, var(--bb-surface))"></i>${this.t('white')}</span>
+                        <span><i style="background:color-mix(in srgb, var(--bb-primary) 30%, var(--bb-surface))"></i>${this.t('occasion')}</span>
                         <span><i style="background:var(--bb-primary);width:6px;height:6px;border-radius:50%"></i>${this.t('monThu')}</span>
                         ${h0.m === 1 ? html`<span><i style="box-shadow:inset 0 0 0 2px var(--bb-accent)"></i>${this.t('newYear', { y: this.digitsIn(String(h0.y)) })}</span>` : ''}
                     </div>
                 </section>
 
-                ${this.renderNewYear()}
+                ${shown ? this.renderDay(shown) : ''}
 
-                ${this.picked ? html`
-                    <section class="card detail">
-                        ${icon('event')}
-                        <span class="txt">
-                            <strong>${this.hijriLabel(this.picked)}</strong>
-                            <small>${this.gregLabel(this.picked)}</small>
-                            ${this.eventsOn(hijri(this.picked)).map(e => html`<small>${icon(e.icon)} ${pick(e.name, this.lang)}</small>`)}
-                        </span>
-                    </section>` : ''}
+                ${this.renderNewYear()}
 
                 <section>
                     <h3>${this.t('history', { month: this.hijriLabel(start, { month: 'long' }) })}</h3>
@@ -560,20 +551,7 @@ export class CalendarApp extends I18nElement {
                 <section id="events"><bb-events></bb-events></section>
                 <section><siyam-app embedded></siyam-app></section>
 
-                <section>
-                    <h3>${this.t('upcoming')}</h3>
-                    <ul class="events">
-                        ${this.upcoming().map(({ e, d, days }) => html`
-                            <li class="card">
-                                ${icon(e.icon)}
-                                <span class="txt">
-                                    <strong>${ayahsIn(pick(e.name, this.lang))}</strong>
-                                    <small>${this.hijriLabel(d, { day: 'numeric', month: 'long' })} · ${this.gregLabel(d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</small>
-                                </span>
-                                <span class="when">${days === 0 ? this.t('today') : days === 1 ? this.t('tomorrow') : this.tn('inDays', days)}</span>
-                            </li>`)}
-                    </ul>
-                </section>
+                <p class="year"><a class="btn ghost" href="/al-khatt-az-zamani/">${icon('timeline')} ${this.t('yearAll')}</a></p>
 
                 ${this.renderConverter()}
                 <p class="note">${this.t('note')}</p>

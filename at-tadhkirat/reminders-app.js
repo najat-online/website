@@ -234,6 +234,8 @@ export class RemindersApp extends I18nElement {
         .now small { opacity: .85; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; font-size: .75rem; }
         .now strong { font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
         .now p { line-height: 1.75; }
+        .now a.href, .now .ayah, .now .ayah-tr, .now .ayah .orn { color: #fff; }
+        .now .vref { color: #fff; background: rgba(255,255,255,.2); }
         .now .btn { background: rgba(255,255,255,.18); color: #fff; justify-self: start; }
         h2 { font-size: var(--bb-h2, 1.05rem); margin-top: 4px; }
         .rem { padding: 14px 16px; display: grid; gap: 8px; border-inline-start: 4px solid var(--k); }
