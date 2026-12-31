@@ -5,7 +5,8 @@ import { saveProgress, setQuery, getQuery } from '../lib/store.js';
 import { t } from '../lib/guide.js';
 import { appById } from '../lib/apps.js';
 import '../lib/salat-now-card.js';
-import { EVENTS } from '../lib/events.js';
+// WEEKLY: the month view leaves these events out (the day view and its weekday card show them).
+import { EVENTS, WEEKLY } from '../lib/events.js';
 import { CAL, DAY, hijri, utcDay, fromHijri, monthLength, formatHijri, loadAround } from '../lib/hijri.js';
 import { richText, loadSurahs, verseStyles } from '../lib/verse-links.js';
 
@@ -73,8 +74,6 @@ const WEEKDAY = {
     1: { text: t('Monday: deeds are presented to Allah; fast it if you can (al-Tirmidhi 747).', 'الاثنين: تُعرض فيه الأعمال على الله، فصمه إن قدرت (الترمذي ٧٤٧).', 'Lundi : les actes sont présentés à Allah ; jeûne-le si tu peux (at-Tirmidhi 747).'), apps: ['siyam'] },
     4: { text: t('Thursday: deeds are presented to Allah; fast it if you can (al-Tirmidhi 747).', 'الخميس: تُعرض فيه الأعمال على الله، فصمه إن قدرت (الترمذي ٧٤٧).', 'Jeudi : les actes sont présentés à Allah ; jeûne-le si tu peux (at-Tirmidhi 747).'), apps: ['siyam'] }
 };
-// Events that come every week: the month view leaves them out (the day view and its weekday card show them).
-const WEEKLY = new Set(['monthu', 'friday']);
 
 const iso = d => d.toISOString().slice(0, 10);
 
@@ -239,7 +238,7 @@ export class SuggestApp extends I18nElement {
 
     renderDay() {
         const d = this.day, h = hijri(d), dow = d.getUTCDay(), L = this.lang;
-        const events = EVENTS.filter(e => e.on(h, dow, d));
+        const events = EVENTS.filter(e => e.on(h, dow, d)).sort((a, b) => WEEKLY.has(a.id) - WEEKLY.has(b.id));
         const wk = WEEKDAY[dow], mo = MONTHS[h.m];
         const isToday = iso(d) === iso(utcDay());
         return html`
