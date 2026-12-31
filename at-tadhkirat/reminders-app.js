@@ -26,9 +26,29 @@ const PRAYER_NAMES = {
     Asr: t('Asr', 'العصر', 'ʿAsr'), Maghrib: t('Maghrib', 'المغرب', 'Maghrib'), Isha: t('Isha', 'العشاء', 'ʿIcha')
 };
 
+const inSeason = r => { const d = utcDay(); return r.season(hijri(d), d); };
+
 export const REMINDERS = [
-    // Seasonal reminders (season: the Hijri days they belong to) are the reminder of the day in their season,
+    // Seasonal reminders (season: the Hijri days they belong to, or a Gregorian date) are the reminder of the day in their season,
     // and are shown only then.
+    {
+        id: 'yearend', icon: 'hourglass_bottom', color: appById('tawba').color, href: '/at-tawba/',
+        // 30 December to 1 January.
+        season: (h, d) => (d.getUTCMonth() === 11 && d.getUTCDate() >= 30) || (d.getUTCMonth() === 0 && d.getUTCDate() === 1),
+        title: t('A year has gone: take account of yourself', 'مضت سنة من عمرك: حاسب نفسك', 'Une année s’en est allée : fais ton bilan'),
+        text: t('We have a religion we are proud of, and principles we do not give up to imitate others. Let the turn of the year be a time to look back, repent and draw near to Allah, not to be busy with what displeases Him. O Allah, help us to remember You, thank You and worship You well.',
+            'لنا دين نعتز به، ومبادئ لا نتنازل عنها تقليدًا لغيرنا. فاجعل رأس السنة فرصة لمراجعة نفسك والتوبة والتقرب إلى الله، لا للانشغال بما لا يرضيه. اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.',
+            'Nous avons une religion dont nous sommes fiers, et des principes auxquels nous ne renonçons pas pour imiter les autres. Que le passage de l’année soit l’occasion de faire ton bilan, de te repentir et de te rapprocher d’Allah, non de t’occuper de ce qui Lui déplaît. Ô Allah, aide-nous à T’évoquer, à Te remercier et à bien T’adorer.'),
+        links: [{ href: '/at-tawba/', icon: 'replay', label: t('Repentance', 'التوبة', 'Le repentir') }, { href: '/muamalat-ghayr-al-muslimin/#greet', icon: 'waving_hand', label: t('Other people’s occasions', 'مناسبات غير المسلمين', 'Les fêtes des autres') }],
+        proof: t('“Let every soul look to what it has sent ahead for tomorrow” (59:18) — “Worship in times of turmoil is like emigrating to me.” (Muslim 2948)', '﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾ (الحشر ١٨)، «الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ» (مسلم ٢٩٤٨)', '« Que chaque âme voie ce qu’elle a avancé pour demain » (59:18) — « Adorer Allah en période de troubles, c’est comme émigrer vers moi. » (Mouslim 2948)')
+    },
+    {
+        id: 'rajab', icon: 'shield_moon', color: appById('rajab').color, href: '/shahr-rajab/', season: h => h.m === 7,
+        title: t('Rajab is a sacred month: honour what Allah has honoured', 'رجب شهر حرام: عظّم ما عظّمه الله', 'Rajab est un mois sacré : honore ce qu’Allah a honoré'),
+        text: t('One of the four sacred months, in which wrongdoing weighs more. Leave sin, give people their rights, and prepare your heart for Ramadan.', 'أحد الأشهر الحرم الأربعة، والظلم فيها أعظم. فاترك الذنب، وردّ الحقوق إلى أهلها، وهيّئ قلبك لرمضان.', 'L’un des quatre mois sacrés, où l’injustice pèse plus lourd. Quitte le péché, rends aux gens leurs droits, et prépare ton cœur au Ramadan.'),
+        links: [{ href: '/shahr-rajab/', icon: 'shield_moon', label: t('The month of Rajab', 'شهر رجب', 'Le mois de Rajab') }],
+        proof: t('“Do not wrong yourselves in them” (9:36); Bukhari 4662', '﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ﴾ (التوبة ٣٦)؛ البخاري ٤٦٦٢', '« Ne vous faites pas de tort durant ces mois » (9:36) ; Boukhari 4662')
+    },
     {
         id: 'nisf', icon: 'brightness_2', color: appById('shaban').color, href: '/shahr-shaban/#nisf', season: h => h.m === 8 && (h.d === 14 || h.d === 15),
         title: t('The night of mid-Shaʿban: clean your heart', 'ليلة النصف من شعبان: صفِّ قلبك', 'La nuit de la mi-Chaʿban : purifie ton cœur'),
@@ -317,7 +337,7 @@ export class RemindersApp extends I18nElement {
     /** One reminder each day, in turn, for the card "Reminder of the day". */
     ofDay() {
         const n = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
-        const season = REMINDERS.find(r => r.season?.(hijri(utcDay())));
+        const season = REMINDERS.find(r => r.season && inSeason(r));
         if (season) return season;
         const pool = REMINDERS.filter(r => r.id !== 'prayer' && !r.season && !r.live);
         return pool[n % pool.length];
@@ -452,7 +472,7 @@ export class RemindersApp extends I18nElement {
                 ${this.renderReminder(day)}
 
                 <h2>${this.t('all')}</h2>
-                ${REMINDERS.filter(x => x !== day && (!x.season || x.season(hijri(utcDay())))).map(x => this.renderReminder(x))}
+                ${REMINDERS.filter(x => x !== day && (!x.season || inSeason(x))).map(x => this.renderReminder(x))}
             </main>
             <bb-verse-modal></bb-verse-modal>`;
     }
