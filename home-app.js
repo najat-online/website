@@ -16,7 +16,6 @@ import { fold } from './lib/fold.js';
 // Featured apps, by the Hijri date (Umm al-Qura) and the weekday. A season lists apps (with an optional
 // deep link and label); the section is hidden when no season applies.
 const t3 = (en, ar, fr) => ({ en, ar, fr });
-const FOLD = 5; // how many apps a long section shows on a phone before «Show all»
 const SEASONS = [
     { when: h => h.m === 9 && h.d < 20, name: t3('Ramadan', 'رمضان', 'Ramadan'),
       apps: [{ id: 'ramadan' }, { id: 'sawm', path: '/ramadan-was-siyam/#day', label: t3('A day in Ramadan', 'يومك في رمضان', 'Une journée de Ramadan') }, { id: 'quran' }, { id: 'khatma' }, { id: 'tracker' }, { id: 'duas' }] },
@@ -53,7 +52,7 @@ const MAX_FAVORITES = 3;
 const hijriParts = date => hijri(utcDay(date));
 
 export class HomeApp extends I18nElement {
-    static properties = { now: { state: true }, favorites: { state: true }, find: { state: true } };
+    static properties = { group: { state: true }, now: { state: true }, favorites: { state: true }, find: { state: true } };
 
     static strings = {
         en: {
@@ -63,7 +62,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'The essentials of every day: the prayer, the Quran and remembrance.',
             showAll: 'Show every app',
             tagline: 'Islamic apps to read, remember and practise — in Arabic, English and French.',
-            today: 'Today', tomorrow: 'Tomorrow', more: 'Show all {n}', less: 'Show fewer', nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
+            today: 'Today', tomorrow: 'Tomorrow', sections: 'All sections', nowTitle: 'Now', allNow: 'All the moments of the day', prayerIn: '{p} in {n} min',
             featured: 'Featured', favorites: 'My favourites', addFav: 'Add to favourites', removeFav: 'Remove from favourites', favFull: 'Up to 3 favourites: remove one first.',
             continue: 'Continue where you left off',
             findPh: 'Find an app, or search the Quran and adhkar…', findAll: 'Search the Quran, adhkar and hadith for “{q}”', findApps: 'Apps', findNone: 'No app by that name.', clear: 'Clear',
@@ -78,7 +77,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'أساسيات كل يوم: الصلاة والقرآن والذكر.',
             showAll: 'عرض كل التطبيقات',
             tagline: 'تطبيقات إسلامية للقراءة والذكر والعبادة — بالعربية والإنجليزية والفرنسية.',
-            today: 'اليوم', tomorrow: 'غدًا', more: 'عرض الكل ({n})', less: 'عرض أقل', nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
+            today: 'اليوم', tomorrow: 'غدًا', sections: 'كل الأقسام', nowTitle: 'الآن', allNow: 'كل أوقات اليوم', prayerIn: '{p} بعد {n} دقيقة',
             featured: 'مقترحات اليوم', favorites: 'مفضّلتي', addFav: 'أضف إلى المفضلة', removeFav: 'أزل من المفضلة', favFull: 'ثلاثة تطبيقات مفضّلة على الأكثر: أزل واحدًا أولًا.',
             continue: 'تابع من حيث توقفت',
             findPh: 'ابحث عن تطبيق، أو في القرآن والأذكار…', findAll: 'ابحث عن «{q}» في القرآن والأذكار والأحاديث', findApps: 'التطبيقات', findNone: 'لا تطبيق بهذا الاسم.', clear: 'امسح',
@@ -98,7 +97,7 @@ export class HomeApp extends I18nElement {
             simpleTagline: 'L’essentiel de chaque jour : la prière, le Coran et le rappel.',
             showAll: 'Voir toutes les applications',
             tagline: 'Des applications islamiques pour lire, invoquer et pratiquer — en arabe, anglais et français.',
-            nowTitle: 'Maintenant', allNow: 'Tous les moments de la journée', prayerIn: '{p} dans {n} min',
+            today: 'Aujourd’hui', tomorrow: 'Demain', sections: 'Toutes les sections', nowTitle: 'Maintenant', allNow: 'Tous les moments de la journée', prayerIn: '{p} dans {n} min',
             featured: 'À la une', favorites: 'Mes favoris', addFav: 'Ajouter aux favoris', removeFav: 'Retirer des favoris', favFull: 'Trois favoris au plus : retirez-en un d’abord.',
             continue: 'Reprendre là où vous étiez',
             findPh: 'Trouver une app, ou chercher dans le Coran et les adhkar…', findAll: 'Chercher « {q} » dans le Coran, les adhkar et les hadiths', findApps: 'Applications', findNone: 'Aucune application de ce nom.', clear: 'Effacer',
@@ -176,7 +175,15 @@ export class HomeApp extends I18nElement {
         .occasion strong { font-size: 1rem; line-height: 1.5; }
         .occasion > .icon { color: var(--bb-muted); }
         .occasion:hover { border-color: var(--k); }
-        .more { margin-top: 10px; min-height: 44px; width: 100%; justify-content: center; }
+        /* The sections as tiles, on a phone. */
+        #sections { scroll-margin-top: calc(var(--bb-bar-h) + 10px); }
+        .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .tiles a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 60px; padding: 8px 10px; }
+        .tiles .icon { color: color-mix(in srgb, var(--c) 70%, var(--bb-text)); }
+        .tiles b { font-size: .9rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+        .tiles small { color: var(--bb-muted); font-size: .78rem; }
+        .sections .chip.all { font-weight: 700; }
+        .back-all { margin-top: 12px; min-height: 44px; width: 100%; justify-content: center; font-weight: 600; }
         /* «Now»: the prayer of the hour, the moments on now, and the link to all of them, spaced as one block. */
         section.now { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
         section.now > h2 { margin: 0; }
@@ -362,26 +369,61 @@ export class HomeApp extends I18nElement {
         this.favorites = store.get('favorites', []).filter(id => isRemembered(appById(id))).slice(0, MAX_FAVORITES);
         this.now = new Date();
         this.find = '';
-        // On a phone a long section shows its first apps, and the rest on request.
         this.phone = window.matchMedia('(max-width: 600px)');
-        this.unfolded = new Set();
+        this.group = '';
+        if (this.tiled) this.group = this.shownGroups().find(g => g.id === location.hash.slice(1))?.id || '';
         // The section in view lights its chip in the bar of sections (lib/ui.js).
         this.spy = new SectionSpy(this, 'section.group', 0.4);
     }
 
-    unfold(id) {
-        const open = this.unfolded.has(id);
-        open ? this.unfolded.delete(id) : this.unfolded.add(id);
-        this.requestUpdate();
-        // Folding a long section again would leave the reader far below it.
-        if (open) this.updateComplete.then(() => this.scrollToGroup(id, 'auto'));
+    /** On a phone the sections are tiles, and one opens at a time (/#hajj); elsewhere, and in the two short modes, all are listed. */
+    get tiled() { return this.phone.matches && !kidsMode() && !simpleMode(); }
+
+    /** Phone: opens a section, or shows the tiles again ('') where the reader left them. */
+    openGroup(id) {
+        const had = this.group;
+        if (!had) this.tilesY = scrollY;
+        this.group = this.shownGroups().some(g => g.id === id) ? id : '';
+        this.updateComplete.then(() => {
+            if (this.group) this.scrollToGroup(this.group, 'instant');
+            else if (had && this.tilesY) scrollTo({ top: this.tilesY, behavior: 'instant' });
+            else if (had) this.scrollToGroup('sections', 'instant');
+            this.spy.onScroll();
+        });
     }
 
-    renderGroupApps(group) {
-        const apps = groupApps(group.id).filter(isShown), long = this.phone.matches && !kidsMode() && apps.length > FOLD + 2;
-        const open = this.unfolded.has(group.id);
-        return html`<div class="grid">${(long && !open ? apps.slice(0, FOLD) : apps).map((app, i) => this.card(app, { delay: i }))}</div>
-            ${long ? html`<button class="chip more" aria-expanded=${open} @click=${() => this.unfold(group.id)}>${this.t(open ? 'less' : 'more', { n: this.num(apps.length) })}</button>` : ''}`;
+    /** «All sections»: back in history when a tile opened the section, so the phone's Back does not pass twice. */
+    closeGroup(e) {
+        e.preventDefault();
+        if (this.viaTile) return history.back();
+        history.replaceState(history.state, '', location.pathname + location.search);
+        this.openGroup('');
+    }
+
+    renderTiles() {
+        return html`<section id="sections">
+            <h2>${icon('apps')}${this.t('sections')}</h2>
+            <nav class="tiles" aria-label=${this.t('sections')}>${this.shownGroups().map(g => html`
+                <a class="card" href="#${g.id}" style="--c:${this.groupColor(g)}">${icon(g.icon)}<b>${pick(g.name, this.lang)}</b><small>${this.num(groupApps(g.id).filter(isShown).length)}</small></a>`)}</nav>
+        </section>`;
+    }
+
+    renderGroups() {
+        const tiled = this.tiled, groups = this.shownGroups();
+        if (tiled && !this.group) return this.renderTiles();
+        const lit = tiled ? this.group : this.spy.active;
+        return html`
+                <nav class="sections pinned" aria-label=${this.t('sections')}>
+                    ${tiled ? html`<a class="chip all" href="/" @click=${this.closeGroup}>${icon('apps')}${this.t('sections')}</a>` : ''}
+                    ${groups.map(g => html`<a class="chip ${lit === g.id ? 'on' : ''}" aria-current=${lit === g.id ? 'true' : 'false'} href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
+                </nav>
+
+                ${groups.filter(g => !tiled || g.id === this.group).map(group => html`
+                    <section id=${group.id} class="group" style="--c:${this.groupColor(group)}">
+                        <h2>${icon(group.icon)}${pick(group.name, this.lang)}</h2>
+                        <div class="grid">${groupApps(group.id).filter(isShown).map((app, i) => this.card(app, { delay: i }))}</div>
+                        ${tiled ? html`<a class="chip back-all" href="/" @click=${this.closeGroup}>${this.t('sections')}</a>` : ''}
+                    </section>`)}`;
     }
 
     renderOccasion() {
@@ -417,6 +459,9 @@ export class HomeApp extends I18nElement {
         };
         tick();
         this._unwake = onWake(tick);
+        // A phone turned on its side may pass from the tiles to the full list.
+        this._onPhone = () => { this.group = this.tiled ? this.group : ''; this.requestUpdate(); };
+        this.phone.addEventListener('change', this._onPhone);
         // The weather for the «Now» of rain and heat (only with a city saved in Prayer times).
         currentWeather().then(w => w && this.requestUpdate());
     }
@@ -424,6 +469,7 @@ export class HomeApp extends I18nElement {
     disconnectedCallback() {
         clearTimeout(this._clock);
         this._unwake?.();
+        this.phone.removeEventListener('change', this._onPhone);
         window.removeEventListener('hashchange', this._onHash);
         super.disconnectedCallback();
     }
@@ -431,10 +477,16 @@ export class HomeApp extends I18nElement {
     // The sections live in the shadow root, where the browser's own #id jump cannot reach them:
     // scroll to them here, on a chip click, on a link opened with #id, and on Back/Forward.
     firstUpdated() {
-        this._onHash = () => this.scrollToGroup(location.hash.slice(1), 'smooth');
+        this._onHash = () => {
+            const id = location.hash.slice(1);
+            if (!this.tiled) return this.scrollToGroup(id, 'smooth');
+            this.viaTile = !!id && (this.viaTile || !this.group);
+            this.openGroup(id);
+        };
         window.addEventListener('hashchange', this._onHash);
         const id = location.hash.slice(1);
-        if (id) {
+        // Coming back from an app, lib/scroll.js returns to where the reader was in the section.
+        if (id && performance.getEntriesByType?.('navigation')[0]?.type !== 'back_forward') {
             // Again once the cards and fonts have laid out, which moves the target; stop as soon as the
             // reader scrolls on their own, so the page never pulls them back.
             const timers = [60, 400, 1200].map(ms => setTimeout(() => this.scrollToGroup(id, 'auto'), ms));
@@ -457,7 +509,10 @@ export class HomeApp extends I18nElement {
     goGroup(e, id) {
         if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        if (this.scrollToGroup(id)) history.replaceState(history.state, '', `#${id}`);
+        if (this.tiled) {
+            history.replaceState(history.state, '', `#${id}`);
+            this.openGroup(id);
+        } else if (this.scrollToGroup(id)) history.replaceState(history.state, '', `#${id}`);
     }
 
     hijriToday() {
@@ -625,6 +680,7 @@ export class HomeApp extends I18nElement {
 
     renderSections(nowItems, items, seasons) {
         let delay = 0;
+        const events = html`<section class="events card"><bb-events compact></bb-events></section>`;
         return html`
                 ${this.renderOccasion()}
 
@@ -651,7 +707,7 @@ export class HomeApp extends I18nElement {
                         })}</div>
                     </section>` : ''}
 
-                <section class="events card"><bb-events compact></bb-events></section>
+                ${this.tiled ? '' : events}
 
                 ${this.progress.length ? html`
                     <section>
@@ -672,16 +728,8 @@ export class HomeApp extends I18nElement {
                         </div>
                     </section>` : ''}
 
-                <nav class="sections pinned" aria-label=${this.t('apps')}>
-                    ${this.shownGroups().map(g => html`<a class="chip ${this.spy.active === g.id ? 'on' : ''}" aria-current=${this.spy.active === g.id ? 'true' : 'false'} href="#${g.id}" @click=${e => this.goGroup(e, g.id)} style="--c:${this.groupColor(g)}">${icon(g.icon)}${pick(g.name, this.lang)}</a>`)}
-                </nav>
-
-                ${this.shownGroups().map(group => html`
-                    <section id=${group.id} class="group" style="--c:${this.groupColor(group)}">
-                        <h2>${icon(group.icon)}${pick(group.name, this.lang)}</h2>
-                        ${this.renderGroupApps(group)}
-                    </section>
-                `)}
+                ${this.renderGroups()}
+                ${this.tiled ? events : ''}
                 ${simpleMode() ? html`
                     <p class="show-all"><button class="btn ghost" @click=${() => { setMode('adult'); location.reload(); }}>${icon('apps')}${this.t('showAll')}</button></p>` : ''}`;
     }
