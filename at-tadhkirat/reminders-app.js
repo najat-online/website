@@ -32,13 +32,22 @@ export const REMINDERS = [
     // Seasonal reminders (season: the Hijri days they belong to, or a Gregorian date) are the reminder of the day in their season,
     // and are shown only then.
     {
+        id: 'christmas', icon: 'block', color: '#8a4b4b', href: '/muamalat-ghayr-al-muslimin/#greet',
+        season: (h, d) => d.getUTCMonth() === 11 && [24, 25].includes(d.getUTCDate()),
+        title: t('Christmas is not our feast: do not celebrate it', 'الكريسماس ليس عيدنا: لا تحتفل به', 'Noël n’est pas notre fête : ne le fête pas'),
+        text: t('We honour ʿIsa, peace be on him, as a servant and Messenger of Allah, and we do not celebrate a feast built on his being the son of God. Our feasts are two: al-Fitr and al-Adha. Stay kind and just to those of other faiths, without sharing in the feast.',
+            'نُجلّ عيسى عليه السلام عبدًا لله ورسولًا، ولا نحتفل بعيد يقوم على أنه ابن الله. وأعيادنا عيدان: الفطر والأضحى. وابقَ على البر والعدل مع غير المسلمين دون مشاركتهم عيدهم.',
+            'Nous honorons ʿIssa, paix sur lui, comme serviteur et Messager d’Allah, et nous ne célébrons pas une fête fondée sur l’idée qu’il serait le fils de Dieu. Nos fêtes sont deux : al-Fitr et al-Adha. Reste bon et juste envers les autres croyants, sans partager leur fête.'),
+        links: [{ href: '/muamalat-ghayr-al-muslimin/#greet', icon: 'waving_hand', label: t('Other people’s occasions', 'مناسبات غير المسلمين', 'Les fêtes des autres') }, { href: '/id-al-fitr/', icon: 'celebration', label: t('Eid al-Fitr', 'عيد الفطر', 'Aïd al-Fitr') }, { href: '/id-al-adha/', icon: 'celebration', label: t('Eid al-Adha', 'عيد الأضحى', 'Aïd al-Adha') }],
+        proof: t('“He neither begets nor is begotten” (112:3) — “Whoever imitates a people is one of them.” (Abu Dawud 4031); the two Eids: Abu Dawud 1134', '﴿لَمْ يَلِدْ وَلَمْ يُولَدْ﴾ (الإخلاص ٣)، «مَنْ تَشَبَّهَ بِقَوْمٍ فَهُوَ مِنْهُمْ» (أبو داود ٤٠٣١)؛ والعيدان: أبو داود ١١٣٤', '« Il n’a pas engendré et n’a pas été engendré » (112:3) — « Celui qui imite un peuple en fait partie. » (Abou Daoud 4031) ; les deux Aïds : Abou Daoud 1134')
+    },
+    {
         id: 'yearend', icon: 'hourglass_bottom', color: appById('tawba').color, href: '/at-tawba/',
-        // 30 December to 1 January.
-        season: (h, d) => (d.getUTCMonth() === 11 && d.getUTCDate() >= 30) || (d.getUTCMonth() === 0 && d.getUTCDate() === 1),
-        title: t('A year has gone: take account of yourself', 'مضت سنة من عمرك: حاسب نفسك', 'Une année s’en est allée : fais ton bilan'),
-        text: t('We have a religion we are proud of, and principles we do not give up to imitate others. Let the turn of the year be a time to look back, repent and draw near to Allah, not to be busy with what displeases Him. O Allah, help us to remember You, thank You and worship You well.',
-            'لنا دين نعتز به، ومبادئ لا نتنازل عنها تقليدًا لغيرنا. فاجعل رأس السنة فرصة لمراجعة نفسك والتوبة والتقرب إلى الله، لا للانشغال بما لا يرضيه. اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.',
-            'Nous avons une religion dont nous sommes fiers, et des principes auxquels nous ne renonçons pas pour imiter les autres. Que le passage de l’année soit l’occasion de faire ton bilan, de te repentir et de te rapprocher d’Allah, non de t’occuper de ce qui Lui déplaît. Ô Allah, aide-nous à T’évoquer, à Te remercier et à bien T’adorer.'),
+        season: (h, d) => (d.getUTCMonth() === 11 && d.getUTCDate() === 31) || (d.getUTCMonth() === 0 && d.getUTCDate() === 1),
+        title: t('Do not celebrate the New Year: take account of yourself', 'لا تحتفل برأس السنة: حاسب نفسك', 'Ne fête pas le Nouvel An : fais ton bilan'),
+        text: t('A year of your life has gone, and its turn is not one of our feasts. We have a religion we are proud of, and principles we do not give up to imitate others. Let the turn of the year be a time to look back, repent and draw near to Allah, not to be busy with what displeases Him. O Allah, help us to remember You, thank You and worship You well.',
+            'مضت سنة من عمرك، وليس رأس السنة من أعيادنا. لنا دين نعتز به، ومبادئ لا نتنازل عنها تقليدًا لغيرنا. فاجعل رأس السنة فرصة لمراجعة نفسك والتوبة والتقرب إلى الله، لا للانشغال بما لا يرضيه. اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.',
+            'Une année de ta vie s’en est allée, et le Nouvel An n’est pas une de nos fêtes. Nous avons une religion dont nous sommes fiers, et des principes auxquels nous ne renonçons pas pour imiter les autres. Que le passage de l’année soit l’occasion de faire ton bilan, de te repentir et de te rapprocher d’Allah, non de t’occuper de ce qui Lui déplaît. Ô Allah, aide-nous à T’évoquer, à Te remercier et à bien T’adorer.'),
         links: [{ href: '/at-tawba/', icon: 'replay', label: t('Repentance', 'التوبة', 'Le repentir') }, { href: '/muamalat-ghayr-al-muslimin/#greet', icon: 'waving_hand', label: t('Other people’s occasions', 'مناسبات غير المسلمين', 'Les fêtes des autres') }],
         proof: t('“Let every soul look to what it has sent ahead for tomorrow” (59:18) — “Worship in times of turmoil is like emigrating to me.” (Muslim 2948)', '﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾ (الحشر ١٨)، «الْعِبَادَةُ فِي الْهَرْجِ كَهِجْرَةٍ إِلَيَّ» (مسلم ٢٩٤٨)', '« Que chaque âme voie ce qu’elle a avancé pour demain » (59:18) — « Adorer Allah en période de troubles, c’est comme émigrer vers moi. » (Mouslim 2948)')
     },
