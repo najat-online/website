@@ -87,7 +87,8 @@ const DOC = {
                 ] },
                 { tip: t('This is the list of the Hanbali school, the one most taught. The schools count some points differently: the Hanafis hold al-Fatiha an obligation rather than a pillar and the blessing on the Prophet ﷺ a Sunnah; the Malikis and Hanafis hold the takbirs of transition Sunnahs. Follow the school you learned from.',
                     'هذه قائمة الحنابلة، وهي الأكثر تدريساً. وتختلف المذاهب في عدّ بعضها: فالحنفية يجعلون الفاتحة واجباً لا ركناً، والصلاة على النبي ﷺ سنة، والمالكية والحنفية يجعلون تكبيرات الانتقال سنناً. فاتّبع المذهب الذي تعلّمت عليه.',
-                    'Voici la liste de l’école hanbalite, la plus enseignée. Les écoles comptent certains points autrement : les hanafites tiennent al-Fatiha pour une obligation plutôt qu’un pilier et la prière sur le Prophète ﷺ pour une sunna ; les malikites et hanafites tiennent les takbirs de transition pour des sunnas. Suis l’école auprès de laquelle tu as appris.') }
+                    'Voici la liste de l’école hanbalite, la plus enseignée. Les écoles comptent certains points autrement : les hanafites tiennent al-Fatiha pour une obligation plutôt qu’un pilier et la prière sur le Prophète ﷺ pour une sunna ; les malikites et hanafites tiennent les takbirs de transition pour des sunnas. Suis l’école auprès de laquelle tu as appris.') },
+                { links: [{ href: '/ad-durus-al-muhimma/#mubtilat', icon: 'block', label: t('What voids the prayer', 'مبطلات الصلاة', 'Ce qui annule la prière') }] }
             ]
         }
     ]

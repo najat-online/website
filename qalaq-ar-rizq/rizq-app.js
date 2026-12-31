@@ -114,6 +114,19 @@ const DOC = {
             ]
         },
         {
+            id: 'lessons', icon: 'checklist', title: t('What hardship teaches', 'دروس من ضيق الحال', 'Ce qu’enseigne la gêne'),
+            blocks: [
+                { list: [
+                    t('Provision is not only what you earn but what remains and is blessed: money without blessing or care leaves faster than it came.', 'ليس الرزق ما تكسب فقط، بل ما يبقى ويُبارك فيه: فالمال بلا بركة ولا تدبير يخرج أسرع مما دخل.', 'La subsistance n’est pas seulement ce que vous gagnez, mais ce qui reste et est béni : l’argent sans bénédiction ni soin part plus vite qu’il n’est venu.'),
+                    t('Not every crisis comes from a low income; a bad decision can tighten a wide provision. Before a large purchase or a loan, consult (3:159), pray istikhara, and keep between waste and stinginess (25:67).', 'ليست كل أزمة من قلة الدخل، فقد يضيّق سوء القرار رزقًا واسعًا. فقبل شراء كبير أو دين: شاور (آل عمران: ١٥٩)، واستخر، والزم الوسط بين الإسراف والتقتير (الفرقان: ٦٧).', 'Toute crise ne vient pas d’un faible revenu ; une mauvaise décision peut resserrer une large subsistance. Avant un gros achat ou une dette, consultez (3:159), priez l’istikhara, et restez entre le gaspillage et l’avarice (25:67).'),
+                    t('Debt teaches simplicity: much of what seemed necessary was not.', 'الدَّين يعلّم البساطة: فكثير مما ظننته ضروريًا لم يكن كذلك.', 'La dette enseigne la simplicité : beaucoup de ce qui semblait nécessaire ne l’était pas.'),
+                    t('A loss may wake you before a greater one: put your affairs in order anew.', 'قد توقظك خسارة قبل خسارة أكبر: فرتّب أمورك من جديد.', 'Une perte peut vous réveiller avant une plus grande : remettez vos affaires en ordre.'),
+                    t('Gratitude does not cancel ambition: thank Allah for what you have, for He increases the grateful (14:7), and strive for better.', 'الشكر لا يناقض الطموح: اشكر الله على ما عندك، فهو يزيد الشاكرين (إبراهيم: ٧)، واسعَ إلى الأفضل.', 'La gratitude n’annule pas l’ambition : remerciez Allah pour ce que vous avez, car Il accorde davantage aux reconnaissants (14:7), et visez mieux.')
+                ] },
+                { links: [{ href: '/salat-al-istikhara/', icon: 'explore', label: t('The istikhara prayer', 'صلاة الاستخارة', 'La prière d’istikhara') }, { href: '/ad-dayn/', icon: 'edit_note', label: t('Debt', 'الدَّين', 'La dette') }] }
+            ]
+        },
+        {
             id: 'causes', icon: 'spa', title: t('The means the Revelation names', 'أسباب شرعية للرزق', 'Les moyens que nomme la Révélation'),
             blocks: [
                 { p: t('Provision is not only the job and the trade. Allah and His Messenger ﷺ named other causes; hold on to them.',
