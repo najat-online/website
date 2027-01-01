@@ -274,6 +274,36 @@ const DOC = {
             ]
         },
         {
+            id: 'eight-refuges', icon: 'shield', title: t('Eight things to seek refuge from every day', 'ثمانية تعوّذ منها كل يوم', 'Huit maux dont chercher refuge chaque jour'),
+            blocks: [
+                { p: t('Eight calamities from which only Allah protects. They come in two authentic hadiths: four the Prophet ﷺ told us to seek refuge from, and four he sought refuge from himself.',
+                    'ثمانٍ لا يحميك منها إلا الله، جاءت في حديثين صحيحين: أربعٌ أمرنا النبي ﷺ أن نتعوّذ منها، وأربعٌ كان يتعوّذ منها.',
+                    'Huit malheurs dont seul Allah protège. Ils viennent de deux hadiths authentiques : quatre dont le Prophète ﷺ nous a dit de chercher refuge, et quatre dont il cherchait lui-même refuge.') },
+                H(t('“Seek refuge in Allah from the severity of affliction, from being overtaken by misery, from an evil decree, and from the gloating of enemies.”',
+                    '«تَعَوَّذُوا بِاللَّهِ مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الْأَعْدَاءِ».',
+                    '« Cherchez refuge auprès d’Allah contre la dureté de l’épreuve, l’atteinte du malheur, le mauvais décret et la joie maligne des ennemis. »'),
+                    t('Bukhari 6616 (Abu Hurayra)', 'البخاري ٦٦١٦ (أبو هريرة)', 'Boukhari 6616 (Abou Hourayra)')),
+                { list: [
+                    t('The severity of affliction: a trial heavier than you can bear.', 'جهد البلاء: بلاءٌ يثقل عليك فوق طاقتك.', 'La dureté de l’épreuve : une épreuve au-dessus de vos forces.'),
+                    t('Being overtaken by misery: a wretchedness that catches up with you, in this life or the next.', 'درك الشقاء: شقاءٌ يلحقك في دنياك أو آخرتك.', 'L’atteinte du malheur : une misère qui vous rattrape, ici-bas ou dans l’au-delà.'),
+                    t('An evil decree: what hurts you of what is decreed, in your religion, yourself, your family or your wealth.', 'سوء القضاء: ما يسوءك من المقدور في دينك أو نفسك أو أهلك أو مالك.', 'Le mauvais décret : ce qui, dans le destin, vous fait mal, dans votre religion, votre personne, votre famille ou vos biens.'),
+                    t('The gloating of enemies: an enemy’s joy at your misfortune.', 'شماتة الأعداء: فرح عدوّك بمصيبتك.', 'La joie maligne des ennemis : leur plaisir devant votre malheur.')] },
+                H(t('“O Allah, I seek refuge in You from the loss of Your blessing, the change of Your wellbeing, the suddenness of Your punishment and all Your anger.”',
+                    '«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ».',
+                    '« Ô Allah, je cherche refuge auprès de Toi contre la disparition de Ton bienfait, le changement de Ton bien-être, la soudaineté de Ton châtiment et toute Ta colère. »'),
+                    t('Muslim 2739 (Ibn ʿUmar)', 'مسلم ٢٧٣٩ (ابن عمر)', 'Mouslim 2739 (Ibn ʿOmar)')),
+                { list: [
+                    t('The loss of a blessing: one you grew used to, and it goes.', 'زوال النعمة: نعمةٌ اعتدتها ثم تذهب.', 'La perte d’un bienfait : on s’y était habitué, et il s’en va.'),
+                    t('The change of wellbeing: the health you no longer notice turns into illness.', 'تحوّل العافية: عافيةٌ لا تشعر بها تنقلب بلاءً.', 'Le changement du bien-être : la santé qu’on ne remarque plus devient maladie.'),
+                    t('A sudden punishment: it comes at once, leaving no time to repent.', 'فجاءة النقمة: عقوبةٌ تأتي بغتة بلا وقت للتوبة.', 'Le châtiment soudain : il vient d’un coup, sans laisser le temps de se repentir.'),
+                    t('All His anger: everything that displeases Allah.', 'جميع السخط: كل ما يغضب الله.', 'Toute Sa colère : tout ce qui déplaît à Allah.')] },
+                { tip: t('To say the first four as a supplication: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ…». Gathering the eight together is a way to remember them; no hadith sets them as a daily number.',
+                    'ولتدعو بالأربع الأولى قل: «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ…». وجمع الثمانية معًا ترتيب يعين على الحفظ، ولم يرد في حديث عددًا يوميًا.',
+                    'Pour dire les quatre premiers en invocation : «اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ…». Réunir les huit est un moyen de les retenir ; aucun hadith n’en fait un nombre quotidien.'), icon: 'info' },
+                { links: [{ href: '/al-arbaun-fil-istiadhat/', icon: 'shield', label: t('Forty hadiths on seeking refuge', 'الأربعون في الاستعاذات', 'Quarante hadiths sur la demande de refuge') }] }
+            ]
+        },
+        {
             id: 'seven-crowns', icon: 'workspace_premium', title: t('Seven crowns of remembrance', 'التيجان السبعة', 'Les sept couronnes du rappel'),
             blocks: [
                 { p: t('Seven short remembrances to learn by heart and teach to others. Each is established on its own; gathering them under the name “the seven crowns” is a way to remember them, not a hadith.',

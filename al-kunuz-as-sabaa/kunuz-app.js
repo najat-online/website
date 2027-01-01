@@ -91,6 +91,22 @@ const DOC = {
             ]
         },
         {
+            id: 'more', icon: 'spa', title: t('And two more', 'وكنزان آخران', 'Et deux autres'),
+            blocks: [
+                H('He ﷺ left Juwayriya at dawn in her place of prayer and found her still there in the forenoon. He said: “After you I said four phrases, three times; if they were weighed against what you have said since today began, they would outweigh it: subḥāna Allāhi wa biḥamdih, ʿadada khalqih, wa riḍā nafsih, wa zinata ʿarshih, wa midāda kalimātih (glory and praise be to Allah, as many as His creation, as much as pleases Him, as heavy as His Throne, and as the ink of His words).”',
+                    'خرج ﷺ من عند جويرية بكرةً وهي في مسجدها، ثم رجع بعد أن أضحى وهي جالسة، فقال: «لَقَدْ قُلْتُ بَعْدَكِ أَرْبَعَ كَلِمَاتٍ ثَلَاثَ مَرَّاتٍ، لَوْ وُزِنَتْ بِمَا قُلْتِ مُنْذُ الْيَوْمِ لَوَزَنَتْهُنَّ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ».',
+                    'Il ﷺ quitta Jouwayriya à l’aube, à sa place de prière, et l’y retrouva dans la matinée. Il dit : « Après toi, j’ai dit quatre paroles, trois fois ; pesées contre ce que tu as dit depuis le début du jour, elles l’emporteraient : subḥāna Allāhi wa biḥamdih, ʿadada khalqih, wa riḍā nafsih, wa zinata ʿarshih, wa midāda kalimātih (gloire et louange à Allah, autant que Ses créatures, autant qu’Il en soit satisfait, autant que le poids de Son Trône et que l’encre de Ses paroles). »',
+                    t('Muslim 2726', 'مسلم ٢٧٢٦', 'Mouslim 2726')),
+                H('“Whoever says subḥāna Allāhi al-ʿaẓīm wa biḥamdih, a palm tree is planted for him in Paradise.”',
+                    '«مَنْ قَالَ: سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ، غُرِسَتْ لَهُ نَخْلَةٌ فِي الْجَنَّةِ».',
+                    '« Celui qui dit subḥāna Allāhi al-ʿaẓīm wa biḥamdih, un palmier est planté pour lui au Paradis. »',
+                    t('al-Tirmidhi 3464 (graded sahih by al-Albani)', 'الترمذي ٣٤٦٤ (صححه الألباني)', 'at-Tirmidhi 3464 (jugé authentique par al-Albani)')),
+                { tip: t('You may hear that three seconds of this dhikr beat “four hours” of remembrance. The hadith gives no number of hours: it says that these words outweigh what she had said since dawn.',
+                    'قد تسمع أن ثلاث ثوانٍ من هذا الذكر تغلب «أربع ساعات». ولم يرد في الحديث عدد ساعات، بل إن هذه الكلمات ترجح بما قالته منذ الصبح.',
+                    'On entend parfois que trois secondes de ce dhikr valent plus que « quatre heures ». Le hadith ne donne aucun nombre d’heures : il dit que ces mots pèsent plus que ce qu’elle avait dit depuis l’aube.'), icon: 'info' }
+            ]
+        },
+        {
             id: 'today', icon: 'checklist', title: t('My treasures today', 'كنوزي اليوم', 'Mes trésors aujourd’hui'),
             blocks: [
                 { check: { id: TODAY, items: [
